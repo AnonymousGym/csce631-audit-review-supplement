@@ -1,0 +1,50 @@
+{
+  "seed": 631,
+  "draws": 1000,
+  "excluded": {
+    "training_cap_infeasible": 49,
+    "missing_family": 9
+  },
+  "valid": 942,
+  "cutoff_counts": {
+    "0.15": 12,
+    "0.2": 60,
+    "0.4": 260,
+    "0.85": 659
+  },
+  "support_sizes": {
+    "1": 828,
+    "2": 113,
+    "3": 1
+  },
+  "test_worst_loss": {
+    "median": 0.25,
+    "percentile_range": [
+      0.0,
+      0.25
+    ]
+  },
+  "test_correct_rejection": {
+    "median": 0.0,
+    "percentile_range": [
+      0.0,
+      0.25
+    ]
+  },
+  "test_minimax_minus_uniform": {
+    "median": -0.33333333333333337,
+    "percentile_range": [
+      -0.33333333333333337,
+      -0.1666666666666667
+    ]
+  },
+  "training_mix_gain_over_fixed": {
+    "median": 0.0,
+    "percentile_range": [
+      0.0,
+      0.0
+    ]
+  },
+  "fixed_comparable": 942,
+  "mix_gain_draws": 0
+}

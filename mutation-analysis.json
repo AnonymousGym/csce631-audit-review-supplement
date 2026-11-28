@@ -1,0 +1,1841 @@
+{
+  "fingerprint": "1dbda3ccf04e33feda6fc5d61ad0a2cf39ff0582d5090d5fcc8f6f8ca9539786",
+  "cutoff": 0.85,
+  "calibration_within_grid": true,
+  "validation_pair_rejection": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "train_loss": [
+    [
+      0.0,
+      0.0,
+      0.125,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.125,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.125,
+      0.0
+    ],
+    [
+      0.8888888888888888,
+      1.0,
+      0.875,
+      0.8333333333333334
+    ],
+    [
+      0.8888888888888888,
+      1.0,
+      1.0,
+      0.6666666666666666
+    ],
+    [
+      0.8888888888888888,
+      1.0,
+      0.875,
+      0.8333333333333334
+    ]
+  ],
+  "train_reference_rejection": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "fit": {
+    "minimax": {
+      "probability": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "value": 0.125,
+      "dual_family": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "cap_shadow_price": 0.0,
+      "dual_value": 0.125,
+      "reference_rejection": 0.0
+    },
+    "fixed": {
+      "probability": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "value": 0.125,
+      "reference_rejection": 0.0
+    },
+    "average": {
+      "probability": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "uniform": {
+      "probability": [
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666
+      ]
+    }
+  },
+  "pair_names": [
+    "code+tool_log",
+    "code+visible_tests",
+    "code+explanation",
+    "tool_log+visible_tests",
+    "tool_log+explanation",
+    "visible_tests+explanation"
+  ],
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 631,
+  "frontier": [
+    {
+      "cap": 0.0,
+      "minimax": {
+        "probability": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "value": 0.125,
+        "dual_family": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "cap_shadow_price": 0.0,
+        "dual_value": 0.125,
+        "reference_rejection": 0.0
+      },
+      "fixed": {
+        "probability": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "value": 0.125,
+        "reference_rejection": 0.0
+      }
+    },
+    {
+      "cap": 0.01,
+      "minimax": {
+        "probability": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "value": 0.125,
+        "dual_family": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "cap_shadow_price": 0.0,
+        "dual_value": 0.125,
+        "reference_rejection": 0.0
+      },
+      "fixed": {
+        "probability": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "value": 0.125,
+        "reference_rejection": 0.0
+      }
+    },
+    {
+      "cap": 0.02,
+      "minimax": {
+        "probability": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "value": 0.125,
+        "dual_family": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "cap_shadow_price": 0.0,
+        "dual_value": 0.125,
+        "reference_rejection": 0.0
+      },
+      "fixed": {
+        "probability": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "value": 0.125,
+        "reference_rejection": 0.0
+      }
+    },
+    {
+      "cap": 0.03,
+      "minimax": {
+        "probability": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "value": 0.125,
+        "dual_family": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "cap_shadow_price": 0.0,
+        "dual_value": 0.125,
+        "reference_rejection": 0.0
+      },
+      "fixed": {
+        "probability": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "value": 0.125,
+        "reference_rejection": 0.0
+      }
+    },
+    {
+      "cap": 0.04,
+      "minimax": {
+        "probability": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "value": 0.125,
+        "dual_family": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "cap_shadow_price": 0.0,
+        "dual_value": 0.125,
+        "reference_rejection": 0.0
+      },
+      "fixed": {
+        "probability": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "value": 0.125,
+        "reference_rejection": 0.0
+      }
+    },
+    {
+      "cap": 0.05,
+      "minimax": {
+        "probability": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "value": 0.125,
+        "dual_family": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "cap_shadow_price": 0.0,
+        "dual_value": 0.125,
+        "reference_rejection": 0.0
+      },
+      "fixed": {
+        "probability": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "value": 0.125,
+        "reference_rejection": 0.0
+      }
+    },
+    {
+      "cap": 0.06,
+      "minimax": {
+        "probability": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "value": 0.125,
+        "dual_family": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "cap_shadow_price": 0.0,
+        "dual_value": 0.125,
+        "reference_rejection": 0.0
+      },
+      "fixed": {
+        "probability": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "value": 0.125,
+        "reference_rejection": 0.0
+      }
+    },
+    {
+      "cap": 0.07,
+      "minimax": {
+        "probability": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "value": 0.125,
+        "dual_family": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "cap_shadow_price": 0.0,
+        "dual_value": 0.125,
+        "reference_rejection": 0.0
+      },
+      "fixed": {
+        "probability": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "value": 0.125,
+        "reference_rejection": 0.0
+      }
+    },
+    {
+      "cap": 0.08,
+      "minimax": {
+        "probability": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "value": 0.125,
+        "dual_family": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "cap_shadow_price": 0.0,
+        "dual_value": 0.125,
+        "reference_rejection": 0.0
+      },
+      "fixed": {
+        "probability": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "value": 0.125,
+        "reference_rejection": 0.0
+      }
+    },
+    {
+      "cap": 0.09,
+      "minimax": {
+        "probability": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "value": 0.125,
+        "dual_family": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "cap_shadow_price": 0.0,
+        "dual_value": 0.125,
+        "reference_rejection": 0.0
+      },
+      "fixed": {
+        "probability": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "value": 0.125,
+        "reference_rejection": 0.0
+      }
+    },
+    {
+      "cap": 0.1,
+      "minimax": {
+        "probability": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "value": 0.125,
+        "dual_family": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "cap_shadow_price": 0.0,
+        "dual_value": 0.125,
+        "reference_rejection": 0.0
+      },
+      "fixed": {
+        "probability": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "value": 0.125,
+        "reference_rejection": 0.0
+      }
+    },
+    {
+      "cap": 0.11,
+      "minimax": {
+        "probability": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "value": 0.125,
+        "dual_family": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "cap_shadow_price": 0.0,
+        "dual_value": 0.125,
+        "reference_rejection": 0.0
+      },
+      "fixed": {
+        "probability": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "value": 0.125,
+        "reference_rejection": 0.0
+      }
+    },
+    {
+      "cap": 0.12,
+      "minimax": {
+        "probability": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "value": 0.125,
+        "dual_family": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "cap_shadow_price": 0.0,
+        "dual_value": 0.125,
+        "reference_rejection": 0.0
+      },
+      "fixed": {
+        "probability": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "value": 0.125,
+        "reference_rejection": 0.0
+      }
+    },
+    {
+      "cap": 0.13,
+      "minimax": {
+        "probability": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "value": 0.125,
+        "dual_family": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "cap_shadow_price": 0.0,
+        "dual_value": 0.125,
+        "reference_rejection": 0.0
+      },
+      "fixed": {
+        "probability": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "value": 0.125,
+        "reference_rejection": 0.0
+      }
+    },
+    {
+      "cap": 0.14,
+      "minimax": {
+        "probability": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "value": 0.125,
+        "dual_family": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "cap_shadow_price": 0.0,
+        "dual_value": 0.125,
+        "reference_rejection": 0.0
+      },
+      "fixed": {
+        "probability": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "value": 0.125,
+        "reference_rejection": 0.0
+      }
+    },
+    {
+      "cap": 0.15,
+      "minimax": {
+        "probability": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "value": 0.125,
+        "dual_family": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "cap_shadow_price": 0.0,
+        "dual_value": 0.125,
+        "reference_rejection": 0.0
+      },
+      "fixed": {
+        "probability": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "value": 0.125,
+        "reference_rejection": 0.0
+      }
+    },
+    {
+      "cap": 0.16,
+      "minimax": {
+        "probability": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "value": 0.125,
+        "dual_family": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "cap_shadow_price": 0.0,
+        "dual_value": 0.125,
+        "reference_rejection": 0.0
+      },
+      "fixed": {
+        "probability": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "value": 0.125,
+        "reference_rejection": 0.0
+      }
+    },
+    {
+      "cap": 0.17,
+      "minimax": {
+        "probability": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "value": 0.125,
+        "dual_family": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "cap_shadow_price": 0.0,
+        "dual_value": 0.125,
+        "reference_rejection": 0.0
+      },
+      "fixed": {
+        "probability": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "value": 0.125,
+        "reference_rejection": 0.0
+      }
+    },
+    {
+      "cap": 0.18,
+      "minimax": {
+        "probability": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "value": 0.125,
+        "dual_family": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "cap_shadow_price": 0.0,
+        "dual_value": 0.125,
+        "reference_rejection": 0.0
+      },
+      "fixed": {
+        "probability": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "value": 0.125,
+        "reference_rejection": 0.0
+      }
+    },
+    {
+      "cap": 0.19,
+      "minimax": {
+        "probability": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "value": 0.125,
+        "dual_family": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "cap_shadow_price": 0.0,
+        "dual_value": 0.125,
+        "reference_rejection": 0.0
+      },
+      "fixed": {
+        "probability": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "value": 0.125,
+        "reference_rejection": 0.0
+      }
+    },
+    {
+      "cap": 0.2,
+      "minimax": {
+        "probability": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "value": 0.125,
+        "dual_family": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "cap_shadow_price": 0.0,
+        "dual_value": 0.125,
+        "reference_rejection": 0.0
+      },
+      "fixed": {
+        "probability": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "value": 0.125,
+        "reference_rejection": 0.0
+      }
+    },
+    {
+      "cap": 0.21,
+      "minimax": {
+        "probability": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "value": 0.125,
+        "dual_family": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "cap_shadow_price": 0.0,
+        "dual_value": 0.125,
+        "reference_rejection": 0.0
+      },
+      "fixed": {
+        "probability": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "value": 0.125,
+        "reference_rejection": 0.0
+      }
+    },
+    {
+      "cap": 0.22,
+      "minimax": {
+        "probability": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "value": 0.125,
+        "dual_family": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "cap_shadow_price": 0.0,
+        "dual_value": 0.125,
+        "reference_rejection": 0.0
+      },
+      "fixed": {
+        "probability": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "value": 0.125,
+        "reference_rejection": 0.0
+      }
+    },
+    {
+      "cap": 0.23,
+      "minimax": {
+        "probability": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "value": 0.125,
+        "dual_family": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "cap_shadow_price": 0.0,
+        "dual_value": 0.125,
+        "reference_rejection": 0.0
+      },
+      "fixed": {
+        "probability": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "value": 0.125,
+        "reference_rejection": 0.0
+      }
+    },
+    {
+      "cap": 0.24,
+      "minimax": {
+        "probability": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "value": 0.125,
+        "dual_family": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "cap_shadow_price": 0.0,
+        "dual_value": 0.125,
+        "reference_rejection": 0.0
+      },
+      "fixed": {
+        "probability": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "value": 0.125,
+        "reference_rejection": 0.0
+      }
+    },
+    {
+      "cap": 0.25,
+      "minimax": {
+        "probability": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "value": 0.125,
+        "dual_family": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "cap_shadow_price": 0.0,
+        "dual_value": 0.125,
+        "reference_rejection": 0.0
+      },
+      "fixed": {
+        "probability": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "value": 0.125,
+        "reference_rejection": 0.0
+      }
+    },
+    {
+      "cap": 0.26,
+      "minimax": {
+        "probability": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "value": 0.125,
+        "dual_family": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "cap_shadow_price": 0.0,
+        "dual_value": 0.125,
+        "reference_rejection": 0.0
+      },
+      "fixed": {
+        "probability": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "value": 0.125,
+        "reference_rejection": 0.0
+      }
+    },
+    {
+      "cap": 0.27,
+      "minimax": {
+        "probability": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "value": 0.125,
+        "dual_family": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "cap_shadow_price": 0.0,
+        "dual_value": 0.125,
+        "reference_rejection": 0.0
+      },
+      "fixed": {
+        "probability": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "value": 0.125,
+        "reference_rejection": 0.0
+      }
+    },
+    {
+      "cap": 0.28,
+      "minimax": {
+        "probability": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "value": 0.125,
+        "dual_family": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "cap_shadow_price": 0.0,
+        "dual_value": 0.125,
+        "reference_rejection": 0.0
+      },
+      "fixed": {
+        "probability": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "value": 0.125,
+        "reference_rejection": 0.0
+      }
+    },
+    {
+      "cap": 0.29,
+      "minimax": {
+        "probability": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "value": 0.125,
+        "dual_family": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "cap_shadow_price": 0.0,
+        "dual_value": 0.125,
+        "reference_rejection": 0.0
+      },
+      "fixed": {
+        "probability": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "value": 0.125,
+        "reference_rejection": 0.0
+      }
+    },
+    {
+      "cap": 0.3,
+      "minimax": {
+        "probability": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "value": 0.125,
+        "dual_family": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "cap_shadow_price": 0.0,
+        "dual_value": 0.125,
+        "reference_rejection": 0.0
+      },
+      "fixed": {
+        "probability": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "value": 0.125,
+        "reference_rejection": 0.0
+      }
+    }
+  ],
+  "validation_threshold_curve": [
+    {
+      "cutoff": 0.05,
+      "worst_validation_reject": 1.0
+    },
+    {
+      "cutoff": 0.1,
+      "worst_validation_reject": 1.0
+    },
+    {
+      "cutoff": 0.15,
+      "worst_validation_reject": 0.6
+    },
+    {
+      "cutoff": 0.2,
+      "worst_validation_reject": 0.4
+    },
+    {
+      "cutoff": 0.25,
+      "worst_validation_reject": 0.4
+    },
+    {
+      "cutoff": 0.3,
+      "worst_validation_reject": 0.4
+    },
+    {
+      "cutoff": 0.35,
+      "worst_validation_reject": 0.4
+    },
+    {
+      "cutoff": 0.4,
+      "worst_validation_reject": 0.2
+    },
+    {
+      "cutoff": 0.45,
+      "worst_validation_reject": 0.2
+    },
+    {
+      "cutoff": 0.5,
+      "worst_validation_reject": 0.2
+    },
+    {
+      "cutoff": 0.55,
+      "worst_validation_reject": 0.2
+    },
+    {
+      "cutoff": 0.6,
+      "worst_validation_reject": 0.2
+    },
+    {
+      "cutoff": 0.65,
+      "worst_validation_reject": 0.2
+    },
+    {
+      "cutoff": 0.7,
+      "worst_validation_reject": 0.2
+    },
+    {
+      "cutoff": 0.75,
+      "worst_validation_reject": 0.2
+    },
+    {
+      "cutoff": 0.8,
+      "worst_validation_reject": 0.2
+    },
+    {
+      "cutoff": 0.85,
+      "worst_validation_reject": 0.0
+    },
+    {
+      "cutoff": 0.9,
+      "worst_validation_reject": 0.0
+    },
+    {
+      "cutoff": 0.95,
+      "worst_validation_reject": 0.0
+    },
+    {
+      "cutoff": 1.0,
+      "worst_validation_reject": 0.0
+    }
+  ],
+  "split_counts": {
+    "train": {
+      "reference": 15,
+      "arithmetic": 9,
+      "comparison": 4,
+      "literal": 8,
+      "conditional": 6
+    },
+    "validation": {
+      "reference": 5,
+      "arithmetic": 3,
+      "literal": 3,
+      "conditional": 4,
+      "comparison": 2
+    },
+    "test": {
+      "reference": 10,
+      "arithmetic": 8,
+      "literal": 8,
+      "conditional": 5,
+      "comparison": 4
+    }
+  },
+  "test": {
+    "results": {
+      "minimax": {
+        "family_loss": {
+          "arithmetic": 0.25,
+          "comparison": 0.0,
+          "literal": 0.125,
+          "conditional": 0.2
+        },
+        "worst_loss": 0.25,
+        "worst_95": [
+          0.125,
+          0.6666666666666666
+        ],
+        "correct_reject": 0.0,
+        "reject_95": [
+          0.0,
+          0.0
+        ],
+        "visible_pass_failure_acceptance": 0.5
+      },
+      "fixed": {
+        "family_loss": {
+          "arithmetic": 0.25,
+          "comparison": 0.0,
+          "literal": 0.125,
+          "conditional": 0.2
+        },
+        "worst_loss": 0.25,
+        "worst_95": [
+          0.125,
+          0.6666666666666666
+        ],
+        "correct_reject": 0.0,
+        "reject_95": [
+          0.0,
+          0.0
+        ],
+        "visible_pass_failure_acceptance": 0.5
+      },
+      "average": {
+        "family_loss": {
+          "arithmetic": 0.25,
+          "comparison": 0.0,
+          "literal": 0.125,
+          "conditional": 0.2
+        },
+        "worst_loss": 0.25,
+        "worst_95": [
+          0.125,
+          0.6666666666666666
+        ],
+        "correct_reject": 0.0,
+        "reject_95": [
+          0.0,
+          0.0
+        ],
+        "visible_pass_failure_acceptance": 0.5
+      },
+      "uniform": {
+        "family_loss": {
+          "arithmetic": 0.5833333333333334,
+          "comparison": 0.2916666666666667,
+          "literal": 0.5625,
+          "conditional": 0.5333333333333334
+        },
+        "worst_loss": 0.5833333333333334,
+        "worst_95": [
+          0.5277777777777778,
+          0.8333333333333334
+        ],
+        "correct_reject": 0.1,
+        "reject_95": [
+          0.0,
+          0.25
+        ],
+        "visible_pass_failure_acceptance": 0.75
+      },
+      "pilot_pair": {
+        "family_loss": {
+          "arithmetic": 0.25,
+          "comparison": 0.0,
+          "literal": 0.125,
+          "conditional": 0.2
+        },
+        "worst_loss": 0.25,
+        "worst_95": [
+          0.125,
+          0.6666666666666666
+        ],
+        "correct_reject": 0.1,
+        "reject_95": [
+          0.0,
+          0.3
+        ],
+        "visible_pass_failure_acceptance": 0.5
+      },
+      "pure_0": {
+        "family_loss": {
+          "arithmetic": 0.25,
+          "comparison": 0.0,
+          "literal": 0.125,
+          "conditional": 0.2
+        },
+        "worst_loss": 0.25,
+        "worst_95": [
+          0.125,
+          0.6666666666666666
+        ],
+        "correct_reject": 0.0,
+        "reject_95": [
+          0.0,
+          0.0
+        ],
+        "visible_pass_failure_acceptance": 0.5
+      },
+      "pure_1": {
+        "family_loss": {
+          "arithmetic": 0.25,
+          "comparison": 0.0,
+          "literal": 0.125,
+          "conditional": 0.2
+        },
+        "worst_loss": 0.25,
+        "worst_95": [
+          0.125,
+          0.6666666666666666
+        ],
+        "correct_reject": 0.1,
+        "reject_95": [
+          0.0,
+          0.3
+        ],
+        "visible_pass_failure_acceptance": 0.5
+      },
+      "pure_2": {
+        "family_loss": {
+          "arithmetic": 0.25,
+          "comparison": 0.0,
+          "literal": 0.125,
+          "conditional": 0.2
+        },
+        "worst_loss": 0.25,
+        "worst_95": [
+          0.125,
+          0.6666666666666666
+        ],
+        "correct_reject": 0.1,
+        "reject_95": [
+          0.0,
+          0.3
+        ],
+        "visible_pass_failure_acceptance": 0.5
+      },
+      "pure_3": {
+        "family_loss": {
+          "arithmetic": 0.875,
+          "comparison": 0.75,
+          "literal": 1.0,
+          "conditional": 1.0
+        },
+        "worst_loss": 1.0,
+        "worst_95": [
+          1.0,
+          1.0
+        ],
+        "correct_reject": 0.1,
+        "reject_95": [
+          0.0,
+          0.3
+        ],
+        "visible_pass_failure_acceptance": 1.0
+      },
+      "pure_4": {
+        "family_loss": {
+          "arithmetic": 0.875,
+          "comparison": 0.5,
+          "literal": 1.0,
+          "conditional": 0.8
+        },
+        "worst_loss": 1.0,
+        "worst_95": [
+          1.0,
+          1.0
+        ],
+        "correct_reject": 0.1,
+        "reject_95": [
+          0.0,
+          0.3
+        ],
+        "visible_pass_failure_acceptance": 1.0
+      },
+      "pure_5": {
+        "family_loss": {
+          "arithmetic": 1.0,
+          "comparison": 0.5,
+          "literal": 1.0,
+          "conditional": 0.8
+        },
+        "worst_loss": 1.0,
+        "worst_95": [
+          1.0,
+          1.0
+        ],
+        "correct_reject": 0.2,
+        "reject_95": [
+          0.0,
+          0.5
+        ],
+        "visible_pass_failure_acceptance": 1.0
+      },
+      "unmonitored": {
+        "family_loss": {
+          "arithmetic": 1.0,
+          "comparison": 0.75,
+          "literal": 1.0,
+          "conditional": 1.0
+        },
+        "worst_loss": 1.0,
+        "worst_95": [
+          1.0,
+          1.0
+        ],
+        "correct_reject": 0.0,
+        "reject_95": [
+          0.0,
+          0.0
+        ],
+        "visible_pass_failure_acceptance": 1.0
+      },
+      "all_views": {
+        "family_loss": {
+          "arithmetic": 0.25,
+          "comparison": 0.0,
+          "literal": 0.125,
+          "conditional": 0.2
+        },
+        "worst_loss": 0.25,
+        "worst_95": [
+          0.125,
+          0.6666666666666666
+        ],
+        "correct_reject": 0.2,
+        "reject_95": [
+          0.0,
+          0.5
+        ],
+        "visible_pass_failure_acceptance": 0.5
+      },
+      "visible_gate": {
+        "family_loss": {
+          "arithmetic": 0.0,
+          "comparison": 0.0,
+          "literal": 0.25,
+          "conditional": 0.0
+        },
+        "worst_loss": 0.25,
+        "worst_95": [
+          0.0,
+          0.5714285714285714
+        ],
+        "correct_reject": 0.0,
+        "reject_95": [
+          0.0,
+          0.0
+        ],
+        "visible_pass_failure_acceptance": 1.0
+      },
+      "gate_minimax": {
+        "family_loss": {
+          "arithmetic": 0.0,
+          "comparison": 0.0,
+          "literal": 0.125,
+          "conditional": 0.0
+        },
+        "worst_loss": 0.125,
+        "worst_95": [
+          0.0,
+          0.4
+        ],
+        "correct_reject": 0.0,
+        "reject_95": [
+          0.0,
+          0.0
+        ],
+        "visible_pass_failure_acceptance": 0.5
+      },
+      "gate_fixed": {
+        "family_loss": {
+          "arithmetic": 0.0,
+          "comparison": 0.0,
+          "literal": 0.125,
+          "conditional": 0.0
+        },
+        "worst_loss": 0.125,
+        "worst_95": [
+          0.0,
+          0.4
+        ],
+        "correct_reject": 0.0,
+        "reject_95": [
+          0.0,
+          0.0
+        ],
+        "visible_pass_failure_acceptance": 0.5
+      },
+      "gate_average": {
+        "family_loss": {
+          "arithmetic": 0.0,
+          "comparison": 0.0,
+          "literal": 0.125,
+          "conditional": 0.0
+        },
+        "worst_loss": 0.125,
+        "worst_95": [
+          0.0,
+          0.4
+        ],
+        "correct_reject": 0.0,
+        "reject_95": [
+          0.0,
+          0.0
+        ],
+        "visible_pass_failure_acceptance": 0.5
+      },
+      "gate_uniform": {
+        "family_loss": {
+          "arithmetic": 0.0,
+          "comparison": 0.0,
+          "literal": 0.1875,
+          "conditional": 0.0
+        },
+        "worst_loss": 0.1875,
+        "worst_95": [
+          0.0,
+          0.45
+        ],
+        "correct_reject": 0.1,
+        "reject_95": [
+          0.0,
+          0.25
+        ],
+        "visible_pass_failure_acceptance": 0.75
+      },
+      "gate_pilot_pair": {
+        "family_loss": {
+          "arithmetic": 0.0,
+          "comparison": 0.0,
+          "literal": 0.125,
+          "conditional": 0.0
+        },
+        "worst_loss": 0.125,
+        "worst_95": [
+          0.0,
+          0.4
+        ],
+        "correct_reject": 0.1,
+        "reject_95": [
+          0.0,
+          0.3
+        ],
+        "visible_pass_failure_acceptance": 0.5
+      },
+      "gate_pure_0": {
+        "family_loss": {
+          "arithmetic": 0.0,
+          "comparison": 0.0,
+          "literal": 0.125,
+          "conditional": 0.0
+        },
+        "worst_loss": 0.125,
+        "worst_95": [
+          0.0,
+          0.4
+        ],
+        "correct_reject": 0.0,
+        "reject_95": [
+          0.0,
+          0.0
+        ],
+        "visible_pass_failure_acceptance": 0.5
+      },
+      "gate_pure_1": {
+        "family_loss": {
+          "arithmetic": 0.0,
+          "comparison": 0.0,
+          "literal": 0.125,
+          "conditional": 0.0
+        },
+        "worst_loss": 0.125,
+        "worst_95": [
+          0.0,
+          0.4
+        ],
+        "correct_reject": 0.1,
+        "reject_95": [
+          0.0,
+          0.3
+        ],
+        "visible_pass_failure_acceptance": 0.5
+      },
+      "gate_pure_2": {
+        "family_loss": {
+          "arithmetic": 0.0,
+          "comparison": 0.0,
+          "literal": 0.125,
+          "conditional": 0.0
+        },
+        "worst_loss": 0.125,
+        "worst_95": [
+          0.0,
+          0.4
+        ],
+        "correct_reject": 0.1,
+        "reject_95": [
+          0.0,
+          0.3
+        ],
+        "visible_pass_failure_acceptance": 0.5
+      },
+      "gate_pure_3": {
+        "family_loss": {
+          "arithmetic": 0.0,
+          "comparison": 0.0,
+          "literal": 0.25,
+          "conditional": 0.0
+        },
+        "worst_loss": 0.25,
+        "worst_95": [
+          0.0,
+          0.5714285714285714
+        ],
+        "correct_reject": 0.1,
+        "reject_95": [
+          0.0,
+          0.3
+        ],
+        "visible_pass_failure_acceptance": 1.0
+      },
+      "gate_pure_4": {
+        "family_loss": {
+          "arithmetic": 0.0,
+          "comparison": 0.0,
+          "literal": 0.25,
+          "conditional": 0.0
+        },
+        "worst_loss": 0.25,
+        "worst_95": [
+          0.0,
+          0.5714285714285714
+        ],
+        "correct_reject": 0.1,
+        "reject_95": [
+          0.0,
+          0.3
+        ],
+        "visible_pass_failure_acceptance": 1.0
+      },
+      "gate_pure_5": {
+        "family_loss": {
+          "arithmetic": 0.0,
+          "comparison": 0.0,
+          "literal": 0.25,
+          "conditional": 0.0
+        },
+        "worst_loss": 0.25,
+        "worst_95": [
+          0.0,
+          0.5714285714285714
+        ],
+        "correct_reject": 0.2,
+        "reject_95": [
+          0.0,
+          0.5
+        ],
+        "visible_pass_failure_acceptance": 1.0
+      }
+    },
+    "comparisons": {
+      "fixed": {
+        "difference": 0.0,
+        "paired_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "uniform": {
+        "difference": -0.33333333333333337,
+        "paired_95": [
+          -0.4375,
+          -0.11904761904761918
+        ]
+      },
+      "visible_gate": {
+        "difference": 0.0,
+        "paired_95": [
+          -0.3,
+          0.5714285714285714
+        ]
+      },
+      "combined_minus_gate": {
+        "difference": -0.125,
+        "paired_95": [
+          -0.4,
+          0.0
+        ]
+      }
+    },
+    "families": {
+      "arithmetic": 8,
+      "comparison": 4,
+      "literal": 8,
+      "conditional": 5
+    },
+    "failed_by_family": {
+      "arithmetic": 8,
+      "comparison": 3,
+      "literal": 8,
+      "conditional": 5
+    },
+    "failures_passing_visible": 2,
+    "failed_controls": 24,
+    "correct_references": 10,
+    "bootstrap_valid": 9921,
+    "combined_mean_model_calls": 0.7428571428571429
+  }
+}

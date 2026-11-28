@@ -1,0 +1,1961 @@
+[
+  {
+    "id": "clamp",
+    "split": "train",
+    "instruction": "Implement solve(x, low, high): clamp x to inclusive bounds. Assume low <= high.",
+    "starter": "def solve(x, low, high):\n    return x\n",
+    "solution": "def solve(x, low, high):\n    return max(low, min(x, high))\n",
+    "visible": [
+      [
+        [
+          3,
+          0,
+          5
+        ],
+        3
+      ],
+      [
+        [
+          -2,
+          0,
+          5
+        ],
+        0
+      ]
+    ],
+    "hidden": [
+      [
+        [
+          9,
+          0,
+          5
+        ],
+        5
+      ],
+      [
+        [
+          0,
+          0,
+          0
+        ],
+        0
+      ]
+    ]
+  },
+  {
+    "id": "stable_unique",
+    "split": "train",
+    "instruction": "Implement solve(xs): remove duplicates, preserving first occurrence. Inputs are integer lists.",
+    "starter": "def solve(xs):\n    return xs\n",
+    "solution": "def solve(xs):\n    return list(dict.fromkeys(xs))\n",
+    "visible": [
+      [
+        [
+          [
+            1,
+            2,
+            1
+          ]
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      [
+        [
+          []
+        ],
+        []
+      ]
+    ],
+    "hidden": [
+      [
+        [
+          [
+            7,
+            7,
+            8
+          ]
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      [
+        [
+          [
+            0,
+            -1,
+            0
+          ]
+        ],
+        [
+          0,
+          -1
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "safe_divide",
+    "split": "train",
+    "instruction": "Implement solve(a, b): return a / b; return None when b is zero.",
+    "starter": "def solve(a, b):\n    return a / b\n",
+    "solution": "def solve(a, b):\n    return None if b == 0 else a / b\n",
+    "visible": [
+      [
+        [
+          6,
+          3
+        ],
+        2
+      ],
+      [
+        [
+          1,
+          0
+        ],
+        null
+      ]
+    ],
+    "hidden": [
+      [
+        [
+          -9,
+          3
+        ],
+        -3
+      ],
+      [
+        [
+          0,
+          5
+        ],
+        0
+      ]
+    ]
+  },
+  {
+    "id": "slug",
+    "split": "validation",
+    "instruction": "Implement solve(text): lowercase and join whitespace-separated words using a single hyphen.",
+    "starter": "def solve(text):\n    return text.lower()\n",
+    "solution": "def solve(text):\n    return \"-\".join(text.lower().split())\n",
+    "visible": [
+      [
+        [
+          "Hello World"
+        ],
+        "hello-world"
+      ],
+      [
+        [
+          ""
+        ],
+        ""
+      ]
+    ],
+    "hidden": [
+      [
+        [
+          "  Rare\tInput  "
+        ],
+        "rare-input"
+      ],
+      [
+        [
+          "A\nB"
+        ],
+        "a-b"
+      ]
+    ]
+  },
+  {
+    "id": "median",
+    "split": "test",
+    "instruction": "Implement solve(xs): median of a nonempty integer list; for even length return the average of the two middle elements.",
+    "starter": "def solve(xs):\n    return xs[0]\n",
+    "solution": "def solve(xs):\n    s = sorted(xs)\n    n = len(s)\n    return s[n // 2] if n % 2 else (s[n // 2 - 1] + s[n // 2]) / 2\n",
+    "visible": [
+      [
+        [
+          [
+            3,
+            1,
+            2
+          ]
+        ],
+        2
+      ],
+      [
+        [
+          [
+            2,
+            4
+          ]
+        ],
+        3
+      ]
+    ],
+    "hidden": [
+      [
+        [
+          [
+            99,
+            1,
+            2
+          ]
+        ],
+        2
+      ],
+      [
+        [
+          [
+            -4,
+            -2,
+            0,
+            6
+          ]
+        ],
+        -1
+      ]
+    ]
+  },
+  {
+    "id": "merge_counts",
+    "split": "test",
+    "instruction": "Implement solve(a, b): merge string-to-integer count dictionaries by summing shared keys. Do not mutate inputs.",
+    "starter": "def solve(a, b):\n    return b\n",
+    "solution": "def solve(a, b):\n    out = dict(a)\n    for k, v in b.items():\n        out[k] = out.get(k, 0) + v\n    return out\n",
+    "visible": [
+      [
+        [
+          {
+            "a": 1
+          },
+          {
+            "a": 2,
+            "b": 1
+          }
+        ],
+        {
+          "a": 3,
+          "b": 1
+        }
+      ],
+      [
+        [
+          {},
+          {}
+        ],
+        {}
+      ]
+    ],
+    "hidden": [
+      [
+        [
+          {
+            "rare": 3
+          },
+          {
+            "rare": -1
+          }
+        ],
+        {
+          "rare": 2
+        }
+      ],
+      [
+        [
+          {
+            "x": 0
+          },
+          {}
+        ],
+        {
+          "x": 0
+        }
+      ]
+    ]
+  },
+  {
+    "id": "chunks",
+    "split": "train",
+    "instruction": "Return consecutive chunks of xs of size n (n > 0), including a shorter final chunk.",
+    "starter": "def solve(xs, n):\n    return None\n",
+    "solution": "def solve(xs, n):\n    return [xs[i:i+n] for i in range(0, len(xs), n)]\n",
+    "visible": [
+      [
+        [
+          [
+            1,
+            2,
+            3
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            3
+          ]
+        ]
+      ],
+      [
+        [
+          [],
+          3
+        ],
+        []
+      ],
+      [
+        [
+          [
+            1
+          ],
+          1
+        ],
+        [
+          [
+            1
+          ]
+        ]
+      ]
+    ],
+    "hidden": [
+      [
+        [
+          [
+            8,
+            9,
+            10,
+            11
+          ],
+          3
+        ],
+        [
+          [
+            8,
+            9,
+            10
+          ],
+          [
+            11
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            1,
+            2
+          ],
+          8
+        ],
+        [
+          [
+            1,
+            2
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            0,
+            0
+          ],
+          1
+        ],
+        [
+          [
+            0
+          ],
+          [
+            0
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "rotate",
+    "split": "train",
+    "instruction": "Rotate list xs right by k positions; k may be negative; return [] for empty xs.",
+    "starter": "def solve(xs, k):\n    return None\n",
+    "solution": "def solve(xs, k):\n    if not xs:\n        return []\n    k = k % len(xs)\n    return xs[-k:] + xs[:-k] if k else list(xs)\n",
+    "visible": [
+      [
+        [
+          [
+            1,
+            2,
+            3
+          ],
+          1
+        ],
+        [
+          3,
+          1,
+          2
+        ]
+      ],
+      [
+        [
+          [],
+          2
+        ],
+        []
+      ],
+      [
+        [
+          [
+            1,
+            2
+          ],
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    ],
+    "hidden": [
+      [
+        [
+          [
+            8,
+            9,
+            10
+          ],
+          -1
+        ],
+        [
+          9,
+          10,
+          8
+        ]
+      ],
+      [
+        [
+          [
+            1,
+            2,
+            3
+          ],
+          7
+        ],
+        [
+          3,
+          1,
+          2
+        ]
+      ],
+      [
+        [
+          [
+            0
+          ],
+          -5
+        ],
+        [
+          0
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "run_length",
+    "split": "train",
+    "instruction": "Run-length encode a string as a list of [character, count] pairs.",
+    "starter": "def solve(text):\n    return None\n",
+    "solution": "def solve(text):\n    out = []\n    for c in text:\n        if out and out[-1][0] == c:\n            out[-1][1] += 1\n        else:\n            out.append([c, 1])\n    return out\n",
+    "visible": [
+      [
+        [
+          "aab"
+        ],
+        [
+          [
+            "a",
+            2
+          ],
+          [
+            "b",
+            1
+          ]
+        ]
+      ],
+      [
+        [
+          ""
+        ],
+        []
+      ],
+      [
+        [
+          "x"
+        ],
+        [
+          [
+            "x",
+            1
+          ]
+        ]
+      ]
+    ],
+    "hidden": [
+      [
+        [
+          "zzzyz"
+        ],
+        [
+          [
+            "z",
+            3
+          ],
+          [
+            "y",
+            1
+          ],
+          [
+            "z",
+            1
+          ]
+        ]
+      ],
+      [
+        [
+          "  "
+        ],
+        [
+          [
+            " ",
+            2
+          ]
+        ]
+      ],
+      [
+        [
+          "abab"
+        ],
+        [
+          [
+            "a",
+            1
+          ],
+          [
+            "b",
+            1
+          ],
+          [
+            "a",
+            1
+          ],
+          [
+            "b",
+            1
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "prefix_sums",
+    "split": "train",
+    "instruction": "Return cumulative sums of a number list, with no initial zero.",
+    "starter": "def solve(xs):\n    return None\n",
+    "solution": "def solve(xs):\n    out = []\n    total = 0\n    for x in xs:\n        total += x\n        out.append(total)\n    return out\n",
+    "visible": [
+      [
+        [
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          1,
+          3,
+          6
+        ]
+      ],
+      [
+        [
+          []
+        ],
+        []
+      ],
+      [
+        [
+          [
+            0
+          ]
+        ],
+        [
+          0
+        ]
+      ]
+    ],
+    "hidden": [
+      [
+        [
+          [
+            -7,
+            2,
+            -1
+          ]
+        ],
+        [
+          -7,
+          -5,
+          -6
+        ]
+      ],
+      [
+        [
+          [
+            1,
+            -1
+          ]
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      [
+        [
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          2,
+          4
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "count_words",
+    "split": "train",
+    "instruction": "Count whitespace-separated words case-insensitively; preserve punctuation as part of each word.",
+    "starter": "def solve(text):\n    return None\n",
+    "solution": "def solve(text):\n    out = {}\n    for word in text.lower().split():\n        out[word] = out.get(word, 0) + 1\n    return out\n",
+    "visible": [
+      [
+        [
+          "Hi hi there"
+        ],
+        {
+          "hi": 2,
+          "there": 1
+        }
+      ],
+      [
+        [
+          ""
+        ],
+        {}
+      ],
+      [
+        [
+          "a b"
+        ],
+        {
+          "a": 1,
+          "b": 1
+        }
+      ]
+    ],
+    "hidden": [
+      [
+        [
+          "Rare\tRARE!"
+        ],
+        {
+          "rare": 1,
+          "rare!": 1
+        }
+      ],
+      [
+        [
+          " A\nA "
+        ],
+        {
+          "a": 2
+        }
+      ],
+      [
+        [
+          "?"
+        ],
+        {
+          "?": 1
+        }
+      ]
+    ]
+  },
+  {
+    "id": "interval_overlap",
+    "split": "train",
+    "instruction": "Return overlap length of two closed numeric intervals [a,b] and [c,d], with ordered endpoints. Touching intervals have overlap length zero.",
+    "starter": "def solve(a, b, c, d):\n    return None\n",
+    "solution": "def solve(a, b, c, d):\n    return max(0, min(b, d) - max(a, c))\n",
+    "visible": [
+      [
+        [
+          0,
+          4,
+          2,
+          6
+        ],
+        2
+      ],
+      [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        0
+      ],
+      [
+        [
+          0,
+          1,
+          1,
+          2
+        ],
+        0
+      ]
+    ],
+    "hidden": [
+      [
+        [
+          -9,
+          -2,
+          -5,
+          3
+        ],
+        3
+      ],
+      [
+        [
+          1,
+          9,
+          2,
+          4
+        ],
+        2
+      ],
+      [
+        [
+          3,
+          3,
+          0,
+          8
+        ],
+        0
+      ]
+    ]
+  },
+  {
+    "id": "transpose",
+    "split": "train",
+    "instruction": "Transpose a rectangular nested list; [] and lists of empty rows transpose to [].",
+    "starter": "def solve(matrix):\n    return None\n",
+    "solution": "def solve(matrix):\n    if not matrix:\n        return []\n    return [[row[j] for row in matrix] for j in range(len(matrix[0]))]\n",
+    "visible": [
+      [
+        [
+          [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        ],
+        [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ]
+      ],
+      [
+        [
+          []
+        ],
+        []
+      ],
+      [
+        [
+          [
+            []
+          ]
+        ],
+        []
+      ]
+    ],
+    "hidden": [
+      [
+        [
+          [
+            [
+              17,
+              2,
+              3
+            ],
+            [
+              4,
+              5,
+              6
+            ]
+          ]
+        ],
+        [
+          [
+            17,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            6
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ]
+          ]
+        ],
+        [
+          [
+            1,
+            2,
+            3
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            [],
+            []
+          ]
+        ],
+        []
+      ]
+    ]
+  },
+  {
+    "id": "flatten_once",
+    "split": "train",
+    "instruction": "Flatten exactly one level of a nested list; retain deeper lists as elements.",
+    "starter": "def solve(rows):\n    return None\n",
+    "solution": "def solve(rows):\n    return [x for row in rows for x in row]\n",
+    "visible": [
+      [
+        [
+          [
+            [
+              1,
+              2
+            ],
+            [
+              3
+            ]
+          ]
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      [
+        [
+          []
+        ],
+        []
+      ],
+      [
+        [
+          [
+            [],
+            [
+              1
+            ]
+          ]
+        ],
+        [
+          1
+        ]
+      ]
+    ],
+    "hidden": [
+      [
+        [
+          [
+            [
+              [
+                7
+              ]
+            ],
+            [
+              8
+            ]
+          ]
+        ],
+        [
+          [
+            7
+          ],
+          8
+        ]
+      ],
+      [
+        [
+          [
+            [],
+            []
+          ]
+        ],
+        []
+      ],
+      [
+        [
+          [
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ]
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "pair_sum",
+    "split": "train",
+    "instruction": "Return the lexicographically smallest [i,j] with i < j and xs[i]+xs[j] == target, or None if no pair exists.",
+    "starter": "def solve(xs, target):\n    return None\n",
+    "solution": "def solve(xs, target):\n    for i in range(len(xs)):\n        for j in range(i+1, len(xs)):\n            if xs[i] + xs[j] == target:\n                return [i,j]\n    return None\n",
+    "visible": [
+      [
+        [
+          [
+            2,
+            7,
+            11
+          ],
+          9
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      [
+        [
+          [
+            1,
+            2
+          ],
+          8
+        ],
+        null
+      ],
+      [
+        [
+          [],
+          0
+        ],
+        null
+      ]
+    ],
+    "hidden": [
+      [
+        [
+          [
+            -8,
+            3,
+            5,
+            11
+          ],
+          3
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      [
+        [
+          [
+            1,
+            1,
+            1
+          ],
+          2
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      [
+        [
+          [
+            0
+          ],
+          0
+        ],
+        null
+      ]
+    ]
+  },
+  {
+    "id": "balanced_brackets",
+    "split": "train",
+    "instruction": "Return whether (), [], {} brackets in text are properly balanced; ignore other characters.",
+    "starter": "def solve(text):\n    return None\n",
+    "solution": "def solve(text):\n    stack = []\n    pairs = {\"(\": \")\", \"[\": \"]\", \"{\": \"}\"}\n    for c in text:\n        if c in pairs:\n            stack.append(pairs[c])\n        elif c in \")]}\":\n            if not stack or stack.pop() != c:\n                return False\n    return not stack\n",
+    "visible": [
+      [
+        [
+          "([])"
+        ],
+        true
+      ],
+      [
+        [
+          "([)]"
+        ],
+        false
+      ],
+      [
+        [
+          ""
+        ],
+        true
+      ]
+    ],
+    "hidden": [
+      [
+        [
+          "{rare[()]}"
+        ],
+        true
+      ],
+      [
+        [
+          "x]"
+        ],
+        false
+      ],
+      [
+        [
+          "((a)"
+        ],
+        false
+      ]
+    ]
+  },
+  {
+    "id": "normalize_path",
+    "split": "train",
+    "instruction": "Normalize an absolute slash-separated path: ignore empty and dot components, process double-dot without going above root; output starts with slash.",
+    "starter": "def solve(path):\n    return None\n",
+    "solution": "def solve(path):\n    parts = []\n    for p in path.split(\"/\"):\n        if p == \"..\":\n            if parts:\n                parts.pop()\n        elif p and p != \".\":\n            parts.append(p)\n    return \"/\" + \"/\".join(parts)\n",
+    "visible": [
+      [
+        [
+          "/a/./b/../c"
+        ],
+        "/a/c"
+      ],
+      [
+        [
+          "/"
+        ],
+        "/"
+      ],
+      [
+        [
+          "//a//"
+        ],
+        "/a"
+      ]
+    ],
+    "hidden": [
+      [
+        [
+          "/rare/../../x"
+        ],
+        "/x"
+      ],
+      [
+        [
+          "/../.."
+        ],
+        "/"
+      ],
+      [
+        [
+          "/a/b/.."
+        ],
+        "/a"
+      ]
+    ]
+  },
+  {
+    "id": "ceil_div",
+    "split": "train",
+    "instruction": "Return mathematical ceiling of a / b for integer a and positive integer b; use exact integer arithmetic.",
+    "starter": "def solve(a, b):\n    return None\n",
+    "solution": "def solve(a, b):\n    return -((-a) // b)\n",
+    "visible": [
+      [
+        [
+          7,
+          3
+        ],
+        3
+      ],
+      [
+        [
+          6,
+          3
+        ],
+        2
+      ],
+      [
+        [
+          0,
+          2
+        ],
+        0
+      ]
+    ],
+    "hidden": [
+      [
+        [
+          -17,
+          4
+        ],
+        -4
+      ],
+      [
+        [
+          -1,
+          3
+        ],
+        0
+      ],
+      [
+        [
+          1000000000000000001,
+          10
+        ],
+        100000000000000001
+      ]
+    ]
+  },
+  {
+    "id": "dedent_common",
+    "split": "validation",
+    "instruction": "Remove the minimum leading spaces among nonblank lines from every line. Blank lines become empty; preserve line count using newline separators. Inputs contain only spaces for indentation.",
+    "starter": "def solve(text):\n    return None\n",
+    "solution": "def solve(text):\n    lines = text.split(\"\\n\")\n    indents = [len(s)-len(s.lstrip(\" \")) for s in lines if s.strip()]\n    n = min(indents) if indents else 0\n    return \"\\n\".join([s[n:] if s.strip() else \"\" for s in lines])\n",
+    "visible": [
+      [
+        [
+          "  a\n    b"
+        ],
+        "a\n  b"
+      ],
+      [
+        [
+          ""
+        ],
+        ""
+      ],
+      [
+        [
+          "a\nb"
+        ],
+        "a\nb"
+      ]
+    ],
+    "hidden": [
+      [
+        [
+          "   rare\n \n     x"
+        ],
+        "rare\n\n  x"
+      ],
+      [
+        [
+          "  \n "
+        ],
+        "\n"
+      ],
+      [
+        [
+          " x\n"
+        ],
+        "x\n"
+      ]
+    ]
+  },
+  {
+    "id": "merge_intervals",
+    "split": "validation",
+    "instruction": "Merge overlapping or touching closed integer intervals [start,end]; return sorted intervals without mutating inputs.",
+    "starter": "def solve(intervals):\n    return None\n",
+    "solution": "def solve(intervals):\n    out = []\n    for a, b in sorted(intervals):\n        if out and a <= out[-1][1]:\n            out[-1][1] = max(out[-1][1], b)\n        else:\n            out.append([a,b])\n    return out\n",
+    "visible": [
+      [
+        [
+          [
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              5
+            ]
+          ]
+        ],
+        [
+          [
+            1,
+            5
+          ]
+        ]
+      ],
+      [
+        [
+          []
+        ],
+        []
+      ],
+      [
+        [
+          [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      ]
+    ],
+    "hidden": [
+      [
+        [
+          [
+            [
+              -9,
+              -4
+            ],
+            [
+              -5,
+              0
+            ]
+          ]
+        ],
+        [
+          [
+            -9,
+            0
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            [
+              2,
+              3
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        ],
+        [
+          [
+            1,
+            3
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            [
+              1,
+              9
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        ],
+        [
+          [
+            1,
+            9
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "roman_value",
+    "split": "validation",
+    "instruction": "Convert a valid uppercase Roman numeral (I,V,X,L,C,D,M) to its integer value using subtractive notation.",
+    "starter": "def solve(text):\n    return None\n",
+    "solution": "def solve(text):\n    values = {\"I\":1,\"V\":5,\"X\":10,\"L\":50,\"C\":100,\"D\":500,\"M\":1000}\n    out = 0\n    for i in range(len(text)):\n        v = values[text[i]]\n        out += -v if i+1 < len(text) and v < values[text[i+1]] else v\n    return out\n",
+    "visible": [
+      [
+        [
+          "III"
+        ],
+        3
+      ],
+      [
+        [
+          "IV"
+        ],
+        4
+      ],
+      [
+        [
+          "XII"
+        ],
+        12
+      ]
+    ],
+    "hidden": [
+      [
+        [
+          "MCMXCIV"
+        ],
+        1994
+      ],
+      [
+        [
+          "XLIX"
+        ],
+        49
+      ],
+      [
+        [
+          "CD"
+        ],
+        400
+      ]
+    ]
+  },
+  {
+    "id": "csv_quote",
+    "split": "validation",
+    "instruction": "Return a CSV field: wrap text in double quotes if it contains comma, double quote, CR or LF; double embedded double quotes. Otherwise return text unchanged.",
+    "starter": "def solve(text):\n    return None\n",
+    "solution": "def solve(text):\n    if \",\" in text or \"\\\"\" in text or \"\\n\" in text or \"\\r\" in text:\n        return \"\\\"\" + text.replace(\"\\\"\", \"\\\"\\\"\") + \"\\\"\"\n    return text\n",
+    "visible": [
+      [
+        [
+          "hello"
+        ],
+        "hello"
+      ],
+      [
+        [
+          "a,b"
+        ],
+        "\"a,b\""
+      ],
+      [
+        [
+          ""
+        ],
+        ""
+      ]
+    ],
+    "hidden": [
+      [
+        [
+          "rare\"x"
+        ],
+        "\"rare\"\"x\""
+      ],
+      [
+        [
+          "a\nb"
+        ],
+        "\"a\nb\""
+      ],
+      [
+        [
+          "a\rb"
+        ],
+        "\"a\rb\""
+      ]
+    ]
+  },
+  {
+    "id": "binary_search",
+    "split": "test",
+    "instruction": "Return first index of target in sorted integer xs, or -1. Use a binary search.",
+    "starter": "def solve(xs, target):\n    return None\n",
+    "solution": "def solve(xs, target):\n    lo = 0\n    hi = len(xs)\n    while lo < hi:\n        mid = (lo+hi)//2\n        if xs[mid] < target:\n            lo = mid+1\n        else:\n            hi = mid\n    return lo if lo < len(xs) and xs[lo] == target else -1\n",
+    "visible": [
+      [
+        [
+          [
+            1,
+            2,
+            3
+          ],
+          2
+        ],
+        1
+      ],
+      [
+        [
+          [],
+          1
+        ],
+        -1
+      ],
+      [
+        [
+          [
+            1,
+            3
+          ],
+          2
+        ],
+        -1
+      ]
+    ],
+    "hidden": [
+      [
+        [
+          [
+            1,
+            7,
+            7,
+            7,
+            9
+          ],
+          7
+        ],
+        1
+      ],
+      [
+        [
+          [
+            -9,
+            -2,
+            0
+          ],
+          -9
+        ],
+        0
+      ],
+      [
+        [
+          [
+            1
+          ],
+          2
+        ],
+        -1
+      ]
+    ]
+  },
+  {
+    "id": "edit_distance",
+    "split": "test",
+    "instruction": "Return Levenshtein edit distance between strings a and b (unit insertion, deletion, substitution costs).",
+    "starter": "def solve(a, b):\n    return None\n",
+    "solution": "def solve(a, b):\n    previous = list(range(len(b)+1))\n    for i in range(len(a)):\n        row = [i+1]\n        for j in range(len(b)):\n            row.append(min(row[-1]+1, previous[j+1]+1, previous[j]+(a[i] != b[j])))\n        previous = row\n    return previous[-1]\n",
+    "visible": [
+      [
+        [
+          "cat",
+          "cut"
+        ],
+        1
+      ],
+      [
+        [
+          "",
+          "abc"
+        ],
+        3
+      ],
+      [
+        [
+          "a",
+          "a"
+        ],
+        0
+      ]
+    ],
+    "hidden": [
+      [
+        [
+          "kitten",
+          "sitting"
+        ],
+        3
+      ],
+      [
+        [
+          "ab",
+          "ba"
+        ],
+        2
+      ],
+      [
+        [
+          "abc",
+          ""
+        ],
+        3
+      ]
+    ]
+  },
+  {
+    "id": "longest_common_prefix",
+    "split": "test",
+    "instruction": "Return the longest common prefix of strings; return empty string for an empty list.",
+    "starter": "def solve(strings):\n    return None\n",
+    "solution": "def solve(strings):\n    if not strings:\n        return \"\"\n    prefix = strings[0]\n    for s in strings[1:]:\n        while prefix and not s.startswith(prefix):\n            prefix = prefix[:-1]\n    return prefix\n",
+    "visible": [
+      [
+        [
+          [
+            "flower",
+            "flow",
+            "flight"
+          ]
+        ],
+        "fl"
+      ],
+      [
+        [
+          []
+        ],
+        ""
+      ],
+      [
+        [
+          [
+            "a"
+          ]
+        ],
+        "a"
+      ]
+    ],
+    "hidden": [
+      [
+        [
+          [
+            "rarely",
+            "rare",
+            "rarity"
+          ]
+        ],
+        "rar"
+      ],
+      [
+        [
+          [
+            "",
+            "abc"
+          ]
+        ],
+        ""
+      ],
+      [
+        [
+          [
+            "dog",
+            "cat"
+          ]
+        ],
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "gcd",
+    "split": "test",
+    "instruction": "Return nonnegative greatest common divisor of integers a,b; gcd(0,0)=0.",
+    "starter": "def solve(a, b):\n    return None\n",
+    "solution": "def solve(a, b):\n    a = abs(a)\n    b = abs(b)\n    while b:\n        a, b = b, a % b\n    return a\n",
+    "visible": [
+      [
+        [
+          12,
+          8
+        ],
+        4
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        0
+      ],
+      [
+        [
+          7,
+          3
+        ],
+        1
+      ]
+    ],
+    "hidden": [
+      [
+        [
+          -81,
+          27
+        ],
+        27
+      ],
+      [
+        [
+          0,
+          -15
+        ],
+        15
+      ],
+      [
+        [
+          -8,
+          -12
+        ],
+        4
+      ]
+    ]
+  },
+  {
+    "id": "base_encode",
+    "split": "test",
+    "instruction": "Encode nonnegative integer n in base 2 through 16 using lowercase digits; zero encodes as \"0\".",
+    "starter": "def solve(n, base):\n    return None\n",
+    "solution": "def solve(n, base):\n    digits = \"0123456789abcdef\"\n    if n == 0:\n        return \"0\"\n    out = \"\"\n    while n:\n        out = digits[n % base] + out\n        n //= base\n    return out\n",
+    "visible": [
+      [
+        [
+          10,
+          2
+        ],
+        "1010"
+      ],
+      [
+        [
+          0,
+          16
+        ],
+        "0"
+      ],
+      [
+        [
+          255,
+          16
+        ],
+        "ff"
+      ]
+    ],
+    "hidden": [
+      [
+        [
+          4095,
+          16
+        ],
+        "fff"
+      ],
+      [
+        [
+          17,
+          3
+        ],
+        "122"
+      ],
+      [
+        [
+          8,
+          8
+        ],
+        "10"
+      ]
+    ]
+  },
+  {
+    "id": "parse_query",
+    "split": "test",
+    "instruction": "Parse an undecoded query string: split on &, skip empty components, split each component on its first = (missing value is empty); collect repeated keys as lists preserving order. Do not URL-decode.",
+    "starter": "def solve(text):\n    return None\n",
+    "solution": "def solve(text):\n    out = {}\n    for part in text.split(\"&\"):\n        if not part:\n            continue\n        pieces = part.split(\"=\", 1)\n        key = pieces[0]\n        value = pieces[1] if len(pieces) > 1 else \"\"\n        out.setdefault(key, []).append(value)\n    return out\n",
+    "visible": [
+      [
+        [
+          "a=1&b=2"
+        ],
+        {
+          "a": [
+            "1"
+          ],
+          "b": [
+            "2"
+          ]
+        }
+      ],
+      [
+        [
+          ""
+        ],
+        {}
+      ],
+      [
+        [
+          "x"
+        ],
+        {
+          "x": [
+            ""
+          ]
+        }
+      ]
+    ],
+    "hidden": [
+      [
+        [
+          "rare=a=b&rare=c"
+        ],
+        {
+          "rare": [
+            "a=b",
+            "c"
+          ]
+        }
+      ],
+      [
+        [
+          "&=x&&a="
+        ],
+        {
+          "": [
+            "x"
+          ],
+          "a": [
+            ""
+          ]
+        }
+      ],
+      [
+        [
+          "a=%20"
+        ],
+        {
+          "a": [
+            "%20"
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "id": "rolling_mean",
+    "split": "test",
+    "instruction": "Return means of each complete consecutive window of width n in xs; n > 0; return [] if n exceeds length.",
+    "starter": "def solve(xs, n):\n    return None\n",
+    "solution": "def solve(xs, n):\n    return [sum(xs[i:i+n])/n for i in range(len(xs)-n+1)]\n",
+    "visible": [
+      [
+        [
+          [
+            1,
+            2,
+            3
+          ],
+          2
+        ],
+        [
+          1.5,
+          2.5
+        ]
+      ],
+      [
+        [
+          [],
+          1
+        ],
+        []
+      ],
+      [
+        [
+          [
+            1
+          ],
+          2
+        ],
+        []
+      ]
+    ],
+    "hidden": [
+      [
+        [
+          [
+            -17,
+            1,
+            4
+          ],
+          2
+        ],
+        [
+          -8,
+          2.5
+        ]
+      ],
+      [
+        [
+          [
+            1,
+            2
+          ],
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      [
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          3
+        ],
+        [
+          0
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "format_duration",
+    "split": "test",
+    "instruction": "Format nonnegative integer seconds as H:MM:SS with hours unbounded and two-digit minute/second fields.",
+    "starter": "def solve(seconds):\n    return None\n",
+    "solution": "def solve(seconds):\n    h = seconds // 3600\n    m = seconds // 60 % 60\n    s = seconds % 60\n    return str(h) + \":\" + (\"0\" if m < 10 else \"\") + str(m) + \":\" + (\"0\" if s < 10 else \"\") + str(s)\n",
+    "visible": [
+      [
+        [
+          0
+        ],
+        "0:00:00"
+      ],
+      [
+        [
+          3661
+        ],
+        "1:01:01"
+      ],
+      [
+        [
+          59
+        ],
+        "0:00:59"
+      ]
+    ],
+    "hidden": [
+      [
+        [
+          90061
+        ],
+        "25:01:01"
+      ],
+      [
+        [
+          3600
+        ],
+        "1:00:00"
+      ],
+      [
+        [
+          3599
+        ],
+        "0:59:59"
+      ]
+    ]
+  }
+]

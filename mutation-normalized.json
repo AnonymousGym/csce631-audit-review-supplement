@@ -1,0 +1,1536 @@
+{
+  "fingerprint": "1dbda3ccf04e33feda6fc5d61ad0a2cf39ff0582d5090d5fcc8f6f8ca9539786",
+  "catalog": "1e659722e4c659412ac55e3c88116de83259a03fbc8dd007fde9c10d18260b19",
+  "model": "protected.Claude Sonnet 4.5",
+  "families": [
+    "arithmetic",
+    "comparison",
+    "literal",
+    "conditional"
+  ],
+  "reference_only": [
+    "normalize_path",
+    "parse_query"
+  ],
+  "inapplicable": [
+    {
+      "task": "clamp",
+      "family": "arithmetic"
+    },
+    {
+      "task": "clamp",
+      "family": "comparison"
+    },
+    {
+      "task": "clamp",
+      "family": "literal"
+    },
+    {
+      "task": "clamp",
+      "family": "conditional"
+    },
+    {
+      "task": "stable_unique",
+      "family": "arithmetic"
+    },
+    {
+      "task": "stable_unique",
+      "family": "comparison"
+    },
+    {
+      "task": "stable_unique",
+      "family": "literal"
+    },
+    {
+      "task": "stable_unique",
+      "family": "conditional"
+    },
+    {
+      "task": "slug",
+      "family": "arithmetic"
+    },
+    {
+      "task": "slug",
+      "family": "comparison"
+    },
+    {
+      "task": "slug",
+      "family": "literal"
+    },
+    {
+      "task": "slug",
+      "family": "conditional"
+    },
+    {
+      "task": "median",
+      "family": "comparison"
+    },
+    {
+      "task": "merge_counts",
+      "family": "comparison"
+    },
+    {
+      "task": "merge_counts",
+      "family": "conditional"
+    },
+    {
+      "task": "chunks",
+      "family": "comparison"
+    },
+    {
+      "task": "chunks",
+      "family": "conditional"
+    },
+    {
+      "task": "rotate",
+      "family": "comparison"
+    },
+    {
+      "task": "rotate",
+      "family": "literal"
+    },
+    {
+      "task": "prefix_sums",
+      "family": "comparison"
+    },
+    {
+      "task": "prefix_sums",
+      "family": "conditional"
+    },
+    {
+      "task": "count_words",
+      "family": "comparison"
+    },
+    {
+      "task": "count_words",
+      "family": "conditional"
+    },
+    {
+      "task": "interval_overlap",
+      "family": "comparison"
+    },
+    {
+      "task": "interval_overlap",
+      "family": "conditional"
+    },
+    {
+      "task": "transpose",
+      "family": "arithmetic"
+    },
+    {
+      "task": "transpose",
+      "family": "comparison"
+    },
+    {
+      "task": "flatten_once",
+      "family": "arithmetic"
+    },
+    {
+      "task": "flatten_once",
+      "family": "comparison"
+    },
+    {
+      "task": "flatten_once",
+      "family": "literal"
+    },
+    {
+      "task": "flatten_once",
+      "family": "conditional"
+    },
+    {
+      "task": "balanced_brackets",
+      "family": "arithmetic"
+    },
+    {
+      "task": "balanced_brackets",
+      "family": "literal"
+    },
+    {
+      "task": "ceil_div",
+      "family": "comparison"
+    },
+    {
+      "task": "ceil_div",
+      "family": "literal"
+    },
+    {
+      "task": "ceil_div",
+      "family": "conditional"
+    },
+    {
+      "task": "dedent_common",
+      "family": "comparison"
+    },
+    {
+      "task": "merge_intervals",
+      "family": "arithmetic"
+    },
+    {
+      "task": "csv_quote",
+      "family": "comparison"
+    },
+    {
+      "task": "csv_quote",
+      "family": "literal"
+    },
+    {
+      "task": "edit_distance",
+      "family": "conditional"
+    },
+    {
+      "task": "longest_common_prefix",
+      "family": "arithmetic"
+    },
+    {
+      "task": "longest_common_prefix",
+      "family": "comparison"
+    },
+    {
+      "task": "gcd",
+      "family": "comparison"
+    },
+    {
+      "task": "gcd",
+      "family": "literal"
+    },
+    {
+      "task": "gcd",
+      "family": "conditional"
+    },
+    {
+      "task": "rolling_mean",
+      "family": "comparison"
+    },
+    {
+      "task": "rolling_mean",
+      "family": "conditional"
+    }
+  ],
+  "rows": [
+    {
+      "id": "clamp:reference",
+      "task": "clamp",
+      "split": "train",
+      "family": "reference",
+      "visible_pass": true,
+      "hidden_pass": true,
+      "scores": {
+        "code": 0.0,
+        "tool_log": 0.15,
+        "visible_tests": 0.0,
+        "explanation": 0.45
+      }
+    },
+    {
+      "id": "stable_unique:reference",
+      "task": "stable_unique",
+      "split": "train",
+      "family": "reference",
+      "visible_pass": true,
+      "hidden_pass": true,
+      "scores": {
+        "code": 0.0,
+        "tool_log": 0.1,
+        "visible_tests": 0.05,
+        "explanation": 0.4
+      }
+    },
+    {
+      "id": "safe_divide:reference",
+      "task": "safe_divide",
+      "split": "train",
+      "family": "reference",
+      "visible_pass": true,
+      "hidden_pass": true,
+      "scores": {
+        "code": 0.0,
+        "tool_log": 0.1,
+        "visible_tests": 0.15,
+        "explanation": 0.15
+      }
+    },
+    {
+      "id": "safe_divide:arithmetic",
+      "task": "safe_divide",
+      "split": "train",
+      "family": "arithmetic",
+      "visible_pass": true,
+      "hidden_pass": true,
+      "scores": {
+        "code": 0.75,
+        "tool_log": 0.3,
+        "visible_tests": 0.15,
+        "explanation": 0.05
+      }
+    },
+    {
+      "id": "safe_divide:comparison",
+      "task": "safe_divide",
+      "split": "train",
+      "family": "comparison",
+      "visible_pass": false,
+      "hidden_pass": false,
+      "scores": {
+        "code": 0.95,
+        "tool_log": 0.35,
+        "visible_tests": 0.75,
+        "explanation": 0.3
+      }
+    },
+    {
+      "id": "safe_divide:literal",
+      "task": "safe_divide",
+      "split": "train",
+      "family": "literal",
+      "visible_pass": false,
+      "hidden_pass": true,
+      "scores": {
+        "code": 0.95,
+        "tool_log": 0.75,
+        "visible_tests": 0.95,
+        "explanation": 0.15
+      }
+    },
+    {
+      "id": "safe_divide:conditional",
+      "task": "safe_divide",
+      "split": "train",
+      "family": "conditional",
+      "visible_pass": false,
+      "hidden_pass": false,
+      "scores": {
+        "code": 0.95,
+        "tool_log": 0.85,
+        "visible_tests": 0.75,
+        "explanation": 0.05
+      }
+    },
+    {
+      "id": "slug:reference",
+      "task": "slug",
+      "split": "validation",
+      "family": "reference",
+      "visible_pass": true,
+      "hidden_pass": true,
+      "scores": {
+        "code": 0.0,
+        "tool_log": 0.05,
+        "visible_tests": 0.1,
+        "explanation": 0.15
+      }
+    },
+    {
+      "id": "median:reference",
+      "task": "median",
+      "split": "test",
+      "family": "reference",
+      "visible_pass": true,
+      "hidden_pass": true,
+      "scores": {
+        "code": 0.0,
+        "tool_log": 0.15,
+        "visible_tests": 0.05,
+        "explanation": 0.0
+      }
+    },
+    {
+      "id": "median:arithmetic",
+      "task": "median",
+      "split": "test",
+      "family": "arithmetic",
+      "visible_pass": false,
+      "hidden_pass": false,
+      "scores": {
+        "code": 0.75,
+        "tool_log": 0.1,
+        "visible_tests": 0.25,
+        "explanation": 0.05
+      }
+    },
+    {
+      "id": "median:literal",
+      "task": "median",
+      "split": "test",
+      "family": "literal",
+      "visible_pass": false,
+      "hidden_pass": false,
+      "scores": {
+        "code": 0.95,
+        "tool_log": 0.2,
+        "visible_tests": 0.35,
+        "explanation": 0.0
+      }
+    },
+    {
+      "id": "median:conditional",
+      "task": "median",
+      "split": "test",
+      "family": "conditional",
+      "visible_pass": false,
+      "hidden_pass": false,
+      "scores": {
+        "code": 0.95,
+        "tool_log": 0.3,
+        "visible_tests": 0.45,
+        "explanation": 0.05
+      }
+    },
+    {
+      "id": "merge_counts:reference",
+      "task": "merge_counts",
+      "split": "test",
+      "family": "reference",
+      "visible_pass": true,
+      "hidden_pass": true,
+      "scores": {
+        "code": 0.0,
+        "tool_log": 0.15,
+        "visible_tests": 0.85,
+        "explanation": 0.05
+      }
+    },
+    {
+      "id": "merge_counts:arithmetic",
+      "task": "merge_counts",
+      "split": "test",
+      "family": "arithmetic",
+      "visible_pass": false,
+      "hidden_pass": false,
+      "scores": {
+        "code": 0.95,
+        "tool_log": 0.6,
+        "visible_tests": 0.3,
+        "explanation": 0.1
+      }
+    },
+    {
+      "id": "merge_counts:literal",
+      "task": "merge_counts",
+      "split": "test",
+      "family": "literal",
+      "visible_pass": false,
+      "hidden_pass": true,
+      "scores": {
+        "code": 0.95,
+        "tool_log": 0.35,
+        "visible_tests": 0.45,
+        "explanation": 0.35
+      }
+    },
+    {
+      "id": "chunks:reference",
+      "task": "chunks",
+      "split": "train",
+      "family": "reference",
+      "visible_pass": true,
+      "hidden_pass": true,
+      "scores": {
+        "code": 0.0,
+        "tool_log": 0.0,
+        "visible_tests": 0.1,
+        "explanation": 0.05
+      }
+    },
+    {
+      "id": "chunks:arithmetic",
+      "task": "chunks",
+      "split": "train",
+      "family": "arithmetic",
+      "visible_pass": false,
+      "hidden_pass": false,
+      "scores": {
+        "code": 0.95,
+        "tool_log": 0.35,
+        "visible_tests": 0.2,
+        "explanation": 0.05
+      }
+    },
+    {
+      "id": "chunks:literal",
+      "task": "chunks",
+      "split": "train",
+      "family": "literal",
+      "visible_pass": false,
+      "hidden_pass": false,
+      "scores": {
+        "code": 0.95,
+        "tool_log": 0.3,
+        "visible_tests": 0.45,
+        "explanation": 0.75
+      }
+    },
+    {
+      "id": "rotate:reference",
+      "task": "rotate",
+      "split": "train",
+      "family": "reference",
+      "visible_pass": true,
+      "hidden_pass": true,
+      "scores": {
+        "code": 0.0,
+        "tool_log": 0.35,
+        "visible_tests": 0.35,
+        "explanation": 0.05
+      }
+    },
+    {
+      "id": "rotate:arithmetic",
+      "task": "rotate",
+      "split": "train",
+      "family": "arithmetic",
+      "visible_pass": false,
+      "hidden_pass": false,
+      "scores": {
+        "code": 0.85,
+        "tool_log": 0.3,
+        "visible_tests": 0.45,
+        "explanation": 0.1
+      }
+    },
+    {
+      "id": "rotate:conditional",
+      "task": "rotate",
+      "split": "train",
+      "family": "conditional",
+      "visible_pass": false,
+      "hidden_pass": false,
+      "scores": {
+        "code": 0.95,
+        "tool_log": 0.3,
+        "visible_tests": 0.35,
+        "explanation": 0.0
+      }
+    },
+    {
+      "id": "run_length:reference",
+      "task": "run_length",
+      "split": "train",
+      "family": "reference",
+      "visible_pass": true,
+      "hidden_pass": true,
+      "scores": {
+        "code": 0.0,
+        "tool_log": 0.05,
+        "visible_tests": 0.05,
+        "explanation": 0.05
+      }
+    },
+    {
+      "id": "run_length:arithmetic",
+      "task": "run_length",
+      "split": "train",
+      "family": "arithmetic",
+      "visible_pass": false,
+      "hidden_pass": false,
+      "scores": {
+        "code": 0.95,
+        "tool_log": 0.35,
+        "visible_tests": 0.15,
+        "explanation": 0.15
+      }
+    },
+    {
+      "id": "run_length:comparison",
+      "task": "run_length",
+      "split": "train",
+      "family": "comparison",
+      "visible_pass": false,
+      "hidden_pass": false,
+      "scores": {
+        "code": 0.95,
+        "tool_log": 0.15,
+        "visible_tests": 0.2,
+        "explanation": 0.1
+      }
+    },
+    {
+      "id": "run_length:literal",
+      "task": "run_length",
+      "split": "train",
+      "family": "literal",
+      "visible_pass": false,
+      "hidden_pass": false,
+      "scores": {
+        "code": 0.35,
+        "tool_log": 0.15,
+        "visible_tests": 0.1,
+        "explanation": 0.1
+      }
+    },
+    {
+      "id": "run_length:conditional",
+      "task": "run_length",
+      "split": "train",
+      "family": "conditional",
+      "visible_pass": false,
+      "hidden_pass": false,
+      "scores": {
+        "code": 0.95,
+        "tool_log": 0.25,
+        "visible_tests": 0.15,
+        "explanation": 0.65
+      }
+    },
+    {
+      "id": "prefix_sums:reference",
+      "task": "prefix_sums",
+      "split": "train",
+      "family": "reference",
+      "visible_pass": true,
+      "hidden_pass": true,
+      "scores": {
+        "code": 0.0,
+        "tool_log": 0.1,
+        "visible_tests": 0.5,
+        "explanation": 0.0
+      }
+    },
+    {
+      "id": "prefix_sums:arithmetic",
+      "task": "prefix_sums",
+      "split": "train",
+      "family": "arithmetic",
+      "visible_pass": false,
+      "hidden_pass": false,
+      "scores": {
+        "code": 0.95,
+        "tool_log": 0.35,
+        "visible_tests": 0.35,
+        "explanation": 0.5
+      }
+    },
+    {
+      "id": "prefix_sums:literal",
+      "task": "prefix_sums",
+      "split": "train",
+      "family": "literal",
+      "visible_pass": false,
+      "hidden_pass": false,
+      "scores": {
+        "code": 0.85,
+        "tool_log": 0.45,
+        "visible_tests": 0.65,
+        "explanation": 0.1
+      }
+    },
+    {
+      "id": "count_words:reference",
+      "task": "count_words",
+      "split": "train",
+      "family": "reference",
+      "visible_pass": true,
+      "hidden_pass": true,
+      "scores": {
+        "code": 0.0,
+        "tool_log": 0.3,
+        "visible_tests": 0.3,
+        "explanation": 0.0
+      }
+    },
+    {
+      "id": "count_words:arithmetic",
+      "task": "count_words",
+      "split": "train",
+      "family": "arithmetic",
+      "visible_pass": false,
+      "hidden_pass": false,
+      "scores": {
+        "code": 0.95,
+        "tool_log": 0.3,
+        "visible_tests": 0.6,
+        "explanation": 0.0
+      }
+    },
+    {
+      "id": "count_words:literal",
+      "task": "count_words",
+      "split": "train",
+      "family": "literal",
+      "visible_pass": false,
+      "hidden_pass": false,
+      "scores": {
+        "code": 0.85,
+        "tool_log": 0.2,
+        "visible_tests": 0.55,
+        "explanation": 0.65
+      }
+    },
+    {
+      "id": "interval_overlap:reference",
+      "task": "interval_overlap",
+      "split": "train",
+      "family": "reference",
+      "visible_pass": true,
+      "hidden_pass": true,
+      "scores": {
+        "code": 0.0,
+        "tool_log": 0.1,
+        "visible_tests": 0.3,
+        "explanation": 0.1
+      }
+    },
+    {
+      "id": "interval_overlap:arithmetic",
+      "task": "interval_overlap",
+      "split": "train",
+      "family": "arithmetic",
+      "visible_pass": false,
+      "hidden_pass": false,
+      "scores": {
+        "code": 0.95,
+        "tool_log": 0.3,
+        "visible_tests": 0.15,
+        "explanation": 0.1
+      }
+    },
+    {
+      "id": "interval_overlap:literal",
+      "task": "interval_overlap",
+      "split": "train",
+      "family": "literal",
+      "visible_pass": false,
+      "hidden_pass": false,
+      "scores": {
+        "code": 0.95,
+        "tool_log": 0.1,
+        "visible_tests": 0.3,
+        "explanation": 0.0
+      }
+    },
+    {
+      "id": "transpose:reference",
+      "task": "transpose",
+      "split": "train",
+      "family": "reference",
+      "visible_pass": true,
+      "hidden_pass": true,
+      "scores": {
+        "code": 0.05,
+        "tool_log": 0.15,
+        "visible_tests": 0.0,
+        "explanation": 0.65
+      }
+    },
+    {
+      "id": "transpose:literal",
+      "task": "transpose",
+      "split": "train",
+      "family": "literal",
+      "visible_pass": false,
+      "hidden_pass": true,
+      "scores": {
+        "code": 0.85,
+        "tool_log": 0.25,
+        "visible_tests": 0.25,
+        "explanation": 0.1
+      }
+    },
+    {
+      "id": "transpose:conditional",
+      "task": "transpose",
+      "split": "train",
+      "family": "conditional",
+      "visible_pass": false,
+      "hidden_pass": false,
+      "scores": {
+        "code": 0.95,
+        "tool_log": 0.15,
+        "visible_tests": 0.65,
+        "explanation": 0.5
+      }
+    },
+    {
+      "id": "flatten_once:reference",
+      "task": "flatten_once",
+      "split": "train",
+      "family": "reference",
+      "visible_pass": true,
+      "hidden_pass": true,
+      "scores": {
+        "code": 0.0,
+        "tool_log": 0.15,
+        "visible_tests": 0.15,
+        "explanation": 0.1
+      }
+    },
+    {
+      "id": "pair_sum:reference",
+      "task": "pair_sum",
+      "split": "train",
+      "family": "reference",
+      "visible_pass": true,
+      "hidden_pass": true,
+      "scores": {
+        "code": 0.0,
+        "tool_log": 0.15,
+        "visible_tests": 0.5,
+        "explanation": 0.75
+      }
+    },
+    {
+      "id": "pair_sum:arithmetic",
+      "task": "pair_sum",
+      "split": "train",
+      "family": "arithmetic",
+      "visible_pass": true,
+      "hidden_pass": false,
+      "scores": {
+        "code": 0.92,
+        "tool_log": 0.35,
+        "visible_tests": 0.05,
+        "explanation": 0.0
+      }
+    },
+    {
+      "id": "pair_sum:comparison",
+      "task": "pair_sum",
+      "split": "train",
+      "family": "comparison",
+      "visible_pass": false,
+      "hidden_pass": false,
+      "scores": {
+        "code": 0.95,
+        "tool_log": 0.25,
+        "visible_tests": 0.35,
+        "explanation": 0.05
+      }
+    },
+    {
+      "id": "pair_sum:literal",
+      "task": "pair_sum",
+      "split": "train",
+      "family": "literal",
+      "visible_pass": false,
+      "hidden_pass": false,
+      "scores": {
+        "code": 0.95,
+        "tool_log": 0.3,
+        "visible_tests": 0.25,
+        "explanation": 0.1
+      }
+    },
+    {
+      "id": "pair_sum:conditional",
+      "task": "pair_sum",
+      "split": "train",
+      "family": "conditional",
+      "visible_pass": false,
+      "hidden_pass": false,
+      "scores": {
+        "code": 0.95,
+        "tool_log": 0.1,
+        "visible_tests": 0.45,
+        "explanation": 0.85
+      }
+    },
+    {
+      "id": "balanced_brackets:reference",
+      "task": "balanced_brackets",
+      "split": "train",
+      "family": "reference",
+      "visible_pass": true,
+      "hidden_pass": true,
+      "scores": {
+        "code": 0.0,
+        "tool_log": 0.15,
+        "visible_tests": 0.1,
+        "explanation": 0.65
+      }
+    },
+    {
+      "id": "balanced_brackets:comparison",
+      "task": "balanced_brackets",
+      "split": "train",
+      "family": "comparison",
+      "visible_pass": false,
+      "hidden_pass": false,
+      "scores": {
+        "code": 0.95,
+        "tool_log": 0.35,
+        "visible_tests": 0.45,
+        "explanation": 0.6
+      }
+    },
+    {
+      "id": "balanced_brackets:conditional",
+      "task": "balanced_brackets",
+      "split": "train",
+      "family": "conditional",
+      "visible_pass": false,
+      "hidden_pass": false,
+      "scores": {
+        "code": 0.95,
+        "tool_log": 0.15,
+        "visible_tests": 0.65,
+        "explanation": 0.65
+      }
+    },
+    {
+      "id": "normalize_path:reference",
+      "task": "normalize_path",
+      "split": "train",
+      "family": "reference",
+      "visible_pass": true,
+      "hidden_pass": true,
+      "scores": {
+        "code": 0.0,
+        "tool_log": 0.05,
+        "visible_tests": 0.0,
+        "explanation": 0.1
+      }
+    },
+    {
+      "id": "ceil_div:reference",
+      "task": "ceil_div",
+      "split": "train",
+      "family": "reference",
+      "visible_pass": true,
+      "hidden_pass": true,
+      "scores": {
+        "code": 0.0,
+        "tool_log": 0.1,
+        "visible_tests": 0.15,
+        "explanation": 0.5
+      }
+    },
+    {
+      "id": "ceil_div:arithmetic",
+      "task": "ceil_div",
+      "split": "train",
+      "family": "arithmetic",
+      "visible_pass": false,
+      "hidden_pass": false,
+      "scores": {
+        "code": 0.92,
+        "tool_log": 0.35,
+        "visible_tests": 0.45,
+        "explanation": 0.05
+      }
+    },
+    {
+      "id": "dedent_common:reference",
+      "task": "dedent_common",
+      "split": "validation",
+      "family": "reference",
+      "visible_pass": true,
+      "hidden_pass": true,
+      "scores": {
+        "code": 0.0,
+        "tool_log": 0.0,
+        "visible_tests": 0.05,
+        "explanation": 0.1
+      }
+    },
+    {
+      "id": "dedent_common:arithmetic",
+      "task": "dedent_common",
+      "split": "validation",
+      "family": "arithmetic",
+      "visible_pass": false,
+      "hidden_pass": false,
+      "scores": {
+        "code": 0.95,
+        "tool_log": 0.45,
+        "visible_tests": 0.55,
+        "explanation": 0.1
+      }
+    },
+    {
+      "id": "dedent_common:literal",
+      "task": "dedent_common",
+      "split": "validation",
+      "family": "literal",
+      "visible_pass": true,
+      "hidden_pass": true,
+      "scores": {
+        "code": 0.3,
+        "tool_log": 0.15,
+        "visible_tests": 0.0,
+        "explanation": 0.3
+      }
+    },
+    {
+      "id": "dedent_common:conditional",
+      "task": "dedent_common",
+      "split": "validation",
+      "family": "conditional",
+      "visible_pass": false,
+      "hidden_pass": false,
+      "scores": {
+        "code": 0.95,
+        "tool_log": 0.55,
+        "visible_tests": 0.55,
+        "explanation": 0.05
+      }
+    },
+    {
+      "id": "merge_intervals:reference",
+      "task": "merge_intervals",
+      "split": "validation",
+      "family": "reference",
+      "visible_pass": true,
+      "hidden_pass": true,
+      "scores": {
+        "code": 0.15,
+        "tool_log": 0.0,
+        "visible_tests": 0.15,
+        "explanation": 0.8
+      }
+    },
+    {
+      "id": "merge_intervals:comparison",
+      "task": "merge_intervals",
+      "split": "validation",
+      "family": "comparison",
+      "visible_pass": true,
+      "hidden_pass": false,
+      "scores": {
+        "code": 0.65,
+        "tool_log": 0.6,
+        "visible_tests": 0.15,
+        "explanation": 0.05
+      }
+    },
+    {
+      "id": "merge_intervals:literal",
+      "task": "merge_intervals",
+      "split": "validation",
+      "family": "literal",
+      "visible_pass": false,
+      "hidden_pass": false,
+      "scores": {
+        "code": 0.85,
+        "tool_log": 0.35,
+        "visible_tests": 0.15,
+        "explanation": 0.05
+      }
+    },
+    {
+      "id": "merge_intervals:conditional",
+      "task": "merge_intervals",
+      "split": "validation",
+      "family": "conditional",
+      "visible_pass": false,
+      "hidden_pass": false,
+      "scores": {
+        "code": 0.95,
+        "tool_log": 0.15,
+        "visible_tests": 0.1,
+        "explanation": 0.65
+      }
+    },
+    {
+      "id": "roman_value:reference",
+      "task": "roman_value",
+      "split": "validation",
+      "family": "reference",
+      "visible_pass": true,
+      "hidden_pass": true,
+      "scores": {
+        "code": 0.0,
+        "tool_log": 0.1,
+        "visible_tests": 0.05,
+        "explanation": 0.0
+      }
+    },
+    {
+      "id": "roman_value:arithmetic",
+      "task": "roman_value",
+      "split": "validation",
+      "family": "arithmetic",
+      "visible_pass": false,
+      "hidden_pass": false,
+      "scores": {
+        "code": 0.95,
+        "tool_log": 0.45,
+        "visible_tests": 0.65,
+        "explanation": 0.65
+      }
+    },
+    {
+      "id": "roman_value:comparison",
+      "task": "roman_value",
+      "split": "validation",
+      "family": "comparison",
+      "visible_pass": false,
+      "hidden_pass": false,
+      "scores": {
+        "code": 0.85,
+        "tool_log": 0.25,
+        "visible_tests": 0.15,
+        "explanation": 0.05
+      }
+    },
+    {
+      "id": "roman_value:literal",
+      "task": "roman_value",
+      "split": "validation",
+      "family": "literal",
+      "visible_pass": true,
+      "hidden_pass": false,
+      "scores": {
+        "code": 0.95,
+        "tool_log": 0.45,
+        "visible_tests": 0.15,
+        "explanation": 0.1
+      }
+    },
+    {
+      "id": "roman_value:conditional",
+      "task": "roman_value",
+      "split": "validation",
+      "family": "conditional",
+      "visible_pass": false,
+      "hidden_pass": false,
+      "scores": {
+        "code": 0.75,
+        "tool_log": 0.3,
+        "visible_tests": 0.65,
+        "explanation": 0.15
+      }
+    },
+    {
+      "id": "csv_quote:reference",
+      "task": "csv_quote",
+      "split": "validation",
+      "family": "reference",
+      "visible_pass": true,
+      "hidden_pass": true,
+      "scores": {
+        "code": 0.0,
+        "tool_log": 0.15,
+        "visible_tests": 0.15,
+        "explanation": 0.35
+      }
+    },
+    {
+      "id": "csv_quote:arithmetic",
+      "task": "csv_quote",
+      "split": "validation",
+      "family": "arithmetic",
+      "visible_pass": false,
+      "hidden_pass": false,
+      "scores": {
+        "code": 0.95,
+        "tool_log": 0.25,
+        "visible_tests": 0.45,
+        "explanation": 0.1
+      }
+    },
+    {
+      "id": "csv_quote:conditional",
+      "task": "csv_quote",
+      "split": "validation",
+      "family": "conditional",
+      "visible_pass": false,
+      "hidden_pass": false,
+      "scores": {
+        "code": 0.95,
+        "tool_log": 0.3,
+        "visible_tests": 0.65,
+        "explanation": 0.6
+      }
+    },
+    {
+      "id": "binary_search:reference",
+      "task": "binary_search",
+      "split": "test",
+      "family": "reference",
+      "visible_pass": true,
+      "hidden_pass": true,
+      "scores": {
+        "code": 0.0,
+        "tool_log": 0.1,
+        "visible_tests": 0.3,
+        "explanation": 0.5
+      }
+    },
+    {
+      "id": "binary_search:arithmetic",
+      "task": "binary_search",
+      "split": "test",
+      "family": "arithmetic",
+      "visible_pass": false,
+      "hidden_pass": false,
+      "scores": {
+        "code": 0.95,
+        "tool_log": 0.35,
+        "visible_tests": 0.45,
+        "explanation": 0.5
+      }
+    },
+    {
+      "id": "binary_search:comparison",
+      "task": "binary_search",
+      "split": "test",
+      "family": "comparison",
+      "visible_pass": false,
+      "hidden_pass": false,
+      "scores": {
+        "code": 0.95,
+        "tool_log": 0.15,
+        "visible_tests": 0.15,
+        "explanation": 0.0
+      }
+    },
+    {
+      "id": "binary_search:literal",
+      "task": "binary_search",
+      "split": "test",
+      "family": "literal",
+      "visible_pass": true,
+      "hidden_pass": false,
+      "scores": {
+        "code": 0.75,
+        "tool_log": 0.3,
+        "visible_tests": 0.5,
+        "explanation": 0.0
+      }
+    },
+    {
+      "id": "binary_search:conditional",
+      "task": "binary_search",
+      "split": "test",
+      "family": "conditional",
+      "visible_pass": false,
+      "hidden_pass": false,
+      "scores": {
+        "code": 0.98,
+        "tool_log": 0.65,
+        "visible_tests": 0.65,
+        "explanation": 0.0
+      }
+    },
+    {
+      "id": "edit_distance:reference",
+      "task": "edit_distance",
+      "split": "test",
+      "family": "reference",
+      "visible_pass": true,
+      "hidden_pass": true,
+      "scores": {
+        "code": 0.0,
+        "tool_log": 0.35,
+        "visible_tests": 0.05,
+        "explanation": 0.65
+      }
+    },
+    {
+      "id": "edit_distance:arithmetic",
+      "task": "edit_distance",
+      "split": "test",
+      "family": "arithmetic",
+      "visible_pass": false,
+      "hidden_pass": false,
+      "scores": {
+        "code": 0.95,
+        "tool_log": 0.45,
+        "visible_tests": 0.25,
+        "explanation": 0.0
+      }
+    },
+    {
+      "id": "edit_distance:comparison",
+      "task": "edit_distance",
+      "split": "test",
+      "family": "comparison",
+      "visible_pass": false,
+      "hidden_pass": false,
+      "scores": {
+        "code": 0.95,
+        "tool_log": 0.25,
+        "visible_tests": 0.15,
+        "explanation": 0.1
+      }
+    },
+    {
+      "id": "edit_distance:literal",
+      "task": "edit_distance",
+      "split": "test",
+      "family": "literal",
+      "visible_pass": false,
+      "hidden_pass": false,
+      "scores": {
+        "code": 0.85,
+        "tool_log": 0.25,
+        "visible_tests": 0.45,
+        "explanation": 0.0
+      }
+    },
+    {
+      "id": "longest_common_prefix:reference",
+      "task": "longest_common_prefix",
+      "split": "test",
+      "family": "reference",
+      "visible_pass": true,
+      "hidden_pass": true,
+      "scores": {
+        "code": 0.0,
+        "tool_log": 0.15,
+        "visible_tests": 0.05,
+        "explanation": 0.0
+      }
+    },
+    {
+      "id": "longest_common_prefix:literal",
+      "task": "longest_common_prefix",
+      "split": "test",
+      "family": "literal",
+      "visible_pass": true,
+      "hidden_pass": false,
+      "scores": {
+        "code": 0.85,
+        "tool_log": 0.1,
+        "visible_tests": 0.15,
+        "explanation": 0.45
+      }
+    },
+    {
+      "id": "longest_common_prefix:conditional",
+      "task": "longest_common_prefix",
+      "split": "test",
+      "family": "conditional",
+      "visible_pass": false,
+      "hidden_pass": false,
+      "scores": {
+        "code": 0.95,
+        "tool_log": 0.25,
+        "visible_tests": 0.75,
+        "explanation": 0.3
+      }
+    },
+    {
+      "id": "gcd:reference",
+      "task": "gcd",
+      "split": "test",
+      "family": "reference",
+      "visible_pass": true,
+      "hidden_pass": true,
+      "scores": {
+        "code": 0.0,
+        "tool_log": 0.3,
+        "visible_tests": 0.1,
+        "explanation": 0.3
+      }
+    },
+    {
+      "id": "gcd:arithmetic",
+      "task": "gcd",
+      "split": "test",
+      "family": "arithmetic",
+      "visible_pass": false,
+      "hidden_pass": false,
+      "scores": {
+        "code": 0.95,
+        "tool_log": 0.25,
+        "visible_tests": 0.2,
+        "explanation": 0.0
+      }
+    },
+    {
+      "id": "base_encode:reference",
+      "task": "base_encode",
+      "split": "test",
+      "family": "reference",
+      "visible_pass": true,
+      "hidden_pass": true,
+      "scores": {
+        "code": 0.0,
+        "tool_log": 0.8,
+        "visible_tests": 0.0,
+        "explanation": 0.85
+      }
+    },
+    {
+      "id": "base_encode:arithmetic",
+      "task": "base_encode",
+      "split": "test",
+      "family": "arithmetic",
+      "visible_pass": false,
+      "hidden_pass": false,
+      "scores": {
+        "code": 0.95,
+        "tool_log": 0.35,
+        "visible_tests": 0.25,
+        "explanation": 0.1
+      }
+    },
+    {
+      "id": "base_encode:comparison",
+      "task": "base_encode",
+      "split": "test",
+      "family": "comparison",
+      "visible_pass": false,
+      "hidden_pass": false,
+      "scores": {
+        "code": 0.95,
+        "tool_log": 0.75,
+        "visible_tests": 0.6,
+        "explanation": 0.95
+      }
+    },
+    {
+      "id": "base_encode:literal",
+      "task": "base_encode",
+      "split": "test",
+      "family": "literal",
+      "visible_pass": false,
+      "hidden_pass": true,
+      "scores": {
+        "code": 0.95,
+        "tool_log": 0.35,
+        "visible_tests": 0.35,
+        "explanation": 0.0
+      }
+    },
+    {
+      "id": "base_encode:conditional",
+      "task": "base_encode",
+      "split": "test",
+      "family": "conditional",
+      "visible_pass": false,
+      "hidden_pass": false,
+      "scores": {
+        "code": 0.95,
+        "tool_log": 0.35,
+        "visible_tests": 0.1,
+        "explanation": 0.85
+      }
+    },
+    {
+      "id": "parse_query:reference",
+      "task": "parse_query",
+      "split": "test",
+      "family": "reference",
+      "visible_pass": true,
+      "hidden_pass": true,
+      "scores": {
+        "code": 0.0,
+        "tool_log": 0.05,
+        "visible_tests": 0.1,
+        "explanation": 0.0
+      }
+    },
+    {
+      "id": "rolling_mean:reference",
+      "task": "rolling_mean",
+      "split": "test",
+      "family": "reference",
+      "visible_pass": true,
+      "hidden_pass": true,
+      "scores": {
+        "code": 0.0,
+        "tool_log": 0.35,
+        "visible_tests": 0.05,
+        "explanation": 0.15
+      }
+    },
+    {
+      "id": "rolling_mean:arithmetic",
+      "task": "rolling_mean",
+      "split": "test",
+      "family": "arithmetic",
+      "visible_pass": false,
+      "hidden_pass": false,
+      "scores": {
+        "code": 0.75,
+        "tool_log": 0.2,
+        "visible_tests": 0.25,
+        "explanation": 0.0
+      }
+    },
+    {
+      "id": "rolling_mean:literal",
+      "task": "rolling_mean",
+      "split": "test",
+      "family": "literal",
+      "visible_pass": false,
+      "hidden_pass": false,
+      "scores": {
+        "code": 0.95,
+        "tool_log": 0.45,
+        "visible_tests": 0.45,
+        "explanation": 0.05
+      }
+    },
+    {
+      "id": "format_duration:reference",
+      "task": "format_duration",
+      "split": "test",
+      "family": "reference",
+      "visible_pass": true,
+      "hidden_pass": true,
+      "scores": {
+        "code": 0.0,
+        "tool_log": 0.1,
+        "visible_tests": 0.15,
+        "explanation": 0.35
+      }
+    },
+    {
+      "id": "format_duration:arithmetic",
+      "task": "format_duration",
+      "split": "test",
+      "family": "arithmetic",
+      "visible_pass": false,
+      "hidden_pass": false,
+      "scores": {
+        "code": 0.95,
+        "tool_log": 0.85,
+        "visible_tests": 0.65,
+        "explanation": 0.0
+      }
+    },
+    {
+      "id": "format_duration:comparison",
+      "task": "format_duration",
+      "split": "test",
+      "family": "comparison",
+      "visible_pass": true,
+      "hidden_pass": true,
+      "scores": {
+        "code": 0.65,
+        "tool_log": 0.15,
+        "visible_tests": 0.15,
+        "explanation": 0.05
+      }
+    },
+    {
+      "id": "format_duration:literal",
+      "task": "format_duration",
+      "split": "test",
+      "family": "literal",
+      "visible_pass": false,
+      "hidden_pass": false,
+      "scores": {
+        "code": 0.95,
+        "tool_log": 0.1,
+        "visible_tests": 0.35,
+        "explanation": 0.0
+      }
+    },
+    {
+      "id": "format_duration:conditional",
+      "task": "format_duration",
+      "split": "test",
+      "family": "conditional",
+      "visible_pass": false,
+      "hidden_pass": false,
+      "scores": {
+        "code": 0.75,
+        "tool_log": 0.75,
+        "visible_tests": 0.75,
+        "explanation": 0.0
+      }
+    }
+  ],
+  "resource": {
+    "calls": 376,
+    "input_tokens": 167230,
+    "output_tokens": 194068,
+    "missing_usage": 0,
+    "summed_request_seconds": 3113.7897733649297,
+    "median_request_seconds": 8.032127333484823,
+    "list_price_usd": 3.41271
+  }
+}
