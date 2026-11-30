@@ -1,0 +1,6 @@
+numpy==1.26.4
+scipy==1.16.1
+httpx==0.28.1
+matplotlib==3.10.6
+reportlab==5.0.1
+PyMuPDF==1.28.2

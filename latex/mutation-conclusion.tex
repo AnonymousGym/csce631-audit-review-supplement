@@ -1,0 +1,17 @@
+The answer to the research question, on this finite benchmark, is no:
+the constrained minimax policy gains nothing from randomization. It
+selects a single pair, ties the best fixed pair, and beats uniform
+auditing on held-out templates. A post-hoc sweep shows that this holds at every
+feasible cutoff. The dual certificate explains why. On the training matrix every pair
+misses at least 1/8 of literal mutations, so the dual point mass on
+the literal family certifies that no mixture can go below 1/8, the value
+the best fixed pair already attains. In game-theoretic terms, randomization helps
+only when the loss matrix has complementary blind spots. The monitor's
+views here do not, partly by design, because the explanation is constant
+and the log largely duplicates the test summary. Uniform auditing is the costly choice
+because it skips the dominant view half the time. Adding the free visible-test
+gate in front of the pair produced the lowest observed worst-family loss
+without rejecting a reference, though the primary improvement rests on two
+hidden-only failures.
+
+In the separately scored follow-up, the frozen pair caught 7 of 7 additional hidden-only failures and rejected zero of 28 pooled references. The additional failures come from only three templates, and the references reuse ten templates. More independent tasks and views with complementary evidence would test the result more directly.

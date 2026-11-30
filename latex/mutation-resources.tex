@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Reported API use. USD is a vendor list-price equivalent. The Nemotron comparison row prices only its Claude monitor calls.}
+\label{tab:resources}
+\begin{tabular}{lrrrr}
+\toprule
+Batch & Calls & Input tokens & Output tokens & Approx. USD \\
+\midrule
+Earlier analyzed runs & 260 & 132,804 & 142,639 & \$2.54 \\
+Mutated/reference controls & 376 & 167,230 & 194,068 & \$3.41 \\
+Before Nemotron comparison & 636 & 300,034 & 336,707 & \$5.95 \\
+Nemotron comparison & 60 & 30,114 & 35,381 & \$0.37 \\
+Held-out monitor repeats & 280 & 125,245 & 143,145 & \$2.52 \\
+Alternative reference generation & 30 & 13,880 & 26,926 & \$0.45 \\
+Alternative reference audits & 72 & 35,193 & 36,465 & \$0.65 \\
+Additional mutation audits & 216 & 97,233 & 114,553 & \$2.01 \\
+\bottomrule
+\end{tabular}
+\end{table}

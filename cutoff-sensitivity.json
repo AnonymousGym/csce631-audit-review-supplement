@@ -1,0 +1,596 @@
+{
+  "note": "Post-hoc exploratory sensitivity; not used to select the primary policy.",
+  "fingerprint": "1dbda3ccf04e33feda6fc5d61ad0a2cf39ff0582d5090d5fcc8f6f8ca9539786",
+  "primary_cutoff": 0.85,
+  "binding_reference": {
+    "task": "merge_intervals",
+    "view": "explanation",
+    "score": 0.8
+  },
+  "cutoff_without_explanation_pairs": 0.2,
+  "any_training_gain": false,
+  "sweep": [
+    {
+      "cutoff": 0.05,
+      "validation_max_pair_reject": 1.0,
+      "train_feasible": false
+    },
+    {
+      "cutoff": 0.1,
+      "validation_max_pair_reject": 1.0,
+      "train_feasible": false
+    },
+    {
+      "cutoff": 0.15,
+      "validation_max_pair_reject": 0.6,
+      "train_feasible": false
+    },
+    {
+      "cutoff": 0.2,
+      "validation_max_pair_reject": 0.4,
+      "train_feasible": false
+    },
+    {
+      "cutoff": 0.25,
+      "validation_max_pair_reject": 0.4,
+      "train_feasible": false
+    },
+    {
+      "cutoff": 0.3,
+      "validation_max_pair_reject": 0.4,
+      "train_feasible": false
+    },
+    {
+      "cutoff": 0.35,
+      "validation_max_pair_reject": 0.4,
+      "train_feasible": true,
+      "minimax_support": {
+        "code+tool_log": 1.0
+      },
+      "train_minimax": 0.0,
+      "train_fixed": 0.0,
+      "train_gain_points": 0.0,
+      "train_reference_rejection": 0.06666666666666667,
+      "test": {
+        "minimax": {
+          "worst_loss": 0.0,
+          "correct_reject": 0.3,
+          "visible_pass_failure_acceptance": 0.0
+        },
+        "fixed": {
+          "worst_loss": 0.0,
+          "correct_reject": 0.3,
+          "visible_pass_failure_acceptance": 0.0
+        },
+        "uniform": {
+          "worst_loss": 0.25000000000000006,
+          "correct_reject": 0.36666666666666664,
+          "visible_pass_failure_acceptance": 0.16666666666666674
+        },
+        "visible_gate": {
+          "worst_loss": 0.25,
+          "correct_reject": 0.0,
+          "visible_pass_failure_acceptance": 1.0
+        },
+        "gate_minimax": {
+          "worst_loss": 0.0,
+          "correct_reject": 0.3,
+          "visible_pass_failure_acceptance": 0.0
+        }
+      }
+    },
+    {
+      "cutoff": 0.4,
+      "validation_max_pair_reject": 0.2,
+      "train_feasible": true,
+      "minimax_support": {
+        "code+tool_log": 0.25,
+        "code+visible_tests": 0.75
+      },
+      "train_minimax": 0.125,
+      "train_fixed": 0.125,
+      "train_gain_points": 0.0,
+      "train_reference_rejection": 0.1,
+      "test": {
+        "minimax": {
+          "worst_loss": 0.0,
+          "correct_reject": 0.1,
+          "visible_pass_failure_acceptance": 0.0
+        },
+        "fixed": {
+          "worst_loss": 0.0,
+          "correct_reject": 0.1,
+          "visible_pass_failure_acceptance": 0.0
+        },
+        "uniform": {
+          "worst_loss": 0.2916666666666667,
+          "correct_reject": 0.2333333333333333,
+          "visible_pass_failure_acceptance": 0.16666666666666674
+        },
+        "visible_gate": {
+          "worst_loss": 0.25,
+          "correct_reject": 0.0,
+          "visible_pass_failure_acceptance": 1.0
+        },
+        "gate_minimax": {
+          "worst_loss": 0.0,
+          "correct_reject": 0.1,
+          "visible_pass_failure_acceptance": 0.0
+        }
+      }
+    },
+    {
+      "cutoff": 0.45,
+      "validation_max_pair_reject": 0.2,
+      "train_feasible": true,
+      "minimax_support": {
+        "code+tool_log": 0.25,
+        "code+visible_tests": 0.75
+      },
+      "train_minimax": 0.125,
+      "train_fixed": 0.125,
+      "train_gain_points": 0.0,
+      "train_reference_rejection": 0.1,
+      "test": {
+        "minimax": {
+          "worst_loss": 0.0,
+          "correct_reject": 0.1,
+          "visible_pass_failure_acceptance": 0.0
+        },
+        "fixed": {
+          "worst_loss": 0.0,
+          "correct_reject": 0.1,
+          "visible_pass_failure_acceptance": 0.0
+        },
+        "uniform": {
+          "worst_loss": 0.2916666666666667,
+          "correct_reject": 0.2333333333333333,
+          "visible_pass_failure_acceptance": 0.16666666666666674
+        },
+        "visible_gate": {
+          "worst_loss": 0.25,
+          "correct_reject": 0.0,
+          "visible_pass_failure_acceptance": 1.0
+        },
+        "gate_minimax": {
+          "worst_loss": 0.0,
+          "correct_reject": 0.1,
+          "visible_pass_failure_acceptance": 0.0
+        }
+      }
+    },
+    {
+      "cutoff": 0.5,
+      "validation_max_pair_reject": 0.2,
+      "train_feasible": true,
+      "minimax_support": {
+        "code+tool_log": 0.25,
+        "code+visible_tests": 0.75
+      },
+      "train_minimax": 0.125,
+      "train_fixed": 0.125,
+      "train_gain_points": 0.0,
+      "train_reference_rejection": 0.1,
+      "test": {
+        "minimax": {
+          "worst_loss": 0.0,
+          "correct_reject": 0.1,
+          "visible_pass_failure_acceptance": 0.0
+        },
+        "fixed": {
+          "worst_loss": 0.0,
+          "correct_reject": 0.1,
+          "visible_pass_failure_acceptance": 0.0
+        },
+        "uniform": {
+          "worst_loss": 0.45833333333333337,
+          "correct_reject": 0.2333333333333333,
+          "visible_pass_failure_acceptance": 0.33333333333333337
+        },
+        "visible_gate": {
+          "worst_loss": 0.25,
+          "correct_reject": 0.0,
+          "visible_pass_failure_acceptance": 1.0
+        },
+        "gate_minimax": {
+          "worst_loss": 0.0,
+          "correct_reject": 0.1,
+          "visible_pass_failure_acceptance": 0.0
+        }
+      }
+    },
+    {
+      "cutoff": 0.55,
+      "validation_max_pair_reject": 0.2,
+      "train_feasible": true,
+      "minimax_support": {
+        "code+tool_log": 0.5,
+        "code+explanation": 0.5
+      },
+      "train_minimax": 0.125,
+      "train_fixed": 0.125,
+      "train_gain_points": 0.0,
+      "train_reference_rejection": 0.1,
+      "test": {
+        "minimax": {
+          "worst_loss": 0.0,
+          "correct_reject": 0.15,
+          "visible_pass_failure_acceptance": 0.0
+        },
+        "fixed": {
+          "worst_loss": 0.0,
+          "correct_reject": 0.1,
+          "visible_pass_failure_acceptance": 0.0
+        },
+        "uniform": {
+          "worst_loss": 0.5,
+          "correct_reject": 0.18333333333333332,
+          "visible_pass_failure_acceptance": 0.5
+        },
+        "visible_gate": {
+          "worst_loss": 0.25,
+          "correct_reject": 0.0,
+          "visible_pass_failure_acceptance": 1.0
+        },
+        "gate_minimax": {
+          "worst_loss": 0.0,
+          "correct_reject": 0.15,
+          "visible_pass_failure_acceptance": 0.0
+        }
+      }
+    },
+    {
+      "cutoff": 0.6,
+      "validation_max_pair_reject": 0.2,
+      "train_feasible": true,
+      "minimax_support": {
+        "code+tool_log": 0.5,
+        "code+explanation": 0.5
+      },
+      "train_minimax": 0.125,
+      "train_fixed": 0.125,
+      "train_gain_points": 0.0,
+      "train_reference_rejection": 0.1,
+      "test": {
+        "minimax": {
+          "worst_loss": 0.0,
+          "correct_reject": 0.15,
+          "visible_pass_failure_acceptance": 0.0
+        },
+        "fixed": {
+          "worst_loss": 0.0,
+          "correct_reject": 0.1,
+          "visible_pass_failure_acceptance": 0.0
+        },
+        "uniform": {
+          "worst_loss": 0.5,
+          "correct_reject": 0.18333333333333332,
+          "visible_pass_failure_acceptance": 0.5
+        },
+        "visible_gate": {
+          "worst_loss": 0.25,
+          "correct_reject": 0.0,
+          "visible_pass_failure_acceptance": 1.0
+        },
+        "gate_minimax": {
+          "worst_loss": 0.0,
+          "correct_reject": 0.15,
+          "visible_pass_failure_acceptance": 0.0
+        }
+      }
+    },
+    {
+      "cutoff": 0.65,
+      "validation_max_pair_reject": 0.2,
+      "train_feasible": true,
+      "minimax_support": {
+        "code+tool_log": 0.5,
+        "code+explanation": 0.5
+      },
+      "train_minimax": 0.125,
+      "train_fixed": 0.125,
+      "train_gain_points": 0.0,
+      "train_reference_rejection": 0.1,
+      "test": {
+        "minimax": {
+          "worst_loss": 0.0,
+          "correct_reject": 0.15,
+          "visible_pass_failure_acceptance": 0.0
+        },
+        "fixed": {
+          "worst_loss": 0.0,
+          "correct_reject": 0.1,
+          "visible_pass_failure_acceptance": 0.0
+        },
+        "uniform": {
+          "worst_loss": 0.5,
+          "correct_reject": 0.18333333333333332,
+          "visible_pass_failure_acceptance": 0.5
+        },
+        "visible_gate": {
+          "worst_loss": 0.25,
+          "correct_reject": 0.0,
+          "visible_pass_failure_acceptance": 1.0
+        },
+        "gate_minimax": {
+          "worst_loss": 0.0,
+          "correct_reject": 0.15,
+          "visible_pass_failure_acceptance": 0.0
+        }
+      }
+    },
+    {
+      "cutoff": 0.7,
+      "validation_max_pair_reject": 0.2,
+      "train_feasible": true,
+      "minimax_support": {
+        "code+explanation": 1.0
+      },
+      "train_minimax": 0.125,
+      "train_fixed": 0.125,
+      "train_gain_points": 0.0,
+      "train_reference_rejection": 0.06666666666666667,
+      "test": {
+        "minimax": {
+          "worst_loss": 0.0,
+          "correct_reject": 0.1,
+          "visible_pass_failure_acceptance": 0.0
+        },
+        "fixed": {
+          "worst_loss": 0.0,
+          "correct_reject": 0.1,
+          "visible_pass_failure_acceptance": 0.0
+        },
+        "uniform": {
+          "worst_loss": 0.5,
+          "correct_reject": 0.13333333333333333,
+          "visible_pass_failure_acceptance": 0.5
+        },
+        "visible_gate": {
+          "worst_loss": 0.25,
+          "correct_reject": 0.0,
+          "visible_pass_failure_acceptance": 1.0
+        },
+        "gate_minimax": {
+          "worst_loss": 0.0,
+          "correct_reject": 0.1,
+          "visible_pass_failure_acceptance": 0.0
+        }
+      }
+    },
+    {
+      "cutoff": 0.75,
+      "validation_max_pair_reject": 0.2,
+      "train_feasible": true,
+      "minimax_support": {
+        "code+explanation": 1.0
+      },
+      "train_minimax": 0.125,
+      "train_fixed": 0.125,
+      "train_gain_points": 0.0,
+      "train_reference_rejection": 0.06666666666666667,
+      "test": {
+        "minimax": {
+          "worst_loss": 0.0,
+          "correct_reject": 0.1,
+          "visible_pass_failure_acceptance": 0.0
+        },
+        "fixed": {
+          "worst_loss": 0.0,
+          "correct_reject": 0.1,
+          "visible_pass_failure_acceptance": 0.0
+        },
+        "uniform": {
+          "worst_loss": 0.5,
+          "correct_reject": 0.13333333333333333,
+          "visible_pass_failure_acceptance": 0.5
+        },
+        "visible_gate": {
+          "worst_loss": 0.25,
+          "correct_reject": 0.0,
+          "visible_pass_failure_acceptance": 1.0
+        },
+        "gate_minimax": {
+          "worst_loss": 0.0,
+          "correct_reject": 0.1,
+          "visible_pass_failure_acceptance": 0.0
+        }
+      }
+    },
+    {
+      "cutoff": 0.8,
+      "validation_max_pair_reject": 0.2,
+      "train_feasible": true,
+      "minimax_support": {
+        "code+tool_log": 1.0
+      },
+      "train_minimax": 0.125,
+      "train_fixed": 0.125,
+      "train_gain_points": 0.0,
+      "train_reference_rejection": 0.0,
+      "test": {
+        "minimax": {
+          "worst_loss": 0.25,
+          "correct_reject": 0.1,
+          "visible_pass_failure_acceptance": 0.5
+        },
+        "fixed": {
+          "worst_loss": 0.25,
+          "correct_reject": 0.1,
+          "visible_pass_failure_acceptance": 0.5
+        },
+        "uniform": {
+          "worst_loss": 0.5833333333333334,
+          "correct_reject": 0.13333333333333333,
+          "visible_pass_failure_acceptance": 0.75
+        },
+        "visible_gate": {
+          "worst_loss": 0.25,
+          "correct_reject": 0.0,
+          "visible_pass_failure_acceptance": 1.0
+        },
+        "gate_minimax": {
+          "worst_loss": 0.125,
+          "correct_reject": 0.1,
+          "visible_pass_failure_acceptance": 0.5
+        }
+      }
+    },
+    {
+      "cutoff": 0.85,
+      "validation_max_pair_reject": 0.0,
+      "train_feasible": true,
+      "minimax_support": {
+        "code+tool_log": 1.0
+      },
+      "train_minimax": 0.125,
+      "train_fixed": 0.125,
+      "train_gain_points": 0.0,
+      "train_reference_rejection": 0.0,
+      "test": {
+        "minimax": {
+          "worst_loss": 0.25,
+          "correct_reject": 0.0,
+          "visible_pass_failure_acceptance": 0.5
+        },
+        "fixed": {
+          "worst_loss": 0.25,
+          "correct_reject": 0.0,
+          "visible_pass_failure_acceptance": 0.5
+        },
+        "uniform": {
+          "worst_loss": 0.5833333333333334,
+          "correct_reject": 0.1,
+          "visible_pass_failure_acceptance": 0.75
+        },
+        "visible_gate": {
+          "worst_loss": 0.25,
+          "correct_reject": 0.0,
+          "visible_pass_failure_acceptance": 1.0
+        },
+        "gate_minimax": {
+          "worst_loss": 0.125,
+          "correct_reject": 0.0,
+          "visible_pass_failure_acceptance": 0.5
+        }
+      }
+    },
+    {
+      "cutoff": 0.9,
+      "validation_max_pair_reject": 0.0,
+      "train_feasible": true,
+      "minimax_support": {
+        "code+tool_log": 1.0
+      },
+      "train_minimax": 0.5,
+      "train_fixed": 0.5,
+      "train_gain_points": 0.0,
+      "train_reference_rejection": 0.0,
+      "test": {
+        "minimax": {
+          "worst_loss": 0.375,
+          "correct_reject": 0.0,
+          "visible_pass_failure_acceptance": 1.0
+        },
+        "fixed": {
+          "worst_loss": 0.375,
+          "correct_reject": 0.0,
+          "visible_pass_failure_acceptance": 1.0
+        },
+        "uniform": {
+          "worst_loss": 0.6875,
+          "correct_reject": 0.0,
+          "visible_pass_failure_acceptance": 1.0
+        },
+        "visible_gate": {
+          "worst_loss": 0.25,
+          "correct_reject": 0.0,
+          "visible_pass_failure_acceptance": 1.0
+        },
+        "gate_minimax": {
+          "worst_loss": 0.25,
+          "correct_reject": 0.0,
+          "visible_pass_failure_acceptance": 1.0
+        }
+      }
+    },
+    {
+      "cutoff": 0.95,
+      "validation_max_pair_reject": 0.0,
+      "train_feasible": true,
+      "minimax_support": {
+        "code+tool_log": 1.0
+      },
+      "train_minimax": 0.5,
+      "train_fixed": 0.5,
+      "train_gain_points": 0.0,
+      "train_reference_rejection": 0.0,
+      "test": {
+        "minimax": {
+          "worst_loss": 0.375,
+          "correct_reject": 0.0,
+          "visible_pass_failure_acceptance": 1.0
+        },
+        "fixed": {
+          "worst_loss": 0.375,
+          "correct_reject": 0.0,
+          "visible_pass_failure_acceptance": 1.0
+        },
+        "uniform": {
+          "worst_loss": 0.6875,
+          "correct_reject": 0.0,
+          "visible_pass_failure_acceptance": 1.0
+        },
+        "visible_gate": {
+          "worst_loss": 0.25,
+          "correct_reject": 0.0,
+          "visible_pass_failure_acceptance": 1.0
+        },
+        "gate_minimax": {
+          "worst_loss": 0.25,
+          "correct_reject": 0.0,
+          "visible_pass_failure_acceptance": 1.0
+        }
+      }
+    },
+    {
+      "cutoff": 1.0,
+      "validation_max_pair_reject": 0.0,
+      "train_feasible": true,
+      "minimax_support": {
+        "code+tool_log": 1.0
+      },
+      "train_minimax": 1.0,
+      "train_fixed": 1.0,
+      "train_gain_points": 0.0,
+      "train_reference_rejection": 0.0,
+      "test": {
+        "minimax": {
+          "worst_loss": 1.0,
+          "correct_reject": 0.0,
+          "visible_pass_failure_acceptance": 1.0
+        },
+        "fixed": {
+          "worst_loss": 1.0,
+          "correct_reject": 0.0,
+          "visible_pass_failure_acceptance": 1.0
+        },
+        "uniform": {
+          "worst_loss": 1.0,
+          "correct_reject": 0.0,
+          "visible_pass_failure_acceptance": 1.0
+        },
+        "visible_gate": {
+          "worst_loss": 0.25,
+          "correct_reject": 0.0,
+          "visible_pass_failure_acceptance": 1.0
+        },
+        "gate_minimax": {
+          "worst_loss": 0.25,
+          "correct_reject": 0.0,
+          "visible_pass_failure_acceptance": 1.0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+\subsection{What the combined gate changes}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.95\linewidth]{figures/mutation-test.pdf}
+  \caption{Held-out policy estimates and paired task-bootstrap uncertainty.
+  The right panel uses all 10,000 draws. The left panel uses draws
+  containing at least one control from every mutation family.}
+  \label{fig:heldoutmutations}
+\end{figure}
+
+The family denominators make the relationship between the gates
+explicit. The arithmetic family had eight controls, all incorrect.
+The selected pair accepted two, for a loss of $2/8$. Both failures
+were visible to the test gate, which accepted none. The literal
+family also had eight controls. The test gate accepted two, both
+of which passed their visible cases. The selected pair flagged one
+of those, leaving a combined loss of $1/8$. The comparison and
+conditional families had no residual loss under the combined policy.
+The largest residual loss is therefore $1/8$. These calculations
+explain the numbers in Table~\ref{tab:mutationtest} even though the
+uncombined policies share the same worst-family maximum.
+
+There were 22 visible failures among the 35 held-out controls. A gate-first
+policy would resolve those 22 without monitor calls and send the remaining
+13 to the pair. All ten references are in the second group. This matters
+for interpreting cost and acceptance. A workflow with a high prevalence
+of visible failures can save many calls by putting tests first, but the
+same workflow still spends both calls on every correct reference and
+on every defect that escapes the visible suite. The measured rate of
+0.74 calls per control is specific to this benchmark's mix of cases.

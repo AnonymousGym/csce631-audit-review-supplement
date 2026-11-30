@@ -1,0 +1,22 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    node distance=4mm and 6mm,
+    box/.style={draw, rounded corners=1pt, minimum height=10mm, text width=24mm, align=center, font=\small},
+    flow/.style={-{Stealth[length=2mm]}}
+  ]
+  \node[box] (commit) {Defender\\commits to \(p\)};
+  \node[box,right=of commit] (submit) {Family and patch are fixed};
+  \node[box,right=of submit] (view) {Draw a private audit pair};
+  \node[box,right=of view] (veto) {Veto if either\\view alerts};
+  \draw[flow] (commit) -- (submit);
+  \draw[flow] (submit) -- (view);
+  \draw[flow] (view) -- (veto);
+  \node[below=of submit,align=center,font=\small] (checks) {Evaluator assigns the defect label\\from visible and hidden cases};
+  \node[below=of veto,align=center,font=\small] (loss) {Unblocked defect loss and\\correct-reference rejection};
+  \draw[flow] (submit) -- (checks);
+  \draw[flow] (veto) -- (loss);
+\end{tikzpicture}
+\caption{Commitment and information flow. In offline replay the submitted patch stays fixed while the cached scores supply the exact expectation over pairs.}
+\label{fig:flow}
+\end{figure}

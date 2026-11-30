@@ -1,0 +1,60 @@
+{
+  "mutations_by_split": {
+    "train": {
+      "visible_fail": 25,
+      "hidden_only": 1,
+      "no_failure_observed": 1
+    },
+    "validation": {
+      "visible_fail": 9,
+      "hidden_only": 2,
+      "no_failure_observed": 1
+    },
+    "test": {
+      "visible_fail": 22,
+      "hidden_only": 2,
+      "no_failure_observed": 1
+    }
+  },
+  "label_swap_diagnostics": {
+    "minimax_vs_uniform": {
+      "difference": -0.33333333333333337,
+      "label_swaps": 1024,
+      "two_sided_p": 0.0078125
+    },
+    "gate_minimax_vs_visible_gate": {
+      "difference": -0.125,
+      "label_swaps": 1024,
+      "two_sided_p": 1.0
+    }
+  },
+  "uniform_bootstrap": {
+    "mean_of_family_maxima": 0.6524350837222525,
+    "max_of_family_means": 0.5811114417656073
+  },
+  "two_sided_exact_intervals": {
+    "test_reject": [
+      0.0,
+      0.3084971078187608
+    ],
+    "validation_reject": [
+      0.0,
+      0.5218237501049814
+    ],
+    "test_hidden_only_detected": [
+      0.01257911709342505,
+      0.9874208829065749
+    ]
+  },
+  "independent_zero_rejection_refs_for_one_sided_95_below_10": 29,
+  "ordinary_correct_rejection": {
+    "claude": {
+      "correct": 9,
+      "rejected": 0
+    },
+    "nemotron": {
+      "correct": 10,
+      "rejected": 0
+    }
+  }
+}

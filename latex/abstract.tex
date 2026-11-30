@@ -1,0 +1,20 @@
+When an LLM monitor can afford only two of four evidence views per coding
+submission, should the auditor randomize which two it reads? We model audit
+allocation as a constrained zero-sum commitment game. The defender commits to
+a distribution over view pairs, an opponent picks the defect family that is
+worst for that distribution, and a linear program limits rejection of correct
+work. We score 94 fixed benchmark submissions (correct references and
+single-edit mutations) from 30 coding templates with live Claude Sonnet 4.5
+monitors. We set the cutoff on 5 validation templates, fit on 15 training
+templates, and evaluate on 10 held-out templates. The minimax solution is a pure
+strategy: three code-containing pairs tie, and the solver selects code plus
+interaction log. Randomization brings no gain at the
+primary cutoff, and none at any cutoff in a post-hoc sweep. On ten held-out
+templates the fitted pair has 25.0\% worst-family
+incorrect acceptance and beats uniform pair selection (58.3\%; paired
+difference $-33.3$ points, 95\% task-bootstrap interval $[-43.8,-11.9]$).
+Running a deterministic visible-test gate before the pair lowers the
+observed loss to 12.5\% without rejecting any reference. In a separate follow-up, the same pair
+caught 7 of 7 hidden-only failures and rejected no correct reference
+among 28 submissions across ten templates. The hidden-only subgroup and
+number of independent templates remain small.

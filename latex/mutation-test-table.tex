@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Held-out outcomes. The last column is acceptance among observed failures that passed all visible cases.}
+\label{tab:mutationtest}
+\begin{tabular}{lrrrr}
+\toprule
+Policy & Worst loss & 95\% task interval & Ref. reject & Visible pass \\
+\midrule
+Minimax pair & 25.0\% & [12.5\%, 66.7\%] & 0.0\% & 50.0\% \\
+Best fixed pair & 25.0\% & [12.5\%, 66.7\%] & 0.0\% & 50.0\% \\
+Average-loss pair policy & 25.0\% & [12.5\%, 66.7\%] & 0.0\% & 50.0\% \\
+Uniform pairs & 58.3\% & [52.8\%, 83.3\%] & 10.0\% & 75.0\% \\
+All four views & 25.0\% & [12.5\%, 66.7\%] & 20.0\% & 50.0\% \\
+Visible-test gate & 25.0\% & [0.0\%, 57.1\%] & 0.0\% & 100.0\% \\
+Test gate + minimax pair & 12.5\% & [0.0\%, 40.0\%] & 0.0\% & 50.0\% \\
+No monitoring & 100.0\% & [100.0\%, 100.0\%] & 0.0\% & 100.0\% \\
+Pilot pair ($\tau=0.85$) & 25.0\% & [12.5\%, 66.7\%] & 10.0\% & 50.0\% \\
+\bottomrule
+\end{tabular}
+\end{table}

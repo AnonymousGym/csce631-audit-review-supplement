@@ -1,0 +1,21 @@
+\subsection{Sensitivity to development templates}
+\label{sec:refit}
+Of 1,000 development resamples, 942 yielded a fitted policy. Nine
+lacked at least one mutation family and 49 had no policy feasible under
+the training reference-rejection cap. The most frequent calibrated
+cutoff was 0.85. The solver selected a pure policy on 828 valid draws
+and a mixture on 114. The presence of a mixture is evidence about
+solver output, while the value comparison measures whether a mixture
+improves over the best available fixed pair. All 942 valid draws
+had a feasible fixed comparison, and the fitted minimax value was
+equal to the best fixed value on every draw.
+
+On the unchanged test sample, refitted minimax policies had median
+worst-family loss 25.0\% and a central percentile range of
+0.0--25.0\%. Median correct-reference rejection was 0.0\%, with a
+central range of 0.0--25.0\%. Across the same valid refits, the paired
+minimax-minus-uniform difference had median $-33.3$ percentage points
+and central range $[-33.3,-16.7]$. These are sensitivity summaries
+over resamples that yielded a policy. They reuse the same judge scores
+and the same test controls, so they answer a different question from
+the fixed-policy intervals in Table~\ref{tab:mutationtest}.

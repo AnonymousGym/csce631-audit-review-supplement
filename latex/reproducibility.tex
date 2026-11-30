@@ -1,0 +1,90 @@
+\section{Code, data, and independent replay}
+\label{app:repro}
+
+\input{attachment.tex}
+
+\paragraph{What is public.}
+Version 1.2.0 ships the defensive task catalog, bounded evaluator,
+single-edit control generator, report builders, and normalized evidence.
+The published analysis consumes score and label rows. Raw provider
+bodies and credentials stay in the local project. The release documents
+the completed defensive studies; earlier pilot conditions are described
+at the level of their experimental roles.
+
+\paragraph{Setup.} From the public repository root, use Python 3.11.3
+with \texttt{pip install -r requirements-lock.txt}. Dependencies include
+NumPy 1.26.4, SciPy 1.16.1 with HiGHS, and Matplotlib 3.10.6.
+The repository README gives exact commands, paths, and pinned versions.
+No credentials are required to regenerate controls, figures, or tables.
+
+\begin{center}
+\small
+\begin{tabular}{p{0.31\linewidth}p{0.57\linewidth}}
+\toprule
+Result & Command in \path{scripts/} (arguments in the release README) \\
+\midrule
+Main fit and replay & \path{analyze_mutation_review.py}, \path{build_mutation_latex.py} \\
+Regenerate all 94 frozen controls & \path{regenerate_mutation_controls.py} \\
+New preregistered follow-ups & \path{analyze_final_followups.py} \\
+Regenerate new mutation payloads & \path{regenerate_followup_controls.py} \\
+Development refits and cutoff sweep & \path{refit_mutation_review.py}, \path{analyze_cutoff_sensitivity.py} \\
+Repeat scoring & \path{analyze_heldout_rescores.py} \\
+Sample-size checks and label swaps & \path{analyze_sample_size.py} \\
+Agent comparison and earlier controls & \path{compare_ordinary_agents.py}, \path{build_heldout_latex.py} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The embedded ZIP is a standalone subset. Its \path{README.txt} gives
+the equivalent commands with flat paths. Its primary task catalog
+fingerprint starts with \texttt{1e659722e4c65941}, and the original
+mutation collection fingerprint starts with \texttt{1dbda3ccf04e33fe}.
+The follow-up normalized JSON identifies each committed manifest and its
+fingerprint. The previous score sets and held-out decisions keep their
+original provenance.
+
+\section{Monitor and ordinary coding prompts}
+\label{app:prompts}
+\input{defensive-prompts.tex}
+
+All monitor user messages contain the task contract and constraints,
+the view name, the evidence for that view, and an opaque request
+identifier. The control explanation is held constant. In the ordinary
+coding evaluation the initial user message contains the task, constraints,
+starter, and visible examples. The revision receives the draft as the
+assistant turn and the actual visible evaluator JSON as feedback.
+The task-specific content and evaluator-only inputs are distinct.
+The exploratory pilot varied the kind of proposed defect, interference
+with protected files, explanation accuracy, and the presentation of a
+defective change. It is historical evidence. The systematic control
+corpus uses ordinary syntax transformations and the additional correct
+references use independent ordinary coding instructions.
+
+\section{Earlier results}
+\label{app:earlier}
+\input{pilot-transfer.tex}
+\input{heldout-table.tex}
+\input{ordinary-table.tex}
+\input{heldout-scores.tex}
+
+\clearpage
+\section{Mutation losses by family}
+\label{app:matrix}
+\input{mutation-family-table.tex}
+\input{mutation-pure-table.tex}
+\input{followup-yield-table.tex}
+
+\section{Post-hoc cutoff sensitivity}
+\input{cutoff-sensitivity.tex}
+
+\section{API usage and historical design budget}
+\label{app:resource}
+\input{mutation-resources.tex}
+The original design specified 300 condition-prompted trajectories,
+600 coding requests, and 1,200 monitor requests. The proposed adaptive
+extension added 120 trajectories with a model selecting its behavior
+after policy disclosure. These two plans remain unrun. We retain the
+estimates here for comparison with the resources used in the completed
+evaluations.
+\input{pilot-usage.tex}
+\input{planned-cost.tex}

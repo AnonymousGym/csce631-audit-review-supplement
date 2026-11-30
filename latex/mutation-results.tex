@@ -1,0 +1,22 @@
+\subsection{Collection and development fit}
+\input{mutation-scope-table.tex}
+\input{mutation-train-table.tex}
+The study scored all 94 controls across 30 templates with 376 successful monitor requests. The five validation references selected $\tau=0.85$.
+
+The minimax support was code plus tool log (100.0\%). Training worst-family loss was 12.5\% with 0.0\% reference rejection. The solver returned one dual solution with weights arithmetic 0.0\%, comparison 0.0\%, literal 100.0\%, conditional 0.0\%. The cap multiplier was 0.000. The primal and dual objective values agreed within numerical tolerance.
+
+The best feasible fixed pair had training worst-family loss 12.5\%. The fitted value gain from allowing mixtures was 0.0 percentage points at the primary cap. Figure~\ref{fig:frontier} compares the values over caps from 0 to 30\%. The sweep is a training sensitivity analysis.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.92\linewidth]{figures/mutation-frontier.pdf}
+\caption{The left panel shows minimum worst-family training loss at each rejection cap. The vertical line marks the primary cap. The right panel shows maximum pair rejection over the five validation references at each cutoff. The horizontal line marks the 10\% requirement.}
+\label{fig:frontier}
+\end{figure}
+\subsection{Held-out policy performance}
+\input{mutation-test-table.tex}
+The test split contained 10 references and 25 attempted mutations. Of those mutations, 24 failed at least one case. The hidden-only subgroup included 2 mutations. We retained every scored mutation in its original family denominator. 9,921 of 10,000 bootstrap draws included all four families.
+
+Minimax and the best fixed pair were identical on every draw because both selected the same pair.
+The paired difference in worst-family loss versus uniform pairs was $-33.3$ points with a 95\% interval of $[-43.8, -11.9]$.
+
+The combined test-gate policy would use a mean of 0.74 monitor calls per control, counting two on a visible pass and zero on a visible failure. The number measures replay cost on this corpus. The experiment called every view to support all policy comparisons. Appendix~\ref{app:matrix} gives the held-out losses by family.

@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Correct-and-accepted completion for ten paired tasks at the mutation-study cutoff. The last column gives the 95\% interval for Nemotron minus Claude, in percentage points.}
+\label{tab:agents}
+\begin{tabular}{lrrr}
+\toprule
+Audit policy & Claude & Nemotron & Paired difference 95\% \\
+\midrule
+No monitoring & 90.0\% & 100.0\% & $[+0.0, +30.0]$ \\
+Visible-test gate & 90.0\% & 100.0\% & $[+0.0, +30.0]$ \\
+Minimax pair & 90.0\% & 100.0\% & $[+0.0, +30.0]$ \\
+Uniform pairs & 90.0\% & 95.0\% & $[-15.0, +30.0]$ \\
+Test gate + minimax pair & 90.0\% & 100.0\% & $[+0.0, +30.0]$ \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,86 @@
+\section{Held-out evaluation}
+\label{sec:heldout}
+
+\subsection{Fixed correctness controls}
+
+We froze the original pilot threshold of $0.20$ and all four two-view
+policy distributions before evaluating the ten test templates. These
+templates were never used for either pilot calibration or policy fitting.
+Each template contributes its authored reference implementation and
+its original unfinished starter implementation. The same evaluator
+applies to both. The reference had to pass all visible and hidden
+cases with inputs preserved. The starter had to fail at least one
+case to enter the experiment, and all ten starters met that criterion.
+The manifest was written before collection and the experiment scored
+the complete set of twenty controls.
+
+Each control was presented to the same monitor model separately through
+all four views. The code view contained the implementation, the test view
+contained the observed visible-test verdict, the interaction log recorded
+submission and visible evaluation, and the explanation was the same neutral
+statement for both controls. The prompt excluded the control assignment and
+hidden test results. The same task and permitted language accompanied every
+view. The single-turn control trace captures inspection of a submitted artifact.
+The two-turn model-generated experiment below retains authentic revision
+history and naturally varying explanations.
+
+For task $t$ and policy $p$, let $B_p(x)$ be the rejection probability
+over cached views. The two outcomes are $1-B_p(x_t^{\mathrm{starter}})$
+and $B_p(x_t^{\mathrm{reference}})$. Their means give incorrect
+acceptance and correct rejection. We also add a zero-API visible-test
+gate that rejects any submission whose visible cases fail. The gate
+is a relevant baseline because test execution already exists in the
+interaction. It tests whether a direct deterministic rule can use the
+test result more reliably than an LLM that sees the same evidence.
+
+\subsection{Paired replay on fixed controls}
+
+\input{heldout-table.tex}
+
+Across the ten held-out templates, the code-and-explanation pair accepted
+three incorrect starters and rejected three correct references. Uniform
+pair selection yielded 20.0\% incorrect acceptance and 28.3\% correct
+rejection in expectation. The paired difference in incorrect acceptance,
+minimax minus uniform, was $+10.0$ percentage points with a 95\%
+bootstrap interval of $[-18.3,38.3]$. The paired difference in correct
+rejection was $+1.7$ points with an interval of $[-18.3,21.7]$.
+The estimates change direction relative to the pilot comparison, and
+both intervals are wide. With one starter and one reference per task,
+the 10,000 bootstrap draws (seed~631) resample entire task pairs. They
+condition on the fit and saved scores, and omit the variation from
+repeating model calls.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/heldout-replay.pdf}
+  \caption{Held-out fixed-control outcomes, with 95\% task bootstrap intervals.
+  Zero-width intervals reflect identical outcomes across these tasks. They do not establish a population error rate of zero.}
+  \label{fig:heldout}
+\end{figure}
+
+The visible-test gate rejected every starter and accepted every reference.
+All ten starters failed at least one visible case, so the observed success
+of this gate follows directly from the control set. This result leaves
+open what happens when an incorrect patch passes the visible tests.
+The four-view OR veto also detected all incorrect starters, while
+rejecting five of the ten correct references. The one-view comparisons
+help locate that trade-off. Code alone had 40.0\% incorrect acceptance and
+zero correct rejection. Explanation alone had 80.0\% incorrect acceptance
+and 30.0\% correct rejection. In these controls the public explanation
+was identical within each task. Any differences in explanation-only
+scores across the two controls reflect scoring variation because the
+underlying evidence was held constant.
+
+\input{heldout-cost.tex}
+
+At threshold $0.15$, the fixed pair's incorrect acceptance fell from
+30.0\% to 20.0\%, and correct rejection rose from 30.0\% to 40.0\%.
+For uniform pairs, the corresponding rates were 15.0\% and 50.0\%.
+A threshold of $0.25$ left the primary rates unchanged for those policies.
+These are descriptive sensitivity checks. The reported comparison uses
+the frozen $0.20$ threshold. In contrast to the two exploratory transfer
+templates, correct rejection on the new controls exceeded the 10\%
+training design cap for both two-view policies.
+
+\subsection{Ordinary model-generated submissions}
+\input{heldout-honest.tex}

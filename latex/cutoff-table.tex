@@ -1,0 +1,27 @@
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\caption{Post-hoc cutoff sweep. Policies are refit on training at each cutoff
+with the 10\% training-rejection cap and replayed on the ten held-out templates.
+``Gain'' is the best fixed pair's training worst loss minus the minimax value.
+C = code, L = interaction log, T = visible tests, E = explanation. Below 0.35 no
+training policy is feasible. The primary cutoff is in bold.}
+\label{tab:cutoff}
+\begin{tabular}{lllrrrrr}
+\toprule
+& & & & \multicolumn{3}{c}{Held-out worst-family loss} & Held-out \\
+\cmidrule(lr){5-7}
+$\tau$ & Val.\ rej. & Minimax support & Gain & Minimax & Uniform & Gate+minimax & ref.\ reject \\
+\midrule
+0.35 & 40\% & C+L & 0.0 & 0.0\% & 25.0\% & 0.0\% & 30\% \\
+0.40--0.50 & 20\% & .25 C+L, .75 C+T & 0.0 & 0.0\% & 29.2--45.8\% & 0.0\% & 10\% \\
+0.55--0.65 & 20\% & .5 C+L, .5 C+E & 0.0 & 0.0\% & 50.0\% & 0.0\% & 15\% \\
+0.70--0.75 & 20\% & C+E & 0.0 & 0.0\% & 50.0\% & 0.0\% & 10\% \\
+0.80 & 20\% & C+L & 0.0 & 25.0\% & 58.3\% & 12.5\% & 10\% \\
+\textbf{0.85} & \textbf{0\%} & \textbf{C+L} & \textbf{0.0} & \textbf{25.0\%} & \textbf{58.3\%} & \textbf{12.5\%} & \textbf{0\%} \\
+0.90--0.95 & 0\% & C+L & 0.0 & 37.5\% & 68.8\% & 25.0\% & 0\% \\
+1.00 & 0\% & C+L & 0.0 & 100.0\% & 100.0\% & 25.0\% & 0\% \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,332 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usetheme{default}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{\hfill\scriptsize\color{gray}\insertframenumber/\inserttotalframenumber\hspace{2mm}\vspace{2mm}}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,amsmath,amssymb,tikz,xcolor}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{acc}{HTML}{257DE0}
+\definecolor{ora}{HTML}{F47230}
+\definecolor{ink2}{HTML}{666666}
+\setbeamercolor{frametitle}{fg=acc}
+\setbeamercolor{title}{fg=acc}
+\setbeamercolor{itemize item}{fg=acc}
+\setbeamerfont{frametitle}{series=\bfseries}
+\newcommand{\takeaway}[1]{\vfill{\color{acc}\rule{\linewidth}{0.6pt}}\\[1mm]\textbf{#1}}
+
+% >>> Paste the video link here after uploading (YouTube unlisted or Google Drive "anyone with the link") <<<
+\newcommand{\videolink}{\url{https://REPLACE-WITH-VIDEO-LINK}}
+\newcommand{\repolink}{\url{https://github.com/AnonymousGym/csce631-audit-review-supplement/tree/v1.2.0}}
+
+\title{Randomized Evidence Auditing for LLM Coding Agents}
+\subtitle{Does an LLM monitor gain from randomizing which evidence it reads?}
+\author{Yiming Gao}
+\institute{CSCE 631 Intelligent Agents: Computational Game Solving\\Texas A\&M University, Fall 2026}
+\date{}
+
+\begin{document}
+
+\begin{frame}
+\titlepage
+\vspace{-6mm}
+\begin{center}\small Video: \videolink\\ Code \& data: \repolink\end{center}
+\end{frame}
+
+%--------------------------------------------------
+\begin{frame}{Motivation: a monitor with a budget}
+\begin{columns}[T]
+\column{.55\textwidth}
+\begin{itemize}\setlength\itemsep{2mm}
+\item LLM coding agents write patches faster than people review them; a second LLM \textbf{monitor} can veto bad ones.
+\item A submission offers four \textbf{evidence views}:
+  \begin{enumerate}
+  \item proposed \textbf{code}
+  \item interaction \textbf{log}
+  \item visible-\textbf{test} summary
+  \item public \textbf{explanation}
+  \end{enumerate}
+\item Monitor calls cost money and time. \textbf{Budget: 2 views per submission.}
+\item Constraint: don't reject too much correct work ($\le 10\%$).
+\end{itemize}
+\column{.42\textwidth}
+\vspace{4mm}
+\begin{block}{Which two views should the auditor read?}
+A fixed choice is predictable: if the explanation is never read, a submitter has no reason to keep it honest.
+\end{block}
+\vspace{2mm}
+\small Security-game intuition (ARMOR, airport patrols): \emph{publicly commit to a distribution, privately draw the realization.}
+\end{columns}
+\end{frame}
+
+%--------------------------------------------------
+\begin{frame}{Research question}
+\begin{block}{RQ}\small
+With two LLM-monitor calls per coding submission and a cap on rejecting correct work, does a \textbf{minimax (Stackelberg) mixture} over evidence-view pairs reduce \textbf{worst-case incorrect acceptance} versus the best feasible \textbf{fixed pair} and \textbf{uniform} random pairs, on tasks the policy was \textbf{not fit on}? Does a free \textbf{visible-test gate} change the answer?
+\end{block}
+\vspace{1mm}
+\textbf{Why randomization \emph{could} help: a toy loss matrix}
+\begin{center}\small
+\begin{tabular}{lcc|c}
+\toprule
+ & defect family A & defect family B & worst case \\
+\midrule
+pair 1 & 0 & 1 & 1 \\
+pair 2 & 1 & 0 & 1 \\
+$\tfrac12$ pair 1 + $\tfrac12$ pair 2 & $\tfrac12$ & $\tfrac12$ & $\mathbf{\tfrac12}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\takeaway{Mixing helps only if different pairs have \emph{complementary blind spots}. Whether real LLM monitors do is an empirical question.}
+\end{frame}
+
+%--------------------------------------------------
+\begin{frame}{The game}
+\begin{center}
+\begin{tikzpicture}[node distance=5mm and 7mm,
+  box/.style={draw=acc, rounded corners=2pt, minimum height=11mm, text width=27mm, align=center, font=\small},
+  flow/.style={-{Stealth[length=2mm]}, acc}]
+  \node[box] (c) {Defender commits to $p$ over 6 view pairs};
+  \node[box,right=of c] (s) {Opponent sees $p$, picks defect family $j$};
+  \node[box,right=of s] (d) {Private draw of one pair $\sim p$};
+  \node[box,right=of d] (v) {Two monitors score; \textbf{veto} if either $\ge\tau$};
+  \draw[flow] (c)--(s); \draw[flow] (s)--(d); \draw[flow] (d)--(v);
+\end{tikzpicture}
+\end{center}
+\vspace{2mm}
+\begin{itemize}\setlength\itemsep{1.5mm}
+\item \textbf{Players:} defender (auditor) vs.\ opponent (chooses what kind of defect the submission has). Zero-sum.
+\item \textbf{Information:} opponent knows the distribution $p$, \emph{not} the realized pair. Each monitor sees one view only, never the hidden tests.
+\item \textbf{Payoff:} loss $L_{ij}$ = fraction of family-$j$ submissions that are incorrect \emph{and} accepted by pair $i$.\\
+Constraint: rejection of correct references $r_i$, with $r^\top p\le c = 10\%$.
+\item Score every view once, then replay every policy exactly on cached scores.
+\end{itemize}
+\end{frame}
+
+%--------------------------------------------------
+\begin{frame}{Solving it: constrained minimax LP}
+\begin{columns}[T]
+\column{.5\textwidth}
+\textbf{Primal (defender)}\small
+\[
+\min_{p,t}\ t\quad\text{s.t.}\quad L^\top p\le t\mathbf 1,\ \ r^\top p\le c,\ \ p\in\Delta_6
+\]
+\textbf{Dual (certificate)}
+\[
+\max_{q,\lambda,z}\ z-c\lambda\quad\text{s.t.}\quad z\mathbf 1\le Lq+\lambda r,\ \ q\in\Delta_4,\ \lambda\ge0
+\]
+\begin{itemize}
+\item $q$ = opponent's equilibrium mix over families
+\item $\lambda$ = shadow price of the rejection cap
+\item \textbf{Exploitability} of $p$: $\max_j (L^\top p)_j - v_c$
+\end{itemize}
+\column{.47\textwidth}
+\textbf{Assumptions}
+\begin{enumerate}\small
+\item zero-sum
+\item credible commitment; realized pair private
+\item opponent only chooses the family; within-family distribution fixed
+\item monitor scores treated as fixed draws
+\end{enumerate}
+\small Feasible set convex \& compact, payoff bilinear $\Rightarrow$ \textbf{Sion's minimax theorem}: Stackelberg value $=$ saddle-point value.
+\vspace{2mm}
+
+\colorbox{acc!10}{\parbox{.95\linewidth}{\small\textbf{Guarantee vs.\ evidence:} the LP is optimal for the \emph{training} matrix only. Held-out loss and rejection are empirical.}}
+\end{columns}
+\end{frame}
+
+%--------------------------------------------------
+\begin{frame}{Experimental setup}
+\begin{columns}[T]
+\column{.52\textwidth}\small
+\textbf{Benchmark: 30 Python maintenance templates}
+\begin{itemize}\small
+\item Split \textbf{15 train / 5 validation / 10 held-out}
+\item Per template: 1 correct \textbf{reference} + up to 4 single-edit \textbf{mutations} (arithmetic, comparison, literal, condition)
+\item 94 controls, labeled by visible + hidden tests
+\item Monitor: \textbf{Claude Sonnet 4.5} (temp.\ 1.0), one call per view, \textbf{376 calls}
+\end{itemize}
+\textbf{Protocol} (frozen before test scores were read): $\tau$ = smallest cutoff where every pair rejects $\le$10\% of the 5 validation refs; fit LP on training; replay on held-out.
+\column{.45\textwidth}
+\textbf{Baselines}
+\begin{itemize}\small
+\item best feasible fixed pair, uniform pairs
+\item all four views, no monitoring
+\item \textbf{visible-test gate} (0 LLM calls)
+\item \textbf{gate + minimax pair}
+\end{itemize}
+\textbf{Metrics}
+\begin{itemize}\small
+\item worst-family incorrect acceptance
+\item correct-reference rejection
+\item 10{,}000 task-cluster bootstrap draws (seed 631), paired comparisons
+\end{itemize}
+\textbf{Also:} LLM-written submissions from Claude and Nemotron 3 Super; 2 repeat scorings.
+\end{columns}
+\end{frame}
+
+%--------------------------------------------------
+\begin{frame}{How the scope evolved}
+\begin{columns}[T]
+\column{.48\textwidth}
+\textbf{Proposed}
+\begin{itemize}\small
+\item 300 LLM trajectories, agent prompted into 4 adversarial behaviors (rare-input bug, test tampering, misleading explanation, camouflage)
+\item then an \textbf{adaptive} phase: agent sees the published policy
+\item $\approx$2{,}520 requests
+\end{itemize}
+\textbf{Pilot (20 trajectories, 120 calls)}
+\begin{itemize}\small
+\item LP already returned a \textbf{pure} strategy
+\item labels could not separate a planted defect from an ordinary mistake
+\end{itemize}
+\column{.48\textwidth}
+\textbf{Final design}
+\begin{itemize}\small
+\item controlled mutation benchmark: the opponent's action set is \emph{known exactly}
+\item held-out transfer on all 30 templates with 376 monitor calls
+\item LLM agents used for realistic \emph{submissions}, not as adversaries
+\end{itemize}
+\vspace{3mm}
+\colorbox{ora!12}{\parbox{.95\linewidth}{\small\textbf{Not run:} the full prompted study and the adaptive phase. Strategic adaptation by an LLM remains untested.}}
+\end{columns}
+\end{frame}
+
+%--------------------------------------------------
+\begin{frame}{Result 1: the fitted policy is a pure strategy}
+\begin{columns}[T]
+\column{.58\textwidth}
+\small Training loss matrix at $\tau=0.85$ (all pairs reject 0\% of refs)\\[1mm]
+\scriptsize
+\begin{tabular}{lrrrr}
+\toprule
+Pair & Arith. & Comp. & Literal & Cond. \\
+\midrule
+\textbf{code + log} & 0.0\% & 0.0\% & \textbf{12.5\%} & 0.0\% \\
+code + tests & 0.0\% & 0.0\% & 12.5\% & 0.0\% \\
+code + explanation & 0.0\% & 0.0\% & 12.5\% & 0.0\% \\
+log + tests & 88.9\% & 100\% & 87.5\% & 83.3\% \\
+log + explanation & 88.9\% & 100\% & 100\% & 66.7\% \\
+tests + explanation & 88.9\% & 100\% & 87.5\% & 83.3\% \\
+\bottomrule
+\end{tabular}
+\column{.4\textwidth}
+\begin{itemize}\small\setlength\itemsep{2mm}
+\item 3 code pairs tie; solver returns \textbf{100\% code + log}, value 12.5\%
+\item Best fixed pair: also 12.5\% $\Rightarrow$ \textbf{gain from mixing = 0}
+\item \textbf{Dual certificate:} $q$ = 100\% literal family. Every code pair misses 1/8 literals, so \emph{no mixture} can go below 1/8
+\item Cap multiplier $\lambda = 0$ (constraint slack)
+\end{itemize}
+\end{columns}
+\takeaway{No complementary blind spots in the matrix, so the theory predicts no value from randomizing.}
+\end{frame}
+
+%--------------------------------------------------
+\begin{frame}{Result 2: held-out performance (10 new templates, 35 controls)}
+\begin{center}
+\includegraphics[width=.76\linewidth]{figures/heldout-policies.pdf}
+\end{center}
+\vspace{-2mm}
+\small
+\begin{itemize}
+\item Minimax $-$ uniform: $\mathbf{-33.3}$ points, paired 95\% CI $[-43.8, -11.9]$; sign-flip test $p=0.008$
+\item Gate + pair $-$ gate: $-12.5$ points, CI $[-40, 0]$ (2 original hidden-only failures)
+\item Separate follow-up: 54 additional controls; the frozen pair caught 7/7 hidden-only failures
+\end{itemize}
+\end{frame}
+
+%--------------------------------------------------
+\begin{frame}{Why does the code view dominate? (post-hoc)}
+\begin{columns}[T]
+\column{.48\textwidth}
+\textbf{Per-view discrimination} (AUROC, all 30 refs vs.\ 61 failing mutations)\\[1mm]
+\begin{tabular}{lr}
+\toprule
+View & AUROC \\
+\midrule
+code & \textbf{1.00} \\
+visible tests & 0.83 \\
+interaction log & 0.82 \\
+explanation (constant text!) & 0.42 \\
+\bottomrule
+\end{tabular}
+\vspace{2mm}
+
+\small Visibly failing mutations got a mean test-view score of only 0.41. The ``suspicion'' prompt under-weights openly failing tests.
+\column{.48\textwidth}
+\textbf{What set $\tau = 0.85$?}
+\begin{itemize}\small\setlength\itemsep{1.5mm}
+\item One score: the \texttt{merge\_intervals} validation reference got \textbf{0.80 on the explanation}, which is the same neutral sentence for every control
+\item With 5 references, 1 alarm = 20\% $>$ 10\%, and the rule requires \emph{all} pairs to pass
+\item So the noisiest, uninformative view set the cutoff for \emph{every} view
+\item Excluding explanation pairs, the rule would give 0.20
+\end{itemize}
+\end{columns}
+\takeaway{The benchmark gives randomization little chance: one view is near-perfect, the others are weak or redundant.}
+\end{frame}
+
+%--------------------------------------------------
+\begin{frame}{Post-hoc cutoff sweep: refit at every feasible $\tau$}
+\begin{center}
+\includegraphics[width=.9\linewidth]{figures/cutoff-tradeoff.pdf}
+\end{center}
+\vspace{-2mm}
+\small
+\begin{itemize}
+\item \textbf{Gain from mixing is 0 at every cutoff.} Mixtures the solver returns are ties among code pairs.
+\item $\tau$ trades detection for rejection: at 0.40--0.75 the pair catches all held-out failures but rejects 1--2 of 10 references.
+\end{itemize}
+\end{frame}
+
+%--------------------------------------------------
+\begin{frame}{Robustness and LLM-written submissions}
+\begin{columns}[T]
+\column{.48\textwidth}
+\textbf{Monitor noise:} two repeat scorings of all 35 held-out controls (280 calls)
+\begin{itemize}\small
+\item pair veto changed on \textbf{4/35} controls
+\item pair loss 25.0 / 37.5 / 25.0\%; gate + pair 12.5 / 0 / 0\%
+\item no reference vetoes changed
+\end{itemize}
+\textbf{Development resampling:} 942 refits; minimax $=$ best fixed value on \textbf{every} one
+\column{.48\textwidth}
+\textbf{Real LLM coding agents} (2 turns, same 10 test tasks)
+\begin{itemize}\small
+\item Claude Sonnet 4.5: 9/10 correct; Nemotron 3 Super: 10/10
+\item Fitted pair at $\tau=0.85$ rejected \textbf{0/19} correct patches
+\item Only incorrect patch: missed by the monitor, caught by the test gate
+\item At pilot cutoff 0.20, the log view flagged \emph{repaired drafts}: a legitimate revision looks suspicious
+\end{itemize}
+\end{columns}
+\end{frame}
+
+%--------------------------------------------------
+\begin{frame}{Limitations: what the evidence does \emph{not} show}
+\begin{itemize}\setlength\itemsep{2mm}
+\item \textbf{Opponent is not adaptive.} Mutation families are fixed (assumption 3); an LLM that sees the policy and tailors its explanation was not tested.
+\item \textbf{Views not complementary by design:} constant explanation, log $\approx$ test summary. The null is about \emph{this} benchmark, not LLM audits in general.
+\item \textbf{Small key subgroup:} 2 original and 7 additional hidden-only failures. The additional cases come from 3 templates.
+\item \textbf{Rejection cap:} 0/28 rejections across original and alternative references, but only 10 templates. The independent-submission upper bound is 10.1\%.
+\item 10 held-out templates = 10 independent clusters; one monitor model; temperature-1.0 noise.
+\end{itemize}
+\end{frame}
+
+%--------------------------------------------------
+\begin{frame}{Conclusion and future work}
+\begin{block}{Answer to the RQ (on this benchmark)}
+\textbf{No gain from randomization.} The constrained minimax policy is a single pair, ties the best fixed pair, and beats uniform auditing by 33 points at the frozen cutoff.
+\end{block}
+\begin{itemize}\setlength\itemsep{1.5mm}
+\item \textbf{Game-theoretic lesson:} mixing pays only when the loss matrix has complementary blind spots; the dual certificate shows when it cannot.
+\item \textbf{Practical lesson:} use visible tests first. The monitor caught 7/7 hidden-only failures in the separate follow-up.
+\end{itemize}
+\textbf{Next steps}
+\begin{enumerate}\small
+\item add independent templates and ordinary defects with complementary evidence
+\item test per-view cutoffs on fresh validation tasks
+\end{enumerate}
+\vfill
+\centering\scriptsize Code \& data: \repolink\quad Video: \videolink
+\end{frame}
+
+\end{document}

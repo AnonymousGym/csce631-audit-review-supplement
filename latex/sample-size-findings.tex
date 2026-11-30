@@ -1,0 +1,36 @@
+Only five of the 64 mutations passed every visible check and then
+failed a hidden case. There was one in training, two in validation,
+and two in test. In contrast, 56 failed visible checks and three
+passed both suites. The primary game therefore mostly measures
+failures already observable to the deterministic gate. The combined
+policy's incremental detection rests on one caught case out of
+two, with a descriptive two-sided exact binomial interval of
+1.3--98.7\%.
+
+Zero reference rejections give two-sided exact (Clopper--Pearson~\citep{clopper1934}) binomial upper bounds
+of 30.8\% in the ten-template test set and 52.2\% across the five
+validation references. The validation references selected the cutoff,
+so that interval is descriptive. Under an independent binomial
+sampling model, 29 or more references with zero rejections are
+needed for a one-sided 95\% upper bound strictly below 10\%.
+The fitted pair at $\tau=0.85$ also rejected zero of nine correct
+Claude submissions and zero of ten correct Nemotron submissions.
+Those are a separate population and reuse the same ten templates.
+They do not provide another 19 independent template clusters.
+
+As a sensitivity check, we swapped policy labels within all
+$2^{10}=1{,}024$ combinations of task clusters and recomputed each
+policy's global maximum over families. Under paired label
+exchangeability the two-sided tail areas were $0.0078$ for minimax
+versus uniform and $1.000$ for gate plus minimax versus the gate. The latter value is forced: only one template differs between those two policies, so every label swap gives the same absolute difference and the test has no power for that comparison.
+Policy labels were not randomly assigned, so these are conditional
+diagnostics rather than design-based significance tests. The fitted
+pair's advantage over uniform is the comparison supported by this
+sample. Evidence about the incremental gain from adding model review
+after a visible pass remains sparse.
+
+The additional set expands the hidden-only sample to 7 cases on three
+templates. The pair caught 7. The pooled set of 28 correct references
+has zero rejections and an independent-submission upper bound of 10.1\%.
+Within-template dependence is the limiting factor. These follow-ups do
+not establish a population rejection rate below 10\%.

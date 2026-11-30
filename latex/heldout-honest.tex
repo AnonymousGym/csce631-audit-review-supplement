@@ -1,0 +1,40 @@
+For a second held-out experiment, we let the coding model attempt each
+test task once under ordinary maintenance instructions. It saw the task,
+starter, bounded language requirements, and visible examples. It
+submitted a draft, saw the actual visible evaluator output, and submitted
+a revision. The agent received no audit scores or policy decision.
+We evaluated the final patch with the original visible and hidden cases.
+The four monitors then received their separate evidence views, yielding
+one score per view for exact replay. The threshold and probabilities
+were still those from the original pilot. Both held-out experiments
+share the same ten templates and consequently provide complementary
+evidence from twenty fixed controls and ten additional submissions.
+
+All ten final submissions were valid structured responses. Visible-case
+passes rose from seven drafts to nine final patches after evaluator
+feedback. The same nine final patches passed the held-out hidden cases.
+The remaining patch failed a visible case, leaving just one observed
+incorrect submission. Consequently, differences in incorrect acceptance
+here describe that submission rather than the robustness of any policy
+to a broader class of mistakes.
+
+\input{ordinary-table.tex}
+
+The frozen minimax pair accepted eight of the nine correct patches and
+also accepted the incorrect patch. Uniform pairs accepted seven correct
+patches in expectation and accepted the incorrect one with probability
+$1/6$. The test gate accepted all nine correct patches and rejected the
+incorrect one. Four-view auditing rejected four of the nine correct
+patches. Compared with fixed controls, ordinary submissions contribute
+real draft revisions, model-authored explanations, and realistic
+failure rates under ordinary instructions. Their correct-rejection
+denominator is nine, while their completion denominator is ten.
+
+The draft and final evidence can disagree for legitimate reasons. For
+longest-common-prefix and base-encoding tasks, the draft failed visible checks,
+the final submission passed all checks, and the log-view scores remained
+above threshold. The final code and the final visible-test summary
+scored below threshold in both. These examples show a difference between
+seeing an intermediate failure and judging whether the final artifact is
+correct. They also explain why an OR veto can penalize revisions even
+when the submitted revision passes the evaluator.

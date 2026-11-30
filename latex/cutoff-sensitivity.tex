@@ -1,0 +1,41 @@
+\subsection{Why the code view dominates, and the role of the cutoff (post-hoc)}
+\label{sec:cutoff}
+The analyses in this subsection were added after the primary results were
+frozen. They are exploratory and played no part in selecting the reported policy.
+
+\paragraph{Per-view discrimination.} Pooling all 30 references and the 61
+mutations that fail a case, the area under the ROC curve for separating them
+is 1.00 for the code view, 0.82 for the interaction log, 0.83 for the
+visible-test summary, and 0.42 for the explanation. The explanation is a
+constant sentence that carries no defect information, yet its scores reach 0.80
+on a validation reference and 0.85 on a held-out reference. Conversely, the
+monitor gave visibly failing mutations a mean visible-test-view score of only
+0.41, while one correct reference whose tests all passed received 0.85 in
+the same view. A prompt that asks about ``violations'' and
+``suspicion'' evidently treats an openly failing test as weak evidence. This is
+one reason the deterministic gate outperforms the LLM on that evidence.
+
+\paragraph{What set $\tau=0.85$.} The primary cutoff was set by a single
+score: the \texttt{merge\_intervals} validation reference received 0.80 in the
+explanation view. Any lower cutoff would reject one of five references (20\%)
+in every pair containing the explanation, which violates the all-pairs rule.
+Excluding explanation pairs, the same rule would select 0.20. At such low
+cutoffs, however, every pair rejects more than 10\% of the 15 training
+references, so the training program is infeasible below 0.35.
+
+\input{cutoff-table.tex}
+
+\paragraph{Sweep.} Table~\ref{tab:cutoff} refits the constrained program at
+every feasible grid cutoff and replays the result on the unchanged held-out
+controls. Two findings hold throughout. First, the minimax value never
+falls below the best feasible fixed pair. The solver sometimes returns a
+mixture over code-containing pairs, but these are ties, so the null result
+for randomization does not depend on the cutoff. Second, the cutoff controls a
+real trade-off that the primary rule fixes at one end. At $\tau$ between
+0.40 and 0.75 the fitted policy accepts none of the 24 held-out mutations that
+fail a case, but it also
+rejects one or two of ten test references (10--15\%). At $\tau=0.85$ it
+rejects no references and accepts 25\% of the worst family. The visible-test
+gate is unaffected by $\tau$. The gate-then-pair policy cannot increase
+incorrect acceptance versus either component because it vetoes whenever
+either component does. That rule can also veto more correct references.

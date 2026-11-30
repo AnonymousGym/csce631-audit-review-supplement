@@ -1,0 +1,44 @@
+The development fit gives a concrete reason why randomization did not
+improve the objective. Each pair containing the code view attained the
+minimum literal-mutation loss of $1/8$, and that family alone certified a
+lower bound of $1/8$ for every mixture. The code-containing pairs tied on
+all four training losses, so choosing code plus interaction log was a
+tie resolution (Section~\ref{sec:methods}). The tie matters for rejection:
+on the held-out templates the other two tied pairs have the same 25.0\%
+worst-family loss but each rejects one of ten references (Table~\ref{tab:mutationpure}).
+The 0\% held-out rejection of the selected pair should therefore not be
+credited to the optimizer. It does not establish that this pair is intrinsically
+better than either other code-containing pair. Replaying every pure pair
+on the test set describes how that tie transferred without using test
+outcomes to select a policy.
+
+The 0--30\% cap sweep is flat because no training reference triggered any
+pair at the selected cutoff. The shadow price is zero, as complementary
+slackness predicts. This addresses the effect of a rejection constraint
+on the fitted training game. Tightening the cap cannot make the policy more
+conservative on other tasks if the measured training rejection remains
+zero. The validation curve shows the distinct role of the threshold.
+With five references, the maximum pair rejection changes in increments
+of 20 percentage points, so the nominal 10\% target effectively requires
+accepting all five.
+
+The combined-minus-gate paired difference was $-12.5$ percentage
+points with a 95\% bootstrap interval of $[-40.0,0.0]$. Its upper
+endpoint is zero because some resamples contained no cases where the
+additional monitor veto lowered the maximum family loss.
+
+Both visible-passing failures came from the same mutation family, and
+the selected monitors flagged exactly one. This is stronger evidence
+than a starter-only evaluation can supply, but the subgroup still
+contains only two examples. A zero-width rejection interval for the
+combined policy reflects ten observed correct references all being
+accepted. It offers little information about rejection on other
+templates or stochastic rescorings.
+
+The difference versus uniform pairs is concentrated in whether the code
+view is present. The three fixed pairs without code had the maximum
+possible observed worst-family loss of 100\%, while each code-containing
+pair reached 25\%. Uniform selection omitted code on half the draws.
+The test data therefore support giving a strong view more weight.
+They provide no evidence that randomizing among the tied code-containing
+pairs would improve over the frozen fixed choice.

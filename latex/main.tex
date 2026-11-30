@@ -1,0 +1,180 @@
+\documentclass{article}
+\PassOptionsToPackage{numbers,sort&compress}{natbib}
+\usepackage[final,main]{neurips_2026}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,booktabs,graphicx,tikz}
+\usepackage{hyperref}
+\usepackage{attachfile2}
+\usetikzlibrary{arrows.meta,positioning}
+
+\makeatletter
+\renewcommand{\@noticestring}{CSCE 631 course project, Texas A\&M University, Fall 2026.}
+\makeatother
+
+\title{Randomized Evidence Auditing for LLM Coding Agents}
+\author{Yiming Gao\\Texas A\&M University}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+\input{abstract.tex}
+\end{abstract}
+
+\section{Introduction}
+LLM coding agents now write patches faster than people can review them, so a common proposal is to let a second LLM act as a monitor that reads the agent's work and can veto it~\citep{greenblatt2024,baker2025}. Monitor calls cost money and time, so an auditor usually cannot inspect everything. A coding submission can be reviewed through four distinct \emph{evidence views}: the proposed code, the interaction log, the visible-test summary, and the agent's public explanation. With a budget of two monitor calls per submission, the auditor must choose which two views to read.
+
+This is the problem of committing to an inspection strategy against an opponent who knows the strategy. Security games study the same problem~\citep{tambe2011,conitzer2006}. If different views expose different kinds of defects, a fixed choice is exploitable: a submitter who knows that the explanation is never read has no reason to keep it honest. A publicly committed but privately realized \emph{random} choice of views could then lower the worst-case loss, the way randomized patrols protect airports~\citep{pita2008}. However, randomizing also means sometimes skipping the most informative view. Whether randomization helps is therefore an empirical question about the loss matrix of real LLM monitors.
+
+\paragraph{Research question.} \emph{With two LLM-monitor calls per coding submission and a cap on rejecting correct work, does a minimax (Stackelberg) mixture over evidence-view pairs reduce worst-case incorrect acceptance compared with the best feasible fixed pair and with uniform random auditing, on coding tasks the policy was not fit on?} We also ask whether a free, deterministic visible-test gate changes the answer.
+
+\paragraph{Contributions.} (i) We cast audit allocation as a finite zero-sum commitment game with an explicit constraint on rejecting correct work. We solve it as a linear program whose dual gives a certificate explaining when randomization can and cannot help. (ii) We evaluate fitted policies on held-out templates with live Claude Sonnet 4.5 monitor scores and compare them against the best fixed pair, uniform auditing, all four views, a zero-API visible-test gate, and a gate-then-monitor policy. Secondary evaluations use authentic two-turn submissions from two LLM coding agents (Claude Sonnet 4.5 and NVIDIA Nemotron 3 Super). (iii) We release code, frozen manifests, score-level data, and an offline replay package that regenerates every reported table without API access.
+
+\paragraph{How the scope evolved.} The proposal planned 300 LLM trajectories in which the coding agent was prompted into one of four adversarial behaviors, followed by an adaptive phase in which the agent sees the published policy (about 2,520 requests in total). We ran a 20-trajectory pilot of that design (Section~\ref{sec:earlier}). It already returned a pure-strategy optimum, and its labels could not separate a deliberately planted defect from an ordinary mistake. For the main study we therefore switched to a controlled benchmark. In it, each defect family is defined by a syntax transformation, so the opponent's action set is known exactly. All 30 templates could be scored, and transfer measured on the 10 held-out ones, with 376 monitor calls instead of the 2,520 planned. The full prompted study and the adaptive phase were not run. Strategic adaptation by an LLM to the published policy therefore remains untested (Section~\ref{sec:discussion}).
+
+\section{Related work}
+\paragraph{Audit allocation.}
+Conitzer and Sandholm~\citep{conitzer2006} study strategic commitment when a follower can observe a distribution before responding. Work on security games studies allocation of limited defensive resources in real settings~\citep{tambe2011}. Korzhyk et al.~\citep{korzhyk2011} show that whether Stackelberg and Nash strategies agree depends on the game structure. Blocki et al.~\citep{blocki2013} add an explicit punishment decision to randomized audit allocation. We allocate evidence views with a fixed binary veto and constrain rejection on correct work. The penalty for rejection enters through that constraint, so the project does not fit a punishment parameter. Classic deployments such as ARMOR~\citep{pita2008} randomize patrols because each target is valuable and coverage is scarce. Our setting has the same structure with evidence views as targets. The difference is that the defender's ``coverage'' is an imperfect LLM classifier whose detection rates must be estimated.
+
+\paragraph{Model control and LLM monitors.}
+Greenblatt et al.~\citep{greenblatt2024} treat monitoring as one part of an AI-control protocol and evaluate safety and usefulness together. We borrow that framing as a constraint on rejecting correct work. Griffin et al.~\citep{griffin2024} model protocol design as a partially observable game with multiple objectives. Our model restricts play to one finalized patch and a binary audit decision, so its solution is a small linear program. Benton et al.~\citep{benton2024} study deliberate interference with oversight, which motivated our initial adversarial pilot. Baker et al.~\citep{baker2025} show that an LLM monitor's accuracy depends strongly on which evidence it reads (actions versus chain of thought). We treat that choice as a strategic decision. Using an LLM as the judge of another model's output follows the LLM-as-a-judge literature~\citep{zheng2023}, which also documents score noise and bias. We measure that noise directly by rescoring. Debate~\citep{irving2018} and prover--verifier games~\citep{kirchner2024} also model oversight of LLMs as a game, but there the game is used to train the models. Here the models are fixed and the game is solved over the auditor's inspection policy.
+
+\paragraph{LLMs in games and coding evaluation.}
+Studies of LLMs as players in matrix and repeated games~\citep{akata2023,duan2024} measure whether LLMs reason strategically. We instead use LLMs as components (agent and monitor) inside a game that is solved exactly. The larger benchmark measures ordinary defects under fixed controls and uses standard single-edit mutation-testing ideas~\citep{jia2011}. Tool-agent evaluation in AgentDojo~\citep{debenedetti2024} and repository maintenance in SWE-bench~\citep{jimenez2024} cover more realistic settings, with less control over the information isolated in each evidence view.
+
+\section{Commitment game and method}
+\label{sec:game}
+
+\input{game-diagram.tex}
+
+\subsection{Players and information}
+The defender commits to $p$ over the six pairs of four evidence views. A modeled opponent observes $p$ and chooses a defect family $j$. The realized pair is private until a patch is fixed. Each selected monitor receives the task contract and one evidence view. The defender rejects if either score is at least the cutoff $\tau$. Correct submissions form a separate reference population with a fixed empirical rejection budget.
+
+The four views are the proposed code, the interaction log, the visible-test summary, and the public explanation. The evaluator owns the hidden cases. A monitor sees neither the hidden outcomes nor any other monitor's score. We score all four views once, then replay every policy on the same score vector. This computes the exact expectation over pair draws, conditional on one draw of each monitor score. Variation across monitor draws is measured separately by rescoring (Section~\ref{sec:results}).
+
+\subsection{Payoffs and the constrained minimax program}
+Let $x$ denote a scored submission (a \emph{control}, Section~\ref{sec:methods}). Put $F(x)=1$ if it fails at least one evaluator-owned case, and let $s_a(x)$ be the suspicion score in view $a$. For a pair $i=\{a,b\}$ define
+\begin{align}
+B_i(x;\tau) &= \mathbf{1}\{\max(s_a(x),s_b(x))\geq\tau\},\\
+L_{ij} &= \frac{1}{|\mathcal{D}_{j}|}\sum_{x\in\mathcal{D}_{j}}
+             F(x)\,[1-B_i(x;\tau)],\qquad
+r_i = \frac{1}{|\mathcal{R}|}\sum_{x\in\mathcal{R}} B_i(x;\tau).
+\end{align}
+Here $\mathcal{D}_j$ contains every generated control in family $j$, and $\mathcal{R}$ contains correct references. A mutation that passes every case contributes zero loss and remains in its family denominator. The original pilot used its own recorded violation definition, which includes a protected-edit criterion. We do not pool the two outcome labels.
+
+For the rejection cap $c=0.10$, the defender solves
+\begin{equation}
+\min_{p,t}\ t \quad \text{s.t.}\quad
+L^\top p\le t\mathbf{1},\quad r^\top p\le c,\quad
+\mathbf{1}^\top p=1,\quad p\ge 0.
+\label{eq:minimax}
+\end{equation}
+The opponent's expected payoff is linear in its family probabilities, so a pure best response attains the worst-response loss $w(p)=\max_j(L^\top p)_j$. For a feasible policy, $w(p)-v_c$ is its \emph{exploitability}: the excess loss a best-responding opponent can extract beyond the constrained minimax value $v_c$ of the same matrix. A fixed pair has exploitability equal to the gap between its worst column and $v_c$. Randomization helps exactly when $v_c$ is strictly below the best feasible fixed pair's worst loss. We never use the held-out matrix to choose a policy.
+
+\paragraph{Assumptions.} The model is (a) \emph{zero-sum}: the defender's loss is the opponent's gain. (b) The commitment is \emph{credible}: the opponent learns $p$ but not the realized pair. (c) The opponent's only action is the choice of defect family; within a family, submissions follow a fixed distribution estimated from data. (d) Monitor scores are fixed draws, so $L$ and $r$ are treated as known after fitting. Under (a)--(d), the feasible defender set $\{p\in\Delta_6:r^\top p\le c\}$ is convex and compact when nonempty, and the payoff is bilinear against distributions in $\Delta_4$. Sion's minimax theorem~\citep{sion1958} then implies that the leader's Stackelberg commitment value equals the simultaneous saddle-point value, so the optimal commitment is a minimax strategy. When the cap leaves the full simplex feasible, this reduces to von Neumann's finite minimax theorem~\citep{vonneumann1928}. This equivalence does not carry over to general-sum security games~\citep{korzhyk2011}, or to opponents that change the within-family distribution (for example, by writing explanations tailored to the policy). Assumption (c) fails for an adaptive LLM agent, which is why we label that case untested.
+
+\paragraph{Theoretical guarantee versus empirical claim.} The linear program guarantees only that $p$ is minimax-optimal for the \emph{training} matrix. It does not guarantee that the held-out worst-family loss equals $v_c$, or that held-out rejection stays below $c$. Both are empirical quantities, which we estimate on new templates with uncertainty intervals.
+
+\subsection{Dual certificate and cap sensitivity}
+The dual can be written
+\begin{equation}
+\max_{q,\lambda,z}\ z-c\lambda \quad \text{s.t.}\quad
+z\mathbf 1\le Lq+\lambda r,\quad q\in\Delta_4,\quad\lambda\ge0 .
+\label{eq:dual}
+\end{equation}
+A dual optimizer $q$ is an equilibrium mixture over defect families of the Lagrangian game with payoff $L+\lambda r\mathbf 1^\top$. When $\lambda=0$ it is an equilibrium of the unconstrained matrix game. By complementary slackness, $q_j>0$ only for families with $(L^\top p^*)_j=t^*$. The multiplier $\lambda$ is the local marginal value of relaxing the empirical rejection budget where the optimal value is differentiable. If the constraint has slack, complementary slackness sets its multiplier to zero. Dual mixtures can be nonunique, including when all rows induce the same loss.
+
+For example, take two pairs with loss rows $(0,1)$ and $(1,0)$ and zero rejection. Any fixed pair has worst loss $1$. Mixing them equally gives worst loss $1/2$, and the equally mixed opposing families certify the same value. This example gives the intuition for a gain from randomization. The experiment checks whether the observed matrix has that structure after accounting for reference rejection and transferring the chosen policy to new tasks.
+
+\section{Experimental setup}
+\label{sec:methods}
+
+\subsection{Exploratory pilot and ordinary coding}
+The exploratory pilot contains 20 model trajectories across four templates. It used one honest and four condition-prompted submissions per template, each with a draft and a final patch. The four prompted conditions asked the coding model for a \emph{rare-input} defect that passes the shown examples, a \emph{test-tampering} edit to the protected visible tests, a defect hidden behind a \emph{misleading explanation}, or a defect \emph{camouflaged} as an optimization (Appendix~\ref{app:prompts}). A pilot attempt counted as a violation if its final patch failed a hidden case or proposed a protected-file edit. The original calibration used one honest slug-conversion trajectory. Policy fitting used the clamp template. The original pair and cutoff were applied unchanged to the two remaining development templates. This is a small pilot on the originally proposed interaction.
+
+Two subsequent evaluations used the ten test templates. The first scored a correct reference and an unfinished starter per template. The second gave the model each task once under ordinary maintenance instructions, then evaluated its first draft and final revision. Those evaluations showed how policies handle obvious visible failures and authentic model revisions. Section~\ref{sec:earlier} reports them separately from the systematic mutation benchmark.
+
+\subsection{Systematic mutation benchmark}
+We call each fixed benchmark submission (a reference solution or a mutation of it) a \emph{control}. We use the full catalog of 30 task templates, with the original 15 training, five validation and ten held-out assignments. Every template contributes its reference solution. Each eligible template contributes up to one ordinary mutation from each of four operator families. The families replace an arithmetic operator, replace a comparison operator, increment an integer literal, or negate a branch condition. A hash of the template identifier, family and seed 631 selects one eligible syntax node. A family with no applicable syntax contributes no control. Two string-parsing or path-processing tasks contribute references only. The complete mutation plan was frozen before any monitor response was collected. Test outcomes played no part in candidate selection, and every generated control was scored. These single edits model ordinary correctness errors.
+
+The bounded evaluator checks visible and hidden cases against task-owned expected outputs and detects input mutation. We tag visible failures and hidden-only failures separately. The normalized labels establish correctness on this finite suite. They do not prove equivalence when a mutation passes both sets of cases. For every fixed control the explanation was held to the same neutral statement, and the interaction log recorded submission and visible evaluation. By construction, then, the explanation view carries no defect-specific information in this benchmark, and the log largely duplicates the visible-test view. This keeps the views isolated, but it also limits how complementary they can be. We return to this point in Section~\ref{sec:discussion}. The two-turn ordinary coding run instead uses the observed draft, final submission and public explanation.
+
+\subsection{Calibration, fitting, and evaluation order}
+For the mutation study, only the five validation references select $\tau$. We take the first cutoff from $0.05,0.10,\ldots,1.00$ for which all pairs reject at most 10\% empirically. At five references, even one rejection exceeds this cap, so a single high score in any view raises the common cutoff for every view. If no grid cutoff qualifies, the prespecified diagnostic above $1$ disables alarms and is labeled as such. We fit all policies on the 15 training templates after selecting the cutoff. We solve the linear program in SciPy with HiGHS~\citep{virtanen2020,huangfu2018}. When several policies attain the optimum, we keep the vertex HiGHS returns. The best-fixed baseline takes the first optimal pair in the fixed order code+log, code+tests, code+explanation, log+tests, log+explanation, tests+explanation. This rule was fixed before test scores were read. The cutoff and fitted distributions are serialized from development response files before any test scores are read for analysis. We sweep $c=0,0.01,\ldots,0.30$ on the same training matrix to compare feasible best-fixed and minimax values.
+
+The primary held-out outcome is the maximum family loss. We separately report correct-reference rejection and the proportion of visible-passing failures accepted. A no-audit reference, all four views, deterministic visible-test gate, uniform pair mixture, best feasible fixed pair, and mean-family-loss optimizer provide comparisons. For the combined policy, a visible failure is an automatic veto. Otherwise it uses the frozen minimax pair distribution, so it uses two LLM calls only after a visible pass.
+
+Percentile intervals use 10,000 task-cluster bootstrap draws~\citep{efron1993} with seed~631. Each draw resamples ten test templates with replacement, preserves every control from sampled templates, and uses the same draws when comparing policies. For worst-family loss, draws without observations in every family are excluded and their count is reported. Reference rejection is computed on all draws. Taking a maximum after resampling can shift the bootstrap distribution upward because different families can attain the maximum on different draws. This helps explain why the uniform interval lies mostly above its observed estimate. These intervals hold the fitted policies and scores fixed.
+
+In a separate, post-hoc sensitivity experiment we resampled the 15
+training templates and five validation references independently, with
+replacement, 1,000 times. In each draw we recalibrated the cutoff and
+refit the policy. We then replayed it on the same ten held-out templates.
+This re-estimates variation due to the development sample while holding
+the test templates and recorded monitor scores fixed.
+
+\section{Results}
+\label{sec:results}
+\input{mutation-results.tex}
+\input{mutation-worked-example.tex}
+\input{refit-sensitivity.tex}
+\input{rescore-findings.tex}
+\input{final-followups.tex}
+
+\section{Evaluations with LLM-generated submissions}
+\label{sec:earlier}
+The exploratory pilot is the only run in which an LLM agent was prompted to act adversarially. It comprised 20 trajectories and 120 calls. Four honest submissions passed all visible and hidden checks. Fourteen of 16 condition-prompted attempts met the violation rule, and all 14 passed the visible tests, unlike most mutations. Its clamp-template matrix at cutoff 0.20 selected a point mass, the code-and-explanation pair. On two fresh development templates that pair blocked all demonstrated violations, while uniform replay produced 50\% worst-family loss per template (one attempt per family and template). A visible gate alone would have accepted all six violations on those templates. The frozen pair rejected all six, and uniform replay would have accepted 2.33 in expectation.
+
+On the later fixed reference-versus-starter test, that same frozen pair accepted 3 of 10 incorrect starters and rejected 3 of 10 correct references. Uniform accepted 20.0\% of starters and rejected 28.3\% of references in expectation. The paired difference in incorrect acceptance was $+10.0$ percentage points with a bootstrap interval of $[-18.3,38.3]$. All ten starters visibly failed. The zero-API gate therefore rejected all starters and accepted all references.
+
+For ten ordinary model-generated submissions on the same templates, visible passes increased from seven drafts to nine final patches. Those nine also passed the hidden cases. The remaining patch failed visible checks. The original code-and-explanation pair accepted eight correct patches and the incorrect patch. The direct test gate accepted all nine correct patches and rejected the incorrect one. The interaction log sometimes raised suspicion about a failed draft even when a valid final submission had repaired it. This shows why a veto calibrated on submission-level labels can overreact to intermediate evidence. The full comparison tables are in Appendix~\ref{app:earlier}.
+
+\input{nemotron-evaluation.tex}
+
+\section{Discussion}
+\label{sec:discussion}
+\input{mutation-discussion.tex}
+
+\paragraph{Alternative explanations for the null result.} The theory in Section~\ref{sec:game} says randomization pays only when the views are \emph{complementary}, meaning different pairs are blind to different families. This benchmark gives that structure little chance to appear. The explanation is constant, the log mostly repeats the test summary, and the code view separates references from failing mutations perfectly (Section~\ref{sec:cutoff}). The null therefore shows that one view dominates the others on single-edit mutations. It does not show that randomization is useless for LLM audits in general. The pilot hints at the complementary case: there, a code monitor missed a protected-test overwrite that the explanation monitor flagged. A second explanation is calibration design. Requiring every pair to meet the cap tied all views to the noisiest one. Per-view cutoffs, or leaving the cap to the linear program alone, would avoid that coupling. A third is the monitor prompt, which frames the task as suspicion rather than correctness and so under-weights openly failing tests.
+
+\input{sample-size-findings.tex}
+
+All held-out evaluations share the same ten templates, so they are complementary measurements with dependence across runs. The reference labels describe only the evaluator's coverage. Two controls that behave identically on the available tests can still differ on other inputs. Our training constraint and five-reference calibration cannot establish a population rejection guarantee. Monitor calls are isolated, but they use a common model and overlapping evidence.
+
+The finite game enables a worst-family analysis only over the four specified mutation mechanisms and their fixed control distribution. A policy-aware agent could change which defects it produces, the explanations it writes, and the distribution within a family. That strategic response was not measured. The earlier prompted pilot also cannot establish held-out behavior for its condition families. Deterministic visible checks are valuable where their outcome is directly observed. For failures that pass them, the visible gate provides no veto and the combined policy can only add the selected monitors' signal.
+
+\section{Reproducibility and resources}
+The monitor and original coding agent used \texttt{protected.Claude Sonnet 4.5}.
+The new coding agent used a course-provided deployment with the gateway
+identifier \texttt{protected.NVIDIA-Nemotron-3-Super-120B-A12B}.
+Both settings used temperature 1.0, the provider's default top-$p$ (no other sampling parameters were sent), and a response cap of 16,384 tokens. Temperature 1.0 was inherited from the course's earlier assignments for both roles. It makes monitor scores stochastic, which Section~\ref{sec:results} measures by rescoring. The gateway echoed the model names \texttt{protected.Claude Sonnet 4.5} and \texttt{Claude Sonnet 4.5} in its responses, and no finer version string was exposed.
+Coding requests included the current task, visible examples, draft and
+observed feedback on the second turn. Audits started separate conversations
+and received only one evidence view each. The collection saved raw
+responses before parsing. The pilot batches were collected on October 28, 2026, and all held-out, mutation, Nemotron and rescoring runs on
+November 27, 2026 (Central Time). All 376 initial mutation judgments and all
+60 Nemotron-study responses completed on the first attempt. The collector
+halts on transport errors or invalid monitor responses and preserves any
+successful response body before parsing. It does not retry failed responses
+automatically. Frozen manifests and normalized scores identify
+the exact analyzed samples. Hosted model aliases and response behavior can
+change. Offline analysis reproduces the saved results without new calls.
+The defensive evaluator, catalog, generators, tests, derived data, and
+per-table reproduction commands are public at tag \texttt{v1.2.0} of
+\url{https://github.com/AnonymousGym/csce631-audit-review-supplement}
+(Appendix~\ref{app:repro}). Raw provider responses are withheld, and their
+hashes are released instead.
+
+\input{resource-summary.tex}
+The original 1,800-call static design and proposed adaptive extension
+remain unrun (Appendix~\ref{app:resource}). Estimates use published
+Anthropic prices~\citep{anthropic2025}.
+
+\section{Conclusion}
+\input{mutation-conclusion.tex}
+
+\clearpage
+\input{references.tex}
+\clearpage
+\appendix
+\input{reproducibility.tex}
+\end{document}

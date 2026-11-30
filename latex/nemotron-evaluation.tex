@@ -1,0 +1,33 @@
+\subsection{Nemotron as the coding agent}
+We repeated the ordinary two-turn evaluation with a course-provided deployment of
+NVIDIA Nemotron 3 Super 120B-A12B in the coding role. The same ten task
+templates, evaluator, prompt format, and generation settings were used.
+Claude Sonnet 4.5 remained the monitor, with four new evidence scores for
+each Nemotron submission. We applied the original pilot policy for
+continuity and replayed both agents' submissions under the mutation-study
+policy and cutoff of 0.85. Neither policy was fit on either agent's
+held-out submissions.
+
+\input{agent-comparison-table.tex}
+
+Eight Nemotron drafts passed the visible cases, and all ten final
+submissions passed both visible and hidden cases. Claude produced
+nine correct final submissions in its earlier run. Before auditing,
+the paired difference was $+10$ percentage points for Nemotron,
+with a 95\% task-bootstrap interval of $[0,30]$. One attempt per task
+and agent gives a limited comparison across these deployments.
+
+At the original pilot cutoff of 0.20 the Claude monitor's frozen
+code-and-explanation pair rejected one correct Nemotron submission.
+At the mutation-study cutoff of 0.85 the fitted code-and-log pair
+rejected none. Under that latter rule the only observed incorrect
+Claude submission was accepted by the model monitor and rejected by
+the deterministic gate. Nemotron produced no incorrect final
+submissions in this sample, so it provides no estimate of incorrect
+acceptance for that agent. The monitor was independently sampled on
+each run, and the two course deployments may differ in served-model behavior.
+
+The run used 20 Nemotron calls (25,653 reported tokens) and 40 Claude
+monitor calls (39,842 reported tokens). The Claude monitor calls
+had a list-price equivalent of \$0.37. The Nemotron charge remains
+unverified.

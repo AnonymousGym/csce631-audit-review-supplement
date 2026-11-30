@@ -1,0 +1,22 @@
+{
+  "kind": "fixed_heldout_rescores",
+  "fingerprint": "0aaeb18d5235f92a0335efbadad9c270066ccdf1040ca713b2028c5ee4e08cd6",
+  "parent_fingerprint": "1dbda3ccf04e33feda6fc5d61ad0a2cf39ff0582d5090d5fcc8f6f8ca9539786",
+  "heldout_only": true,
+  "cutoff": 0.85,
+  "pair_probabilities": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "repeats": [
+    2,
+    3
+  ],
+  "model": "protected.Claude Sonnet 4.5",
+  "requests": 280,
+  "frozen_row_id_sha256": "da04d08507d332fe4d2bf50e3bd4b4d5d6083b574c6cd5f46a51a4f65b3c51a1"
+}
