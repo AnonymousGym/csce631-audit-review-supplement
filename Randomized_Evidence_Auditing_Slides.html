@@ -22,28 +22,72 @@
   --accent-soft:#22304f; --border:#2c3442; --thead:#222937; --code:#232a36; --quote:#1e263a;
   --ok:#5fd39a; --no:#ff8a80; --warn-bg:#2e241c; --warn-border:#a8612f;
 }
+
 * { box-sizing:border-box; }
-html { scroll-behavior:smooth; }
-body { margin:0; background:var(--bg); color:var(--text);
-  font:16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-.layout { display:grid; grid-template-columns: 280px minmax(0,1fr); gap:24px; max-width:1320px; margin:0 auto; padding:24px 16px 80px; }
-nav.toc { position:sticky; top:16px; align-self:start; max-height:calc(100vh - 32px); overflow:auto;
-  background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 12px; font-size:13px; }
-nav.toc h2 { font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:2px 6px 8px; }
-nav.toc ol { margin:0; padding-left:22px; }
-nav.toc li { margin:3px 0; }
-nav.toc a { color:var(--text); text-decoration:none; }
-nav.toc a:hover { color:var(--accent); }
-main { min-width:0; }
-.card { position:relative; background:var(--card); border:1px solid var(--border); border-radius:14px;
-  padding:28px 32px 22px; margin:0 0 22px; box-shadow:0 1px 2px rgba(0,0,0,.04); scroll-margin-top:16px; }
-.card .num { position:absolute; top:14px; right:18px; font-size:12px; color:var(--muted);
-  background:var(--accent-soft); padding:2px 9px; border-radius:999px; }
-.hero { border-top:5px solid var(--accent); }
-.hero h1 { font-size:30px; line-height:1.25; margin:6px 60px 10px 0; }
+body {
+  margin:0; background:var(--bg); color:var(--text);
+  font:16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+.toolbar {
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px 16px;
+  padding:12px max(12px, env(safe-area-inset-right)) 12px max(12px, env(safe-area-inset-left));
+  background:var(--card); border-bottom:1px solid var(--border);
+}
+.toolbar-group { display:flex; align-items:center; gap:7px; min-width:0; }
+.toolbar button, .toolbar select {
+  font:inherit; font-size:14px; line-height:1.25; color:var(--text); background:var(--card);
+  border:1px solid var(--border); border-radius:7px; padding:8px 10px;
+}
+.toolbar button { cursor:pointer; white-space:nowrap; }
+.toolbar button:hover:not(:disabled) { background:var(--accent-soft); }
+.toolbar button:disabled { opacity:.42; cursor:default; }
+.toolbar select { max-width:min(51vw, 345px); }
+.toolbar :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+#position { font-size:14px; font-variant-numeric:tabular-nums; white-space:nowrap; text-align:center; padding:0 3px; min-width:51px; }
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.deck {
+  display:flex; flex-direction:column; height:100vh; height:100dvh; overflow:hidden; background:var(--bg);
+}
+.stage { flex:1; min-height:0; display:grid; place-items:center; padding:16px; overflow:hidden; }
+.slide-window { position:relative; width:1280px; height:720px; }
+.slide-track { width:1280px; height:720px; transform:scale(var(--stage-scale, .5)); transform-origin:top left; }
+.card {
+  position:relative; width:1280px; height:720px; overflow:hidden; background:var(--card);
+  border-top:6px solid var(--accent); color:var(--text);
+}
+.card::after {
+  content:attr(data-page); position:absolute; bottom:15px; right:42px;
+  color:var(--muted); font-size:12px; letter-spacing:.11em; font-variant-numeric:tabular-nums;
+}
+.slide-content { position:absolute; top:39px; left:54px; right:54px; transform:scale(var(--content-scale, 1)); transform-origin:top center; }
+@media screen {
+  .slide-window { border-radius:10px; overflow:hidden; box-shadow:0 12px 42px rgba(15,25,48,.16); }
+  .card { display:none; }
+  .card[data-active], .card.measuring { display:block; }
+  .card.measuring { position:absolute; top:0; left:0; visibility:hidden; pointer-events:none; }
+}
+@media screen and (max-width:600px) {
+  .toolbar { gap:7px; padding:8px; }
+  .toolbar button, .toolbar select { padding:7px; font-size:13px; }
+  .stage { padding:8px; }
+}
+@page { size:13.333333in 7.5in; margin:0; }
+@media print {
+  :root, :root[data-theme="dark"], :root:not([data-theme="light"]) {
+    --bg:#fff; --card:#fff; --text:#1d2330; --muted:#5b6475; --accent:#2f5bd3;
+    --accent-soft:#e8eefc; --border:#dde2ea; --thead:#eef1f6; --code:#f1f3f7; --quote:#f3f6ff;
+    --ok:#1a7f4b; --no:#b3261e; --warn-bg:#fff4ec; --warn-border:#f4a36b;
+  }
+  html, body { margin:0; padding:0; background:#fff; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+  .toolbar { display:none; }
+  .deck, .stage, .slide-window, .slide-track { display:block; width:auto !important; height:auto !important; overflow:visible; padding:0; transform:none; }
+  .card { display:block; break-inside:avoid; break-after:page; }
+  .card:last-child { break-after:auto; }
+}
+.hero h1 { font-size:38px; line-height:1.25; margin:0 0 12px; }
 .hero h3 { color:var(--muted); font-weight:500; margin:0 0 14px; }
-h2 { font-size:22px; margin:0 70px 14px 0; line-height:1.3; }
-h3 { font-size:18px; margin:0 70px 12px 0; line-height:1.35; }
+h2 { font-size:29px; margin:0 0 16px; line-height:1.3; }
+h3 { font-size:21px; margin:0 0 12px; line-height:1.35; }
 h4 { font-size:15.5px; margin:16px 0 6px; }
 p, li { max-width:86ch; }
 ul, ol { padding-left:1.4em; }
@@ -71,60 +115,64 @@ tr.hl td { font-weight:600; }
 .terms b { color:var(--text); }
 .two { display:grid; grid-template-columns: 1fr 1fr; gap:22px; }
 figure { margin:14px 0; }
-figure img { width:100%; max-width:900px; display:block; background:#ffffff; border:1px solid var(--border); border-radius:10px; padding:8px; }
+figure img { width:100%; max-width:880px; display:block; background:#ffffff; border:1px solid var(--border); border-radius:10px; padding:8px; }
 figcaption { font-size:13.5px; color:var(--muted); margin-top:6px; max-width:86ch; }
 .flow { display:flex; flex-wrap:wrap; align-items:stretch; gap:8px; margin:14px 0 6px; }
 .flow .step { flex:1 1 150px; border:1.5px solid var(--accent); border-radius:10px; padding:10px 12px; background:var(--accent-soft); font-size:14px; }
 .flow .step b { display:block; color:var(--accent); font-size:12px; text-transform:uppercase; letter-spacing:.05em; margin-bottom:3px; }
 .flow .arrow { align-self:center; color:var(--accent); font-size:20px; }
-@media (max-width: 900px) {
-  .layout { grid-template-columns: 1fr; padding:12px 16px 60px; }
-  nav.toc { position:static; max-height:none; }
-  .card { padding:22px 18px 16px; }
-  h2 { font-size:19px; margin-right:56px; }
-  .hero h1 { font-size:23px; }
-  .two { grid-template-columns: 1fr; }
-  .flow .arrow { display:none; }
-}
-@media print { nav.toc, .topbar { display:none; } .layout { display:block; } .card { break-inside:avoid; } }
-.topbar { display:flex; justify-content:flex-end; max-width:1320px; margin:0 auto; padding:12px 16px 0; }
-.topbar button { background:var(--card); color:var(--text); border:1px solid var(--border); border-radius:8px; padding:6px 12px; cursor:pointer; font-size:13px; }
 </style>
 </head>
 <body>
-<div class="topbar"><button id="themeBtn" type="button">Toggle light / dark</button></div>
-<div class="layout">
-<nav class="toc"><h2>Contents</h2><ol start="0">
-<li><a href="#s0">Title</a></li>
-<li><a href="#s1">Bottom line</a></li>
-<li><a href="#s2">Motivation: a monitor with a budget</a></li>
-<li><a href="#s3">Research question</a></li>
-<li><a href="#s4">The game</a></li>
-<li><a href="#s5">Solving it: constrained minimax</a></li>
-<li><a href="#s6">Experimental setup</a></li>
-<li><a href="#s7">How the scope evolved</a></li>
-<li><a href="#s8">Result 1: a pure strategy</a></li>
-<li><a href="#s9">Result 2: held-out performance</a></li>
-<li><a href="#s10">Why the code view dominates</a></li>
-<li><a href="#s11">Cutoff sweep</a></li>
-<li><a href="#s12">Robustness &amp; real LLM agents</a></li>
-<li><a href="#s13">Limitations</a></li>
-<li><a href="#s14">Conclusion &amp; future work</a></li>
-</ol></nav>
-<main>
 
-<section class="card hero" id="s0">
-<div class="num">p. 0 / 14</div>
+<div class="deck" id="deck">
+  <header class="toolbar" aria-label="Presentation controls">
+    <div class="toolbar-group">
+      <label class="sr-only" for="slide-select">Jump to slide</label>
+      <select id="slide-select">
+        <option value="s0">01 · Title</option>
+        <option value="s1">02 · Bottom line</option>
+        <option value="s2">03 · Motivation: a monitor with a budget</option>
+        <option value="s3">04 · Research question</option>
+        <option value="s4">05 · The game</option>
+        <option value="s5">06 · Solving it: constrained minimax</option>
+        <option value="s6">07 · Experimental setup</option>
+        <option value="s7">08 · How the scope evolved</option>
+        <option value="s8">09 · Result 1: a pure strategy</option>
+        <option value="s9">10 · Result 2: held-out performance</option>
+        <option value="s10">11 · Why the code view dominates</option>
+        <option value="s11">12 · Cutoff sweep</option>
+        <option value="s12">13 · Robustness &amp; real LLM agents</option>
+        <option value="s13">14 · Limitations</option>
+        <option value="s14">15 · Conclusion &amp; future work</option>
+      </select>
+    </div>
+    <div class="toolbar-group" aria-label="Slide navigation">
+      <button id="previous" type="button" title="Left arrow">← Previous</button>
+      <output id="position" aria-live="polite" aria-atomic="true">1 / 15</output>
+      <button id="next" type="button" title="Right arrow">Next →</button>
+    </div>
+    <div class="toolbar-group">
+      <button id="themeBtn" type="button">Theme</button>
+      <button id="fullscreen" type="button" title="F">Full screen</button>
+    </div>
+  </header>
+  <main class="stage" id="stage" aria-label="Presentation">
+    <div class="slide-window" id="slide-window"><div class="slide-track">
+
+<section class="card hero" id="s0" data-page="01 / 15" data-active>
+<div class="slide-content">
 <h1>Randomized Evidence Auditing for LLM Coding Agents</h1>
 <h3>Does an LLM monitor gain from randomizing which evidence it reads?</h3>
 <p><strong>Yiming Gao</strong> &middot; CSCE 631 Intelligent Agents: Computational Game Solving &middot; Texas A&amp;M University, Fall 2026</p>
 <p><strong>Video:</strong> <a href="https://REPLACE-WITH-VIDEO-LINK">https://REPLACE-WITH-VIDEO-LINK</a><br>
-<strong>Code &amp; data (tag v1.2.1):</strong> <a href="https://github.com/AnonymousGym/csce631-audit-review-supplement/tree/v1.2.1">github.com/AnonymousGym/csce631-audit-review-supplement/tree/v1.2.1</a></p>
+<strong>Code &amp; data (tag v1.2.2):</strong> <a href="https://github.com/AnonymousGym/csce631-audit-review-supplement/tree/v1.2.2">github.com/AnonymousGym/csce631-audit-review-supplement/tree/v1.2.2</a></p>
 <p class="terms"><b>Terms used throughout.</b> <b>Monitor</b> = an LLM (Claude Sonnet 4.5) that reads one piece of evidence about a code submission and returns a suspicion score in [0, 1]. <b>View</b> = one of four kinds of evidence: the proposed <b>code</b>, the interaction <b>log</b>, the visible-<b>test</b> summary, the agent&rsquo;s public <b>explanation</b>. <b>Pair</b> = two views audited together; a submission is <b>vetoed</b> if either score is at least the cutoff <b>&tau;</b>. <b>Control</b> = a fixed benchmark submission: a correct <b>reference</b> or a single-edit <b>mutation</b> of it. <b>Worst-family loss</b> = the highest rate, over defect families, at which incorrect submissions are accepted. <b>Held-out</b> = templates never used to set &tau; or fit the policy. <b>Visible-test gate</b> = reject any submission that fails a visible test (no LLM calls).</p>
+</div>
 </section>
 
-<section class="card" id="s1">
-<div class="num">p. 1 / 14</div>
+<section class="card" id="s1" data-page="02 / 15">
+<div class="slide-content">
 <h2>Bottom line</h2>
 <ol>
 <li><strong>No gain from randomization on this benchmark.</strong> The constrained minimax policy is a single pair (code + interaction log). It ties the best fixed pair and beats uniform random pairs by 33 points of worst-family loss on held-out tasks.</li>
@@ -133,10 +181,11 @@ figcaption { font-size:13.5px; color:var(--muted); margin-top:6px; max-width:86c
 <li><strong>The null holds at every cutoff</strong> in a post-hoc sweep, but the cutoff itself was set by a single noisy score, and it controls a real detection-versus-rejection trade-off.</li>
 <li><strong>Main limitation:</strong> the opponent is a fixed set of mutation families, not an LLM adapting to the published policy; that phase was not run.</li>
 </ol>
+</div>
 </section>
 
-<section class="card" id="s2">
-<div class="num">p. 2 / 14</div>
+<section class="card" id="s2" data-page="03 / 15">
+<div class="slide-content">
 <span class="tag">Problem</span>
 <h2>Motivation: a monitor with a budget</h2>
 <p class="lead">LLM coding agents produce patches faster than people can review them. A common safety proposal is a second LLM in the loop, a <strong>monitor</strong> that can veto bad patches.</p>
@@ -146,10 +195,11 @@ figcaption { font-size:13.5px; color:var(--muted); margin-top:6px; max-width:86c
 <li>Constraint: do not reject too much correct work (at most <strong>10%</strong> of correct references).</li>
 </ul>
 <blockquote><p><strong>Which two views should the auditor read?</strong> A fixed choice is predictable: if the explanation is never read, nothing keeps it honest. Security games (for example ARMOR&rsquo;s randomized patrols at LAX) answer this with: <em>publicly commit to a distribution, privately draw the realization.</em></p></blockquote>
+</div>
 </section>
 
-<section class="card" id="s3">
-<div class="num">p. 3 / 14</div>
+<section class="card" id="s3" data-page="04 / 15">
+<div class="slide-content">
 <span class="tag">Research question</span>
 <h2>Research question</h2>
 <blockquote><p>With two LLM-monitor calls per coding submission and a cap on rejecting correct work, does a <strong>minimax (Stackelberg) mixture</strong> over evidence-view pairs reduce <strong>worst-case incorrect acceptance</strong> compared with the best feasible <strong>fixed pair</strong> and with <strong>uniform</strong> random pairs, on tasks the policy was <strong>not fit on</strong>? Does a free <strong>visible-test gate</strong> change the answer?</p></blockquote>
@@ -162,10 +212,11 @@ figcaption { font-size:13.5px; color:var(--muted); margin-top:6px; max-width:86c
 <tr class="hl"><td>&frac12; pair 1 + &frac12; pair 2</td><td class="r">&frac12;</td><td class="r">&frac12;</td><td class="r">&frac12;</td></tr>
 </tbody></table></div>
 <p>Entries are the fraction of incorrect submissions accepted. Mixing halves the worst case <strong>only because the two pairs have complementary blind spots</strong>. Whether real LLM monitors produce that structure is the empirical question.</p>
+</div>
 </section>
 
-<section class="card" id="s4">
-<div class="num">p. 4 / 14</div>
+<section class="card" id="s4" data-page="05 / 15">
+<div class="slide-content">
 <span class="tag">Course connection &middot; game model</span>
 <h2>The game</h2>
 <div class="flow">
@@ -187,10 +238,11 @@ figcaption { font-size:13.5px; color:var(--muted); margin-top:6px; max-width:86c
 <tr><td>Constraint</td><td><em>r<sub>i</sub></em> = rate at which pair <em>i</em> rejects correct references; require <em>r</em><sup>&#8868;</sup><em>p</em> &le; <em>c</em> = 10%.</td></tr>
 </tbody></table></div>
 <p>Every view of every submission is scored once, so any policy can be replayed exactly on the same cached scores.</p>
+</div>
 </section>
 
-<section class="card" id="s5">
-<div class="num">p. 5 / 14</div>
+<section class="card" id="s5" data-page="06 / 15">
+<div class="slide-content">
 <span class="tag">Course connection &middot; minimax, duality</span>
 <h2>Solving it: constrained minimax linear program</h2>
 <div class="two">
@@ -217,10 +269,11 @@ figcaption { font-size:13.5px; color:var(--muted); margin-top:6px; max-width:86c
 <div class="caveat"><p><strong>Guarantee vs. evidence:</strong> the LP is optimal for the <em>training</em> matrix only. Held-out loss and whether the rejection cap holds on new tasks are <em>empirical</em> and are measured with uncertainty intervals.</p></div>
 </div>
 </div>
+</div>
 </section>
 
-<section class="card" id="s6">
-<div class="num">p. 6 / 14</div>
+<section class="card" id="s6" data-page="07 / 15">
+<div class="slide-content">
 <span class="tag">Method</span>
 <h2>Experimental setup</h2>
 <p><strong>Benchmark:</strong> 30 Python maintenance templates. Each contributes a correct reference plus up to four single-edit mutations (replace an arithmetic operator, replace a comparison, increment an integer literal, negate a condition). Labels come from evaluator-owned visible and hidden tests.</p>
@@ -250,10 +303,11 @@ figcaption { font-size:13.5px; color:var(--muted); margin-top:6px; max-width:86c
 </div>
 </div>
 <p>Also: real two-turn submissions from Claude Sonnet 4.5 and NVIDIA Nemotron 3 Super as coding agents, and two repeat scorings of the held-out controls.</p>
+</div>
 </section>
 
-<section class="card" id="s7">
-<div class="num">p. 7 / 14</div>
+<section class="card" id="s7" data-page="08 / 15">
+<div class="slide-content">
 <span class="tag">Scope</span>
 <h2>How the scope evolved</h2>
 <div class="two">
@@ -280,10 +334,11 @@ figcaption { font-size:13.5px; color:var(--muted); margin-top:6px; max-width:86c
 <div class="caveat"><p><strong>Not run:</strong> the full prompted study and the adaptive phase. Strategic adaptation by an LLM to the published policy remains untested.</p></div>
 </div>
 </div>
+</div>
 </section>
 
-<section class="card" id="s8">
-<div class="num">p. 8 / 14</div>
+<section class="card" id="s8" data-page="09 / 15">
+<div class="slide-content">
 <span class="tag">Result 1 &middot; training fit</span>
 <h2>The fitted policy is a pure strategy</h2>
 <p>Training loss matrix at &tau; = 0.85 (fraction of each family&rsquo;s incorrect submissions accepted). Every pair rejected 0% of training references.</p>
@@ -303,10 +358,11 @@ figcaption { font-size:13.5px; color:var(--muted); margin-top:6px; max-width:86c
 <li>Cap multiplier &lambda; = 0: the rejection constraint is slack.</li>
 </ul>
 <blockquote><p>No complementary blind spots in the matrix, so the theory predicts no value from randomizing.</p></blockquote>
+</div>
 </section>
 
-<section class="card" id="s9">
-<div class="num">p. 9 / 14</div>
+<section class="card" id="s9" data-page="10 / 15">
+<div class="slide-content">
 <span class="tag">Result 2 &middot; held-out</span>
 <h2>Held-out performance (10 new templates, 35 controls)</h2>
 <figure>
@@ -320,10 +376,11 @@ figcaption { font-size:13.5px; color:var(--muted); margin-top:6px; max-width:86c
 <tr><td>Gate + pair &minus; gate alone</td><td class="r">&minus;12.5 pts</td><td class="r">[&minus;40.0, 0.0]</td><td class="no">inconclusive: rests on 2 hidden-only failures</td></tr>
 </tbody></table></div>
 <div class="caveat"><p><strong>Separate follow-up:</strong> 54 additional controls. The frozen pair caught 7 of 7 hidden-only failures.</p></div>
+</div>
 </section>
 
-<section class="card" id="s10">
-<div class="num">p. 10 / 14</div>
+<section class="card" id="s10" data-page="11 / 15">
+<div class="slide-content">
 <span class="tag">Interpretation &middot; post-hoc</span>
 <h2>Why does the code view dominate?</h2>
 <p>These analyses were added after the results were frozen; they are exploratory.</p>
@@ -352,10 +409,11 @@ figcaption { font-size:13.5px; color:var(--muted); margin-top:6px; max-width:86c
 </div>
 </div>
 <blockquote><p>The benchmark gives randomization little chance: one view is near-perfect, the others are weak or redundant.</p></blockquote>
+</div>
 </section>
 
-<section class="card" id="s11">
-<div class="num">p. 11 / 14</div>
+<section class="card" id="s11" data-page="12 / 15">
+<div class="slide-content">
 <span class="tag">Sensitivity &middot; post-hoc</span>
 <h2>Cutoff sweep: refit the game at every feasible &tau;</h2>
 <figure>
@@ -366,10 +424,11 @@ figcaption { font-size:13.5px; color:var(--muted); margin-top:6px; max-width:86c
 <li><strong>Gain from mixing is 0 at every cutoff.</strong> Mixtures the solver sometimes returns are ties among code pairs, so the null does not depend on &tau;.</li>
 <li><strong>&tau; is a real trade-off:</strong> between 0.40 and 0.75 the fitted pair catches every held-out failure but rejects 10% to 15% of references in expectation; at 0.85 it rejects none but misses 25% of the worst family.</li>
 </ul>
+</div>
 </section>
 
-<section class="card" id="s12">
-<div class="num">p. 12 / 14</div>
+<section class="card" id="s12" data-page="13 / 15">
+<div class="slide-content">
 <span class="tag">Robustness</span>
 <h2>Robustness and real LLM-written submissions</h2>
 <div class="two">
@@ -394,10 +453,11 @@ figcaption { font-size:13.5px; color:var(--muted); margin-top:6px; max-width:86c
 </ul>
 </div>
 </div>
+</div>
 </section>
 
-<section class="card" id="s13">
-<div class="num">p. 13 / 14</div>
+<section class="card" id="s13" data-page="14 / 15">
+<div class="slide-content">
 <span class="tag">Limitations</span>
 <h2>What the evidence does <em>not</em> show</h2>
 <ul>
@@ -407,10 +467,11 @@ figcaption { font-size:13.5px; color:var(--muted); margin-top:6px; max-width:86c
 <li><strong>Rejection cap:</strong> 0 of 18 alternative references rejected and 0 of 28 pooled, across 10 templates. The one-sided pooled bound assuming independent submissions is 10.1%.</li>
 <li>Ten held-out templates are ten independent clusters; one monitor model; temperature-1.0 score noise.</li>
 </ul>
+</div>
 </section>
 
-<section class="card" id="s14">
-<div class="num">p. 14 / 14</div>
+<section class="card" id="s14" data-page="15 / 15">
+<div class="slide-content">
 <span class="tag">Conclusion</span>
 <h2>Conclusion and future work</h2>
 <blockquote><p><strong>Answer (on this benchmark): no gain from randomization.</strong> The constrained minimax policy is a single pair, ties the best fixed pair, and beats uniform auditing by 33 points at the frozen cutoff.</p></blockquote>
@@ -423,26 +484,128 @@ figcaption { font-size:13.5px; color:var(--muted); margin-top:6px; max-width:86c
 <li>Add independent templates and ordinary defects with complementary evidence.</li>
 <li>Test per-view cutoffs on fresh validation tasks.</li>
 </ol>
-<p style="color:var(--muted);font-size:13px;margin-top:14px;">Sources: final report <code>latex/main.tex</code>; analysis JSON in <code>data/mutation_review_v1/</code> (<code>analysis.json</code>, <code>cutoff-sensitivity.json</code>, <code>refit.json</code>, <code>sample-size.json</code>), <code>data/heldout_rescores_v1/analysis.json</code>, <code>data/heldout_nemotron_v1/comparison.json</code>. Code &amp; data: <a href="https://github.com/AnonymousGym/csce631-audit-review-supplement/tree/v1.2.1">github.com/AnonymousGym/csce631-audit-review-supplement/tree/v1.2.1</a>.</p>
+<p style="color:var(--muted);font-size:13px;margin-top:14px;">Sources: final report <code>latex/main.tex</code>; analysis JSON in <code>data/mutation_review_v1/</code> (<code>analysis.json</code>, <code>cutoff-sensitivity.json</code>, <code>refit.json</code>, <code>sample-size.json</code>), <code>data/heldout_rescores_v1/analysis.json</code>, <code>data/heldout_nemotron_v1/comparison.json</code>. Code &amp; data: <a href="https://github.com/AnonymousGym/csce631-audit-review-supplement/tree/v1.2.2">github.com/AnonymousGym/csce631-audit-review-supplement/tree/v1.2.2</a>.</p>
+</div>
 </section>
-
+</div></div>
 </main>
 </div>
 <script>
 (function () {
-  var btn = document.getElementById('themeBtn');
-  var root = document.documentElement;
+  "use strict";
+  const root = document.documentElement;
+  const deck = document.getElementById("deck");
+  const stage = document.getElementById("stage");
+  const slideWindow = document.getElementById("slide-window");
+  const slideSelect = document.getElementById("slide-select");
+  const previous = document.getElementById("previous");
+  const next = document.getElementById("next");
+  const position = document.getElementById("position");
+  const fullscreen = document.getElementById("fullscreen");
+  const theme = document.getElementById("themeBtn");
+  const slides = Array.from(document.querySelectorAll(".card"));
+  let active = 0;
+
+  function fitStage() {
+    const style = getComputedStyle(stage);
+    const availableWidth = stage.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+    const availableHeight = stage.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+    const scale = Math.max(0.05, Math.min(availableWidth / 1280, availableHeight / 720));
+    slideWindow.style.width = (1280 * scale) + "px";
+    slideWindow.style.height = (720 * scale) + "px";
+    slideWindow.style.setProperty("--stage-scale", scale);
+  }
+
+  function fitSlides() {
+    for (const slide of slides) {
+      slide.classList.add("measuring");
+      const content = slide.querySelector(".slide-content");
+      const availableHeight = slide.clientHeight - content.offsetTop - 47;
+      const scale = Math.min(1, availableHeight / Math.max(1, content.scrollHeight),
+                             content.clientWidth / Math.max(1, content.scrollWidth));
+      content.style.setProperty("--content-scale", scale);
+      slide.classList.remove("measuring");
+    }
+  }
+
+  function show(index, updateHash) {
+    active = Math.max(0, Math.min(slides.length - 1, index));
+    slides.forEach((slide, i) => {
+      slide.toggleAttribute("data-active", i === active);
+      slide.toggleAttribute("inert", i !== active);
+    });
+    const slide = slides[active];
+    slideSelect.value = slide.id;
+    position.textContent = (active + 1) + " / " + slides.length;
+    previous.disabled = active === 0;
+    next.disabled = active === slides.length - 1;
+    if (updateHash && location.hash !== "#" + slide.id) {
+      history.replaceState(null, "", "#" + slide.id);
+    }
+  }
+
+  function fromHash() {
+    const i = slides.findIndex(slide => "#" + slide.id === location.hash);
+    show(i < 0 ? 0 : i, false);
+  }
+
+  function toggleFullscreen() {
+    const action = document.fullscreenElement ? document.exitFullscreen() : deck.requestFullscreen();
+    action.catch(() => {});
+  }
+
   try {
-    var saved = localStorage.getItem('rea_theme');
-    if (saved) root.setAttribute('data-theme', saved);
-  } catch (e) {}
-  btn.addEventListener('click', function () {
-    var cur = root.getAttribute('data-theme');
-    if (!cur) cur = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    var next = cur === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    try { localStorage.setItem('rea_theme', next); } catch (e) {}
+    const saved = localStorage.getItem("rea_theme");
+    if (saved) root.dataset.theme = saved;
+  } catch (error) {}
+  theme.addEventListener("click", () => {
+    const current = root.dataset.theme ||
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    root.dataset.theme = current === "dark" ? "light" : "dark";
+    try { localStorage.setItem("rea_theme", root.dataset.theme); } catch (error) {}
   });
+
+  previous.addEventListener("click", () => show(active - 1, true));
+  next.addEventListener("click", () => show(active + 1, true));
+  slideSelect.addEventListener("change", () => {
+    show(slides.findIndex(slide => slide.id === slideSelect.value), true);
+  });
+  fullscreen.hidden = !document.fullscreenEnabled;
+  if (document.fullscreenEnabled) fullscreen.addEventListener("click", toggleFullscreen);
+  document.addEventListener("fullscreenchange", () => {
+    fullscreen.textContent = document.fullscreenElement ? "Exit full screen" : "Full screen";
+    fitStage();
+  });
+  document.addEventListener("keydown", event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+        event.target.closest("input, select, textarea, [contenteditable]")) return;
+    switch (event.key) {
+      case "ArrowRight": case "ArrowDown": case "PageDown": show(active + 1, true); break;
+      case "ArrowLeft": case "ArrowUp": case "PageUp": show(active - 1, true); break;
+      case "Home": show(0, true); break;
+      case "End": show(slides.length - 1, true); break;
+      case " ":
+        if (event.target.closest("button, a")) return;
+        show(active + 1, true);
+        break;
+      case "f": case "F":
+        if (!document.fullscreenEnabled) return;
+        toggleFullscreen();
+        break;
+      default: return;
+    }
+    event.preventDefault();
+  });
+
+  window.addEventListener("hashchange", fromHash);
+  window.addEventListener("resize", fitStage);
+  window.addEventListener("beforeprint", fitSlides);
+  window.addEventListener("afterprint", fitSlides);
+  fromHash();
+  fitStage();
+  fitSlides();
+  window.addEventListener("load", fitSlides);
+  if (document.fonts) document.fonts.ready.then(fitSlides);
 })();
 </script>
 </body>

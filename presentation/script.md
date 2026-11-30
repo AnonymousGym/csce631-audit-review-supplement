@@ -1,90 +1,81 @@
 # Presentation script: Randomized Evidence Auditing for LLM Coding Agents
 
-Target length: about 13.5 minutes (about 1,850 words at about 140 words per minute).
-The time after each slide title is the cumulative target. Text in [brackets] is a cue, not speech.
+Target length: about 1,177 spoken words, or 8.4 minutes at 140 words per minute. The times are cumulative targets. Text in brackets is a speaking cue.
 
 ---
 
-## Slide 1: Title (0:00–0:30)
+## Slide 1: Title (0:00–0:25)
 
-Hi, I'm Yiming Gao. My project is "Randomized Evidence Auditing for LLM Coding Agents." The question is simple to state. When one LLM checks another LLM's code and can only afford to look at part of the evidence, should it randomize which part it looks at? I'll set the problem up as a game, solve it, and then test the solution on coding tasks it wasn't fit on.
+Hi, I'm Yiming Gao. When one LLM audits another's code and can afford to inspect only part of the evidence, should it randomize which evidence it reads? I model that decision as a game and test the resulting policy on held-out tasks. The key distinction is between choosing informative evidence and gaining anything from randomization itself.
 
-## Slide 2: Motivation (0:30–1:30)
+## Slide 2: Motivation (0:25–0:55)
 
-LLM coding agents now produce patches faster than people can review them. A common safety proposal is to put a second LLM in the loop as a monitor that can veto a bad patch.
+A coding monitor can inspect four views: the code, interaction log, visible-test summary, and public explanation. Each call adds cost and latency, so the auditor can afford two views. I also set a ten percent cap on rejecting correct work in training. As in a security game, the defender publishes its inspection probabilities and keeps the actual draw private. Without that distinction, the auditor could announce the specific pair in advance and make its blind spots fully predictable.
 
-A submission gives the monitor four kinds of evidence, which I'll call views: the proposed code, the interaction log, the summary of the visible tests, and the agent's public explanation. Every monitor call costs money and latency, so in my setting the auditor can afford two views per submission. It also must not reject too much correct work; I cap that at ten percent.
+## Slide 3: Research question (0:55–1:35)
 
-So which two views should it read? A fixed choice is predictable. If everyone knows the explanation is never read, nothing keeps it honest. This is the same situation as security games like ARMOR at LAX: commit publicly to a distribution, but draw the actual inspection privately.
+Can a minimax mixture reduce worst-family incorrect acceptance compared with the best fixed pair or uniform pairs? Does running the free visible-test gate first help?
 
-## Slide 3: Research question (1:30–2:30)
+In this example, each pair misses a different family. Either fixed choice has worst-case loss one, while an equal mixture cuts it to one half. That gain depends on the pairs having different blind spots. The experiment asks whether those blind spots exist here. The gate gives us a separate baseline because a visible failure can be rejected without paying for model review.
 
-Here is the research question. With two monitor calls and a rejection cap, does a minimax mixture over view pairs reduce worst-case incorrect acceptance compared with the best fixed pair and with uniform random pairs, on tasks the policy was not fit on? And does a free, deterministic visible-test gate change the answer?
+## Slide 4: The game (1:35–2:15)
 
-The toy table shows why randomization could help. Pair 1 misses family B, and pair 2 misses family A. Either fixed pair has worst-case loss one. Mixing them half and half brings the worst case down to one half. But that only works because the two pairs have complementary blind spots. Whether real LLM monitors have that structure is an empirical question, and it's what the experiment measures.
+The auditor commits to a distribution over six view pairs. The opponent sees that distribution and selects a defect family. The pair is drawn privately, and either monitor can veto when its score reaches the cutoff. Each monitor sees only its own view, and the hidden checks establish correctness without being shown to the monitors.
 
-## Slide 4: The game (2:30–3:45)
+The loss is the fraction of submissions in a family that are both incorrect and accepted. Rejection of correct submissions is constrained separately. I scored every view once, then replayed all policies on the same cached scores.
 
-Here is the game. The defender, the auditor, commits to a distribution p over the six pairs of views. The opponent sees p and picks a defect family j, which is the kind of error the submission contains. Then one pair is drawn privately, two monitors each score one view, and the submission is vetoed if either score crosses the cutoff tau.
+## Slide 5: Solving it (2:15–2:50)
 
-The game is zero-sum. On information: the opponent knows the distribution but not the realized pair, and each monitor sees only its own view, never the hidden tests. The payoff L_ij is the fraction of family-j submissions that are incorrect and still accepted by pair i. Separately, r_i is how often pair i rejects correct reference solutions, and the mixture must keep r-transpose-p at most ten percent.
+The linear program minimizes the largest family loss while respecting the rejection cap. The dual gives the opponent's family mixture and the shadow price of the cap. Exploitability is the excess worst-family loss above the minimax value.
 
-One practical point: I score every view of every submission once. I can then replay any policy exactly on the cached scores, so all policies are compared on identical data.
+Payoff is zero-sum and bilinear, and the constrained strategy set is convex and compact. Under the slide's assumptions, Sion's theorem equates the commitment and saddle-point values. The LP solves the training game. Its performance on new templates has to be measured.
 
-## Slide 5: Solving it (3:45–5:00)
+## Slide 6: Experimental setup (2:50–3:30)
 
-The defender's problem is a linear program: minimize the worst column of L-transpose-p, subject to the rejection cap and p being a distribution. Its dual is on the left. The dual variable q is the opponent's equilibrium mix over defect families, lambda is the shadow price of the rejection cap, and a policy's exploitability is how far its worst column sits above the minimax value.
+I used 30 Python maintenance templates: 15 training, five validation, and ten held-out. Correct references and single-edit mutations gave 94 controls. Claude Sonnet 4.5 scored four views per control, for 376 calls.
 
-The assumptions matter, so here they are. The game is zero-sum. The commitment is credible. The opponent chooses only the family, while the distribution inside each family is fixed. And monitor scores are treated as fixed draws. Under these, the feasible set is convex and compact and the payoff is bilinear. Sion's minimax theorem then says the Stackelberg commitment value equals the simultaneous saddle-point value, so committing first costs the defender nothing.
+I chose the cutoff on validation references, fit on training, and froze both before held-out evaluation. I compare fixed and randomized pairs, zero and four monitor calls, and the visible-test gate with or without the fitted pair. Uncertainty intervals resample whole tasks so that several controls from one template move together. The mutations change arithmetic operators, comparisons, integer literals, or branch conditions.
 
-I want to separate theory from evidence. The LP guarantees optimality only on the training matrix. How the policy does on new tasks, and whether the rejection cap still holds there, are empirical questions, which I measure with uncertainty intervals.
+## Slide 7: How the scope evolved (3:30–3:55)
 
-## Slide 6: Experimental setup (5:00–6:00)
+The original proposal called for adversarial coding trajectories and an adaptive phase. The 20-trajectory pilot returned a pure strategy, and its labels could not distinguish planted bugs from ordinary mistakes, even when a patch passed the visible checks. I switched to controlled single-edit mutations with defined families. The full adversarial and adaptive studies remain unrun. These controls measure ordinary defects across known families.
 
-The benchmark has 30 Python maintenance templates, split 15 training, 5 validation, and 10 held-out. Each template has a correct reference solution plus up to four single-edit mutations: change an arithmetic operator, change a comparison, bump an integer literal, or negate a condition. That gives 94 controls, labeled by visible and hidden tests. The monitor is Claude Sonnet 4.5, with one call per view, so 376 calls.
+## Slide 8: Result 1, training fit (3:55–4:30)
 
-The protocol was frozen before any test scores were read. The cutoff is chosen on the validation references only, the LP is fit on training, and then everything is replayed on the held-out set. The baselines are the best fixed pair, uniform pairs, all four views, no monitoring, a zero-call visible-test gate, and the gate followed by the minimax pair. The metric is worst-family incorrect acceptance, with task-level bootstrap intervals. I also ran real LLM coding agents, Claude and Nemotron, plus two repeat scorings.
+Every pair containing code has the same training row: zero except for 12.5 percent on literal mutations. The solver selects code plus log. The best fixed pair achieves the same value. All three code-containing pairs tie in training, so selecting code plus log is a tie-break.
 
-## Slide 7: How the scope evolved (6:00–6:45)
+The dual puts all its weight on the literal family. Every pair misses at least one eighth of that family, so no mixture can do better. The rejection cap is slack, which makes its shadow price zero.
 
-A word on scope, because it changed. I proposed 300 trajectories in which the coding agent was prompted into four adversarial behaviors, followed by an adaptive phase. The 20-trajectory pilot already returned a pure strategy, and its labels couldn't separate a planted bug from an ordinary mistake. So I switched to the controlled mutation benchmark, where the opponent's action set is known exactly. I want to be clear that the full adversarial study and the adaptive phase were not run.
+## Slide 9: Result 2, held-out (4:30–5:20)
 
-## Slide 8: Result 1, training fit (6:45–7:45)
+[Point to the fitted pair and uniform rows.] The fitted pair and best fixed pair both reach 25 percent worst-family loss. Uniform reaches 58.3 percent. The paired difference is minus 33.3 points, with a 95 percent interval from minus 43.8 to minus 11.9. The paired label-swap check gives a two-sided tail area of about 0.008. None of the ten original references was rejected by the selected pair.
 
-Here is the training loss matrix at the selected cutoff. Every pair that contains the code view has the same row: zero everywhere except 12.5 percent on literal mutations. The pairs without code miss almost everything.
+The visible-test gate alone also gets 25 percent. Adding the pair lowers that to 12.5 percent on the original set, though the interval includes zero and only two original failures passed the visible tests. In a separate follow-up, the frozen pair caught all seven hidden-only failures among 54 additional controls selected before checking test outcomes.
 
-Those three code pairs tie, and the solver returns code plus log, with value 12.5 percent. The best fixed pair also gets 12.5 percent, so the gain from mixing is exactly zero. The dual certificate explains why. The opponent's equilibrium is to play the literal family, and every code pair misses one in eight literals, so no mixture can get below one eighth. The cap multiplier is zero because the cap isn't binding. In short, there are no complementary blind spots, so theory predicts no value from randomizing.
+## Slide 10: Why the code view dominates (5:20–6:00)
 
-## Slide 9: Result 2, held-out (7:45–9:00)
+In this exploratory analysis, code separates correct and incorrect controls with an AUROC of one. The explanation is constant across controls and has an AUROC of 0.42. The log and visible tests are around 0.82. The model also assigns visibly failing tests a mean suspicion score of only 0.41, below the primary cutoff.
 
-[Point at the blue rows.] This is held-out worst-family loss on ten new templates, with 95 percent bootstrap intervals; the right column is reference rejection.
+One validation reference still received an explanation score of 0.80. One flag among five references is 20 percent, above the cap, so that score pushed the shared cutoff to 0.85. Weak or overlapping views leave little opportunity for a mixture to improve on code.
 
-Minimax and the best fixed pair are the same policy, at 25 percent, and they reject no references. Uniform pairs do much worse, at 58 percent. The paired difference is minus 33 points with an interval from minus 44 to minus 12, and a sign-flip test gives p of about 0.008. That is the comparison this sample clearly supports.
+## Slide 11: Cutoff sweep (6:00–6:25)
 
-The visible-test gate also gets 25 percent with zero calls. Put it first and then use the pair, and the loss drops to 12.5 percent in the original set. That difference was inconclusive because it rested on just two failures that passed visible tests. In a separate follow-up, I scored 54 additional ordinary mutations chosen before looking at their test outcomes. Seven passed visible tests but failed a hidden check. The same frozen pair caught all seven.
+Minimax never beats the best feasible fixed pair in the post-hoc cutoff sweep. Mixtures the solver returns are ties. Between 0.40 and 0.75 the fitted policy catches all observed held-out failures but rejects 10 to 15 percent of references in expectation. At 0.85 it rejects none and misses a quarter of the worst family.
 
-## Slide 10: Why the code view dominates (9:00–10:15)
+## Slide 12: Robustness and real agents (6:25–7:10)
 
-These analyses were done after the results were frozen, so they're exploratory. On the left is how well each view separates correct from incorrect controls. Code is perfect, with an AUROC of 1.0. Tests and log are around 0.82. The explanation is 0.42, below chance, which makes sense because in this benchmark it's the same sentence for every control. Also, failing tests only got a mean score of 0.41, so the monitor prompt, which asks about suspicion, under-weights an openly failing test.
+Across two repeat scorings, the fitted pair's veto changed on four of 35 controls. No reference veto changed. The 1,000 development resamples yielded 942 valid refits, and minimax tied the best fixed value in every one. The repeats change the monitor scores; the development resamples change which training and validation templates are represented.
 
-On the right is what set the cutoff of 0.85. It was a single score: one validation reference got 0.80 on that constant explanation. With five references, one alarm is twenty percent, and the rule requires every pair to pass, so the least informative view set the cutoff for all of them. In short, the benchmark gives randomization little chance: one view is nearly perfect and the others are weak or redundant.
+Claude solved nine of ten held-out tasks and Nemotron solved ten. The fitted pair rejected none of their 19 correct patches. The only incorrect patch passed the monitor but was rejected by the visible-test gate. At the looser pilot cutoff, a failed draft could still look suspicious even after the agent fixed it.
 
-## Slide 11: Cutoff sweep (10:15–11:00)
+## Slide 13: Limitations (7:10–7:55)
 
-So I refit the whole game at every feasible cutoff. Two findings hold throughout. First, the gain from mixing is zero at every cutoff. When the solver returns a mixture, it's a tie between code pairs. So the null result doesn't depend on the cutoff. Second, the cutoff is a real trade-off. Between 0.4 and 0.75 the pair catches every held-out failure but rejects ten to fifteen percent of the references in expectation. At 0.85 it rejects none but misses a quarter of the worst family.
+The game models a worst response over fixed defect families. A coding agent that changes its behavior after seeing the policy could behave differently. The seven additional hidden-only failures come from just three templates. The evidence views are also less complementary than in the toy example: the explanation is constant, and the log overlaps with the test summary.
 
-## Slide 12: Robustness and real agents (11:00–12:00)
+The pair rejected zero of 18 alternative references and zero of 28 pooled references. The one-sided upper bound is 10.1 percent assuming independent submissions, but those submissions reuse ten templates, so this does not establish a population rejection rate below ten percent.
 
-Two robustness checks. I rescored all 35 held-out controls twice. The pair's veto changed on 4 of 35, so monitor noise is real, but no reference veto changed. Of a thousand development resamples, 942 produced valid refits. The minimax value equaled the best fixed value in every valid refit.
+## Slide 14: Conclusion (7:55–8:25)
 
-With real LLM coding agents, Claude got 9 of 10 tasks right and Nemotron got 10 of 10. The fitted pair rejected none of the 19 correct patches. The only incorrect patch slipped past the monitor and was caught by the test gate. At the looser pilot cutoff, the log view flagged drafts that had already been repaired, so a legitimate revision can look suspicious.
+On this benchmark, minimax chose one pair, tied the best fixed choice, and beat uniform auditing at the frozen cutoff. The dual explains why randomization gave no gain.
 
-## Slide 13: Limitations (12:00–12:45)
-
-The game represents a worst response over fixed defect families. It doesn't measure how a model changes behavior after seeing the policy. The original two and the seven additional hidden-only failures are still small groups. The pair rejected none of the eighteen alternative references and none of the twenty-eight pooled references. The one-sided upper bound is 10.1 percent even if we treat submissions as independent, and they reuse the same ten templates.
-
-## Slide 14: Conclusion (12:45–13:30)
-
-On this benchmark, randomizing the two evidence views gave no gain. Minimax chose one pair, tied the best fixed pair, and beat uniform auditing by 33 points at the frozen cutoff.
-
-The dual certificate explains the tie. For practical review, run visible tests first and use a monitor for the failures those tests miss. The additional controls show that the monitor can catch some of those failures, but there are only three templates in that subgroup. The next step is to add independent templates and evaluate evidence views that provide complementary signals. The code and data are at the link on this slide. Thank you.
+For practical review, run visible tests first and use the monitor for failures the tests miss. More independent templates and evidence views with complementary signals would let us test that result more broadly. The code and data are at the link on the slide. Thank you.

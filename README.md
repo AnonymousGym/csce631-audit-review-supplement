@@ -1,9 +1,10 @@
 # CSCE 631 defensive audit study
 
 This is the defensive reproduction package for the [course report](latex/report.pdf).
-Version [v1.2.1](https://github.com/AnonymousGym/csce631-audit-review-supplement/tree/v1.2.1)
-contains the [presentation](presentation/slides.pdf), the
-[embedded evidence archive](latex/supplement/evidence.zip), and all offline
+Version [v1.2.2](https://github.com/AnonymousGym/csce631-audit-review-supplement/tree/v1.2.2)
+contains the [interactive deck](Randomized_Evidence_Auditing_Slides.html),
+its [PDF export](Randomized_Evidence_Auditing_Slides.pdf), the
+[Beamer slide PDF](presentation/slides.pdf), and the [embedded evidence archive](latex/supplement/evidence.zip), and all offline
 inputs for the reported defensive benchmark. The [protocol](PROTOCOL.md)
 summarizes primary and follow-up collection.
 
