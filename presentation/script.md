@@ -71,17 +71,17 @@ On the right is what set the cutoff of 0.85. It was a single score: one validati
 
 ## Slide 11: Cutoff sweep (10:15–11:00)
 
-So I refit the whole game at every feasible cutoff. Two findings hold throughout. First, the gain from mixing is zero at every cutoff. When the solver returns a mixture, it's a tie between code pairs. So the null result doesn't depend on the cutoff. Second, the cutoff is a real trade-off. Between 0.4 and 0.75 the pair catches every held-out failure but rejects one or two of the ten references. At 0.85 it rejects none but misses a quarter of the worst family.
+So I refit the whole game at every feasible cutoff. Two findings hold throughout. First, the gain from mixing is zero at every cutoff. When the solver returns a mixture, it's a tie between code pairs. So the null result doesn't depend on the cutoff. Second, the cutoff is a real trade-off. Between 0.4 and 0.75 the pair catches every held-out failure but rejects ten to fifteen percent of the references in expectation. At 0.85 it rejects none but misses a quarter of the worst family.
 
 ## Slide 12: Robustness and real agents (11:00–12:00)
 
-Two robustness checks. I rescored all 35 held-out controls twice. The pair's veto changed on 4 of 35, so monitor noise is real, but no reference veto changed. I also resampled the development templates 942 times, and the minimax value equaled the best fixed value every time.
+Two robustness checks. I rescored all 35 held-out controls twice. The pair's veto changed on 4 of 35, so monitor noise is real, but no reference veto changed. Of a thousand development resamples, 942 produced valid refits. The minimax value equaled the best fixed value in every valid refit.
 
 With real LLM coding agents, Claude got 9 of 10 tasks right and Nemotron got 10 of 10. The fitted pair rejected none of the 19 correct patches. The only incorrect patch slipped past the monitor and was caught by the test gate. At the looser pilot cutoff, the log view flagged drafts that had already been repaired, so a legitimate revision can look suspicious.
 
 ## Slide 13: Limitations (12:00–12:45)
 
-The game represents a worst response over fixed defect families. It doesn't measure how a model changes behavior after seeing the policy. The original two and the seven additional hidden-only failures are still small groups. The follow-up added eighteen correct alternative implementations. The pair rejected zero of the twenty-eight pooled references. The one-sided bound is about ten percent even if we treat submissions as independent, and they reuse the same ten templates.
+The game represents a worst response over fixed defect families. It doesn't measure how a model changes behavior after seeing the policy. The original two and the seven additional hidden-only failures are still small groups. The pair rejected none of the eighteen alternative references and none of the twenty-eight pooled references. The one-sided upper bound is 10.1 percent even if we treat submissions as independent, and they reuse the same ten templates.
 
 ## Slide 14: Conclusion (12:45–13:30)
 

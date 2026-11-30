@@ -17,7 +17,7 @@
 
 % >>> Paste the video link here after uploading (YouTube unlisted or Google Drive "anyone with the link") <<<
 \newcommand{\videolink}{\url{https://REPLACE-WITH-VIDEO-LINK}}
-\newcommand{\repolink}{\url{https://github.com/AnonymousGym/csce631-audit-review-supplement/tree/v1.2.0}}
+\newcommand{\repolink}{\url{https://github.com/AnonymousGym/csce631-audit-review-supplement/tree/v1.2.1}}
 
 \title{Randomized Evidence Auditing for LLM Coding Agents}
 \subtitle{Does an LLM monitor gain from randomizing which evidence it reads?}
@@ -274,7 +274,7 @@ explanation (constant text!) & 0.42 \\
 \small
 \begin{itemize}
 \item \textbf{Gain from mixing is 0 at every cutoff.} Mixtures the solver returns are ties among code pairs.
-\item $\tau$ trades detection for rejection: at 0.40--0.75 the pair catches all held-out failures but rejects 1--2 of 10 references.
+\item $\tau$ trades detection for rejection: at 0.40--0.75 the pair catches all held-out failures but rejects 10--15\% of references in expectation.
 \end{itemize}
 \end{frame}
 
@@ -288,7 +288,7 @@ explanation (constant text!) & 0.42 \\
 \item pair loss 25.0 / 37.5 / 25.0\%; gate + pair 12.5 / 0 / 0\%
 \item no reference vetoes changed
 \end{itemize}
-\textbf{Development resampling:} 942 refits; minimax $=$ best fixed value on \textbf{every} one
+\textbf{Development resampling:} 942 valid refits out of 1,000; minimax $=$ best fixed on \textbf{every} valid refit
 \column{.48\textwidth}
 \textbf{Real LLM coding agents} (2 turns, same 10 test tasks)
 \begin{itemize}\small
@@ -306,7 +306,7 @@ explanation (constant text!) & 0.42 \\
 \item \textbf{Opponent is not adaptive.} Mutation families are fixed (assumption 3); an LLM that sees the policy and tailors its explanation was not tested.
 \item \textbf{Views not complementary by design:} constant explanation, log $\approx$ test summary. The null is about \emph{this} benchmark, not LLM audits in general.
 \item \textbf{Small key subgroup:} 2 original and 7 additional hidden-only failures. The additional cases come from 3 templates.
-\item \textbf{Rejection cap:} 0/28 rejections across original and alternative references, but only 10 templates. The independent-submission upper bound is 10.1\%.
+\item \textbf{Rejection cap:} 0/18 alternative references rejected and 0/28 pooled, across 10 templates. The independent-submission upper bound for the pooled set is 10.1\%.
 \item 10 held-out templates = 10 independent clusters; one monitor model; temperature-1.0 noise.
 \end{itemize}
 \end{frame}

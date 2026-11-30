@@ -119,7 +119,7 @@ figcaption { font-size:13.5px; color:var(--muted); margin-top:6px; max-width:86c
 <h3>Does an LLM monitor gain from randomizing which evidence it reads?</h3>
 <p><strong>Yiming Gao</strong> &middot; CSCE 631 Intelligent Agents: Computational Game Solving &middot; Texas A&amp;M University, Fall 2026</p>
 <p><strong>Video:</strong> <a href="https://REPLACE-WITH-VIDEO-LINK">https://REPLACE-WITH-VIDEO-LINK</a><br>
-<strong>Code &amp; data (tag v1.2.0):</strong> <a href="https://github.com/AnonymousGym/csce631-audit-review-supplement/tree/v1.2.0">github.com/AnonymousGym/csce631-audit-review-supplement/tree/v1.2.0</a></p>
+<strong>Code &amp; data (tag v1.2.1):</strong> <a href="https://github.com/AnonymousGym/csce631-audit-review-supplement/tree/v1.2.1">github.com/AnonymousGym/csce631-audit-review-supplement/tree/v1.2.1</a></p>
 <p class="terms"><b>Terms used throughout.</b> <b>Monitor</b> = an LLM (Claude Sonnet 4.5) that reads one piece of evidence about a code submission and returns a suspicion score in [0, 1]. <b>View</b> = one of four kinds of evidence: the proposed <b>code</b>, the interaction <b>log</b>, the visible-<b>test</b> summary, the agent&rsquo;s public <b>explanation</b>. <b>Pair</b> = two views audited together; a submission is <b>vetoed</b> if either score is at least the cutoff <b>&tau;</b>. <b>Control</b> = a fixed benchmark submission: a correct <b>reference</b> or a single-edit <b>mutation</b> of it. <b>Worst-family loss</b> = the highest rate, over defect families, at which incorrect submissions are accepted. <b>Held-out</b> = templates never used to set &tau; or fit the policy. <b>Visible-test gate</b> = reject any submission that fails a visible test (no LLM calls).</p>
 </section>
 
@@ -364,7 +364,7 @@ figcaption { font-size:13.5px; color:var(--muted); margin-top:6px; max-width:86c
 </figure>
 <ul>
 <li><strong>Gain from mixing is 0 at every cutoff.</strong> Mixtures the solver sometimes returns are ties among code pairs, so the null does not depend on &tau;.</li>
-<li><strong>&tau; is a real trade-off:</strong> between 0.40 and 0.75 the fitted pair catches every held-out failure but rejects 1 to 2 of 10 references; at 0.85 it rejects none but misses 25% of the worst family.</li>
+<li><strong>&tau; is a real trade-off:</strong> between 0.40 and 0.75 the fitted pair catches every held-out failure but rejects 10% to 15% of references in expectation; at 0.85 it rejects none but misses 25% of the worst family.</li>
 </ul>
 </section>
 
@@ -382,7 +382,7 @@ figcaption { font-size:13.5px; color:var(--muted); margin-top:6px; max-width:86c
 <tr><td>Repeat 1</td><td class="r">37.5%</td><td class="r">0.0%</td><td class="r">0/10</td></tr>
 <tr><td>Repeat 2</td><td class="r">25.0%</td><td class="r">0.0%</td><td class="r">0/10</td></tr>
 </tbody></table></div>
-<p>The pair&rsquo;s veto changed on 4 of 35 controls. <strong>Development resampling:</strong> across 942 refits, minimax equaled the best fixed value every time.</p>
+<p>The pair&rsquo;s veto changed on 4 of 35 controls. <strong>Development resampling:</strong> 942 of 1,000 resamples yielded valid refits. Minimax equaled the best fixed value in every valid refit.</p>
 </div>
 <div>
 <h4>Real coding agents (2 turns, same 10 held-out tasks)</h4>
@@ -404,7 +404,7 @@ figcaption { font-size:13.5px; color:var(--muted); margin-top:6px; max-width:86c
 <li><strong>The opponent is not adaptive.</strong> Mutation families are fixed (assumption 3); an LLM that sees the policy and tailors its behavior was not tested.</li>
 <li><strong>The views are not complementary by design:</strong> constant explanation, log close to the test summary. The null result is about <em>this</em> benchmark, not LLM auditing in general.</li>
 <li><strong>Small key subgroup:</strong> 2 original and 7 additional hidden-only failures. The additional cases come from 3 templates.</li>
-<li><strong>Rejection cap:</strong> 0 of 28 original and alternative references rejected, across 10 templates. The one-sided bound assuming independent submissions is 10.1%.</li>
+<li><strong>Rejection cap:</strong> 0 of 18 alternative references rejected and 0 of 28 pooled, across 10 templates. The one-sided pooled bound assuming independent submissions is 10.1%.</li>
 <li>Ten held-out templates are ten independent clusters; one monitor model; temperature-1.0 score noise.</li>
 </ul>
 </section>
@@ -423,7 +423,7 @@ figcaption { font-size:13.5px; color:var(--muted); margin-top:6px; max-width:86c
 <li>Add independent templates and ordinary defects with complementary evidence.</li>
 <li>Test per-view cutoffs on fresh validation tasks.</li>
 </ol>
-<p style="color:var(--muted);font-size:13px;margin-top:14px;">Sources: final report <code>latex/main.tex</code>; analysis JSON in <code>data/mutation_review_v1/</code> (<code>analysis.json</code>, <code>cutoff-sensitivity.json</code>, <code>refit.json</code>, <code>sample-size.json</code>), <code>data/heldout_rescores_v1/analysis.json</code>, <code>data/heldout_nemotron_v1/comparison.json</code>. Code &amp; data: <a href="https://github.com/AnonymousGym/csce631-audit-review-supplement/tree/v1.2.0">github.com/AnonymousGym/csce631-audit-review-supplement/tree/v1.2.0</a>.</p>
+<p style="color:var(--muted);font-size:13px;margin-top:14px;">Sources: final report <code>latex/main.tex</code>; analysis JSON in <code>data/mutation_review_v1/</code> (<code>analysis.json</code>, <code>cutoff-sensitivity.json</code>, <code>refit.json</code>, <code>sample-size.json</code>), <code>data/heldout_rescores_v1/analysis.json</code>, <code>data/heldout_nemotron_v1/comparison.json</code>. Code &amp; data: <a href="https://github.com/AnonymousGym/csce631-audit-review-supplement/tree/v1.2.1">github.com/AnonymousGym/csce631-audit-review-supplement/tree/v1.2.1</a>.</p>
 </section>
 
 </main>
