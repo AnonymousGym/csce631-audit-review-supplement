@@ -11,5 +11,5 @@ CSCE 631 course evidence archive
 10. Run python analyze_cutoff_sensitivity.py --normalized mutation-normalized.json --output rebuilt-cutoff.json (post-hoc cutoff sweep; compare with cutoff-sensitivity.json).
 11. Run python analyze_final_followups.py --normalized final-followups-normalized.json --output rebuilt-followups.json (compare with final-followups-analysis.json).
 12. Run PYTHONPATH=src python scripts/regenerate_followup_controls.py to verify the new mutation payloads against their committed manifest fingerprint.
-The defensive source, tests, configs and derived data are at https://github.com/AnonymousGym/csce631-audit-review-supplement/tree/v1.2.2
+The defensive source, tests, configs and derived data are at https://github.com/AnonymousGym/csce631-audit-review-supplement/tree/v1.2.3
 All commands work offline after dependency installation. The collection manifest contains the exact monitor evidence payloads. The score rows identify the frozen corpus.

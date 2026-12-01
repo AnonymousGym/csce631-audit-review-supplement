@@ -1,7 +1,7 @@
 # CSCE 631 defensive audit study
 
 This is the defensive reproduction package for the [course report](latex/report.pdf).
-Version [v1.2.2](https://github.com/AnonymousGym/csce631-audit-review-supplement/tree/v1.2.2)
+Version [v1.2.3](https://github.com/AnonymousGym/csce631-audit-review-supplement/tree/v1.2.3)
 contains the [interactive deck](Randomized_Evidence_Auditing_Slides.html),
 its [PDF export](Randomized_Evidence_Auditing_Slides.pdf), the
 [Beamer slide PDF](presentation/slides.pdf), and the [embedded evidence archive](latex/supplement/evidence.zip), and all offline
@@ -26,7 +26,8 @@ cd latex
 latexmk -pdf -outdir=build main.tex
 ```
 
-To insert a recorded video URL, run presentation/set_video_link.sh with the URL as its argument.
+The public slides show a video-link placeholder. The course submission copy links to the recording.
+To link a recording in a local copy, run presentation/set_video_link.sh with the URL as its argument.
 
 The flat ZIP has the equivalent per-result commands in its
 [README.txt](README.txt). File fingerprints and preregistration commits are

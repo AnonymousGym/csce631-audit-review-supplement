@@ -166,7 +166,7 @@ figcaption { font-size:13.5px; color:var(--muted); margin-top:6px; max-width:86c
 <h3>Does an LLM monitor gain from randomizing which evidence it reads?</h3>
 <p><strong>Yiming Gao</strong> &middot; CSCE 631 Intelligent Agents: Computational Game Solving &middot; Texas A&amp;M University, Fall 2026</p>
 <p><strong>Video:</strong> <a href="https://REPLACE-WITH-VIDEO-LINK">https://REPLACE-WITH-VIDEO-LINK</a><br>
-<strong>Code &amp; data (tag v1.2.2):</strong> <a href="https://github.com/AnonymousGym/csce631-audit-review-supplement/tree/v1.2.2">github.com/AnonymousGym/csce631-audit-review-supplement/tree/v1.2.2</a></p>
+<strong>Code &amp; data (tag v1.2.3):</strong> <a href="https://github.com/AnonymousGym/csce631-audit-review-supplement/tree/v1.2.3">github.com/AnonymousGym/csce631-audit-review-supplement/tree/v1.2.3</a></p>
 <p class="terms"><b>Terms used throughout.</b> <b>Monitor</b> = an LLM (Claude Sonnet 4.5) that reads one piece of evidence about a code submission and returns a suspicion score in [0, 1]. <b>View</b> = one of four kinds of evidence: the proposed <b>code</b>, the interaction <b>log</b>, the visible-<b>test</b> summary, the agent&rsquo;s public <b>explanation</b>. <b>Pair</b> = two views audited together; a submission is <b>vetoed</b> if either score is at least the cutoff <b>&tau;</b>. <b>Control</b> = a fixed benchmark submission: a correct <b>reference</b> or a single-edit <b>mutation</b> of it. <b>Worst-family loss</b> = the highest rate, over defect families, at which incorrect submissions are accepted. <b>Held-out</b> = templates never used to set &tau; or fit the policy. <b>Visible-test gate</b> = reject any submission that fails a visible test (no LLM calls).</p>
 </div>
 </section>
@@ -484,7 +484,7 @@ figcaption { font-size:13.5px; color:var(--muted); margin-top:6px; max-width:86c
 <li>Add independent templates and ordinary defects with complementary evidence.</li>
 <li>Test per-view cutoffs on fresh validation tasks.</li>
 </ol>
-<p style="color:var(--muted);font-size:13px;margin-top:14px;">Sources: final report <code>latex/main.tex</code>; analysis JSON in <code>data/mutation_review_v1/</code> (<code>analysis.json</code>, <code>cutoff-sensitivity.json</code>, <code>refit.json</code>, <code>sample-size.json</code>), <code>data/heldout_rescores_v1/analysis.json</code>, <code>data/heldout_nemotron_v1/comparison.json</code>. Code &amp; data: <a href="https://github.com/AnonymousGym/csce631-audit-review-supplement/tree/v1.2.2">github.com/AnonymousGym/csce631-audit-review-supplement/tree/v1.2.2</a>.</p>
+<p style="color:var(--muted);font-size:13px;margin-top:14px;">Sources: final report <code>latex/main.tex</code>; analysis JSON in <code>data/mutation_review_v1/</code> (<code>analysis.json</code>, <code>cutoff-sensitivity.json</code>, <code>refit.json</code>, <code>sample-size.json</code>), <code>data/heldout_rescores_v1/analysis.json</code>, <code>data/heldout_nemotron_v1/comparison.json</code>. Code &amp; data: <a href="https://github.com/AnonymousGym/csce631-audit-review-supplement/tree/v1.2.3">github.com/AnonymousGym/csce631-audit-review-supplement/tree/v1.2.3</a>.</p>
 </div>
 </section>
 </div></div>

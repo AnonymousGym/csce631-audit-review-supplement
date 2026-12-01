@@ -240,7 +240,7 @@ def build_archive(prompts):
             "12. Run PYTHONPATH=src python scripts/regenerate_followup_controls.py to verify "
             "the new mutation payloads against their committed manifest fingerprint.\n"
             "The defensive source, tests, configs and derived data are at "
-            "https://github.com/AnonymousGym/csce631-audit-review-supplement/tree/v1.2.2\n"
+            "https://github.com/AnonymousGym/csce631-audit-review-supplement/tree/v1.2.3\n"
             "All commands work offline after dependency installation. The collection manifest contains the "
             "exact monitor evidence payloads. The score rows identify the frozen corpus.\n"
         ).encode(),
@@ -256,9 +256,9 @@ def build_archive(prompts):
            r"{supplement/evidence.zip}{\textbf{Download the evidence archive (embedded in this PDF)}}"
            "\n\n"
            r"\textbf{Code, data, and paper source (version used for this report):} "
-           r"\url{" + repo + "/tree/v1.2.2}. "
+           r"\url{" + repo + "/tree/v1.2.3}. "
            r"The same evidence ZIP is in that tag at \path{latex/supplement/evidence.zip}: "
-           r"\url{" + repo + "/raw/v1.2.2/latex/supplement/evidence.zip}."
+           r"\url{" + repo + "/raw/v1.2.3/latex/supplement/evidence.zip}."
            "\n\n"
            r"ZIP SHA-256 prefix: \texttt{" + digest[:20] + "}. "
            r"Analysis source SHA-256 prefix: \texttt{" + sha256(files["analyze_mutation_review.py"].read_bytes()).hexdigest()[:20] + "}.")
